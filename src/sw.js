@@ -1,5 +1,5 @@
 /* Service worker: deixa o app abrir sem internet e atualiza sozinho quando há versão nova */
-const VERSAO = 'lc-app-v43';
+const VERSAO = 'lc-app-v44';
 const BASE = new URL('./', self.location).pathname;
 const ARQUIVOS = [
   'index.html', 'style.css', 'extra.css', 'tema.css', 'pwa.css', 'transporte.css', 'investimentos.css', 'receitas.css', 'bebidas.css', 'paletas.css',
@@ -7,6 +7,8 @@ const ARQUIVOS = [
   'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon.svg', 'icons/apple-touch-icon.png', 'icons/favicon-32.png'
 ].map(f => BASE + f);
+
+self.addEventListener('message', e => { if (e.data && e.data.type === 'SKIP_WAITING') self.skipWaiting(); });
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSAO).then(c => c.addAll(ARQUIVOS)).then(() => self.skipWaiting()));
