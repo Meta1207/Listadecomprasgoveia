@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="investimentos.css">
 <link rel="stylesheet" href="receitas.css">
 <link rel="stylesheet" href="bebidas.css">
+<link rel="stylesheet" href="paletas.css">
 <meta name="description" content="Lista de compras com voz, leitor de código de barras, gastos do mês, histórico, gasolina, transporte, investimentos e backup.">
 <meta name="theme-color" content="#06150d">
 <meta name="color-scheme" content="dark">
@@ -27,6 +28,13 @@
 <body>
 <main>
 <h1>Lista de <span>Compras</span></h1>
+<div id="paletaCores" role="group" aria-label="Escolher paleta de cores">
+<span class="paleta-titulo">🎨 Cores do aplicativo</span>
+<button type="button" data-palette-choice="preta" aria-pressed="false"><span class="amostra"></span>Preta</button>
+<button type="button" data-palette-choice="verde" aria-pressed="true"><span class="amostra"></span>Verde</button>
+<button type="button" data-palette-choice="amarela" aria-pressed="false"><span class="amostra"></span>Amarela</button>
+<button type="button" data-palette-choice="azul" aria-pressed="false"><span class="amostra"></span>Azul</button>
+</div>
 <div class="tabs" role="tablist" aria-label="Seções">
 <button type="button" role="tab" id="t-lista" aria-selected="true" aria-controls="p-lista" data-tab="lista">Lista</button>
 <button type="button" role="tab" id="t-gastos" aria-selected="false" aria-controls="p-gastos" data-tab="gastos">Gastos</button>
@@ -177,6 +185,7 @@
 </main>
 <script src="voz.js"></script>
 <script src="app.js"></script>
+<script src="paletas.js"></script>
 <script src="fotos.js"></script>
 <script src="transporte.js"></script>
 <script src="investimentos.js"></script>

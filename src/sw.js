@@ -1,9 +1,9 @@
 /* Service worker: deixa o app abrir sem internet e atualiza sozinho quando há versão nova */
-const VERSAO = 'lc-app-v37';
+const VERSAO = 'lc-app-v38';
 const BASE = new URL('./', self.location).pathname;
 const ARQUIVOS = [
-  'index.html', 'style.css', 'extra.css', 'tema.css', 'pwa.css', 'transporte.css', 'investimentos.css', 'receitas.css', 'bebidas.css',
-  'voz.js', 'app.js', 'fotos.js', 'transporte.js', 'investimentos.js', 'receitas.js', 'bebidas.js', 'pwa.js', 'contador.js', 'compartilhar.js', 'backup.js', 'qr.js',
+  'index.html', 'style.css', 'extra.css', 'tema.css', 'pwa.css', 'transporte.css', 'investimentos.css', 'receitas.css', 'bebidas.css', 'paletas.css',
+  'voz.js', 'app.js', 'fotos.js', 'transporte.js', 'investimentos.js', 'receitas.js', 'bebidas.js', 'pwa.js', 'contador.js', 'compartilhar.js', 'backup.js', 'qr.js', 'paletas.js',
   'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon.svg', 'icons/apple-touch-icon.png', 'icons/favicon-32.png'
 ].map(f => BASE + f);
