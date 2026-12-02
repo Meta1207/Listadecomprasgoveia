@@ -8,7 +8,7 @@
   // Offline + atualização automática
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('sw.js?v=46', { updateViaCache: 'none' }).then(reg => { reg.update().catch(() => {}); if (reg.waiting) reg.waiting.postMessage({ type: 'SKIP_WAITING' }); }).catch(() => {});
+      navigator.serviceWorker.register('sw.js?v=47', { updateViaCache: 'none' }).then(reg => { reg.update().catch(() => {}); if (reg.waiting) reg.waiting.postMessage({ type: 'SKIP_WAITING' }); }).catch(() => {});
     });
   }
 
