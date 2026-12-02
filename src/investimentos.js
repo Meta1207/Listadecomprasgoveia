@@ -216,39 +216,37 @@ function infoProv() {
 }
 
 
-/* ---------- Dólar comercial intradiário ---------- */
+/* ---------- Dólar USD/BRL — Google Finance ---------- */
 let dolarAtual = null, buscandoDolar = false, erroDolar = false;
 const usdBrl = v => (+v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 4, maximumFractionDigits: 4 });
 function renderDolar() {
   const el = $('ivDollar');
   if (!el) return;
   if (buscandoDolar && !dolarAtual) {
-    el.innerHTML = '<div class="iv-dollar-loading">💵 Buscando cotação do dólar…</div>';
+    el.innerHTML = '<div class="iv-dollar-loading">💵 Buscando cotação do dólar no Google…</div>';
     return;
   }
   if (!dolarAtual) {
-    el.innerHTML = '<div class="iv-dollar-head"><span>🇺🇸 Dólar comercial</span><button type="button" class="iv-dollar-refresh" data-usd-refresh>↻ Atualizar</button></div><p class="iv-dollar-error">Não foi possível carregar a cotação agora.</p>';
+    el.innerHTML = '<div class="iv-dollar-head"><span>🇺🇸 Dólar comercial <small>USD/BRL</small></span><button type="button" class="iv-dollar-refresh" data-usd-refresh>↻ Atualizar</button></div><p class="iv-dollar-error">Não foi possível carregar a cotação do Google Finance agora.</p>';
     return;
   }
-  const alta = (+dolarAtual.pctChange || 0) >= 0;
-  const hora = dolarAtual.timestamp ? new Date(Number(dolarAtual.timestamp) * 1000) : new Date();
+  const hora = new Date(Number(dolarAtual.timestamp) || Date.now());
   const horario = hora.toLocaleString('pt-BR', { day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit' });
   el.innerHTML = `
     <div class="iv-dollar-head"><span>🇺🇸 Dólar comercial <small>USD/BRL</small></span><button type="button" class="iv-dollar-refresh" data-usd-refresh ${buscandoDolar ? 'disabled' : ''} aria-label="Atualizar cotação do dólar">${buscandoDolar ? '…' : '↻'}</button></div>
-    <div class="iv-dollar-main"><strong>${usdBrl(dolarAtual.bid)}</strong><span class="${alta ? 'sobe' : 'desce'}">${alta ? '▲' : '▼'} ${Math.abs(+dolarAtual.pctChange || 0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}% hoje</span></div>
-    <div class="iv-dollar-grid"><div><small>Compra</small><b>${usdBrl(dolarAtual.bid)}</b></div><div><small>Venda</small><b>${usdBrl(dolarAtual.ask)}</b></div><div><small>Máxima</small><b>${usdBrl(dolarAtual.high)}</b></div><div><small>Mínima</small><b>${usdBrl(dolarAtual.low)}</b></div></div>
-    <div class="iv-dollar-foot"><span>${erroDolar ? '⚠️ Exibindo última cotação recebida' : '● Atualização automática a cada 60 s'}</span><span>Atualizado: ${horario}</span></div>
-    <div class="iv-dollar-source">Fonte: AwesomeAPI · cotação comercial indicativa, não é PTAX nem cotação de cartão</div>`;
+    <div class="iv-dollar-main"><strong>${usdBrl(dolarAtual.value)}</strong><span>Google Finance</span></div>
+    <div class="iv-dollar-foot"><span>${erroDolar ? '⚠️ Exibindo última cotação recebida' : '● Atualização automática a cada 60 s'}</span><span>Consultado: ${horario}</span></div>
+    <div class="iv-dollar-source">Fonte: <a href="https://www.google.com/finance/quote/USD-BRL?hl=pt-BR" target="_blank" rel="noopener">Google Finance</a> · USD/BRL</div>`;
 }
 async function atualizarDolar(forcar) {
-  if (buscandoDolar || (!forcar && dolarAtual && Date.now() - Number(dolarAtual.timestamp || 0) * 1000 < 55e3)) return;
+  if (buscandoDolar || (!forcar && dolarAtual && Date.now() - Number(dolarAtual.timestamp || 0) < 55e3)) return;
   buscandoDolar = true; renderDolar();
   try {
-    const r = await fetch('https://economia.awesomeapi.com.br/json/last/USD-BRL', { cache: 'no-store' });
+    const r = await fetch('/api/dolar', { cache: 'no-store' });
     if (!r.ok) throw new Error('HTTP ' + r.status);
     const j = await r.json();
-    if (!j || !j.USDBRL || !(+j.USDBRL.bid > 0) || !(+j.USDBRL.ask > 0)) throw new Error('Cotação inválida');
-    dolarAtual = j.USDBRL; erroDolar = false;
+    if (!j || !(+j.value > 0)) throw new Error('Cotação inválida');
+    dolarAtual = j; erroDolar = false;
   } catch (e) { erroDolar = true; }
   buscandoDolar = false; renderDolar();
 }
