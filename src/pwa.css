@@ -1,0 +1,30 @@
+/* Ajustes de aplicativo instalado */
+body{padding-top:max(20px,env(safe-area-inset-top,0px));padding-bottom:max(20px,env(safe-area-inset-bottom,0px))}
+html.modo-app,html.modo-app body{overscroll-behavior-y:none}
+html.modo-app body{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+html.modo-app input,html.modo-app select,html.modo-app textarea{-webkit-user-select:text;user-select:text}
+.instalar{position:fixed;z-index:40;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom,0px));max-width:456px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:10px 10px 10px 12px;background:rgba(10,36,22,.96);border:1px solid rgba(120,230,160,.3);border-radius:18px;box-shadow:0 12px 30px rgba(0,0,0,.45);color:#f2fff6;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.instalar[hidden]{display:none}
+.instalar img{flex:0 0 40px;border-radius:10px}
+.instalar-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;font-size:13px;line-height:1.3;color:#9cc2a9}
+.instalar-txt b{font-size:15px;color:#fff}
+.instalar-txt span b{font-size:13px;color:#fff}
+#instalarBt{flex:0 0 auto;background:linear-gradient(180deg,#2fe07b,#13b35a);color:#03130a;font-weight:800;border-radius:12px;padding:10px 14px}
+#instalarBt[hidden]{display:none}
+.instalar-x{flex:0 0 auto;background:transparent;color:#9cc2a9;padding:6px 8px;font-size:16px}
+@media (prefers-reduced-motion: no-preference){.instalar:not([hidden]){animation:sobe .35s ease-out}}
+@keyframes sobe{from{transform:translateY(20px);opacity:0}}
+
+/* Correção de rolagem no celular (deslizar para cima/baixo travando).
+   Antes, html e body tinham overflow-x:hidden ao mesmo tempo: isso faz o body
+   virar uma "caixa de rolagem" separada no celular, e a rolagem engasga, perde
+   o embalo e briga com a barra do navegador. overflow-x:clip corta o excesso
+   lateral sem criar caixa de rolagem. */
+html{overflow-x:hidden;overflow-x:clip;overflow-y:visible;-webkit-text-size-adjust:100%}
+body{overflow-x:visible;overflow-x:clip;overflow-y:visible;height:auto;min-height:100vh;min-height:100dvh}
+html.modo-app{overscroll-behavior-y:none}
+html.modo-app body{overscroll-behavior-y:auto}
+/* A faixa de filtros rola de lado; não deixa ela "segurar" o deslize vertical */
+.filtros{overscroll-behavior-x:contain;touch-action:pan-x pan-y}
+/* Desfoque em elemento fixo é redesenhado a cada quadro da rolagem: pesa muito no celular */
+.instalar{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(10,36,22,.98)}

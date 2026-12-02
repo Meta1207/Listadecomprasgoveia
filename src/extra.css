@@ -1,0 +1,59 @@
+.tabs button{flex:1 1 0;min-width:0;padding:10px 4px;text-align:center}
+#lista li .ico img.foto{width:40px;height:48px;object-fit:contain;display:block;border-radius:6px;background:#fff}
+#lista li .ico img.foto + svg{display:none}
+html,body{overflow-x:hidden;max-width:100%}
+main{width:100%;box-sizing:border-box}
+#lista li .meio,#lista li .nome{min-width:0;overflow-wrap:anywhere}
+:root{color-scheme:light;--bg:#f3f5ef;--surface:#ffffff;--fg:#1c261e;--muted:#5f6d61;--accent:#23663f;--on-accent:#ffffff;--danger:#a8322a;--line:#dce3d8;--warn:#b26a00}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#111812;--surface:#18221a;--fg:#e4eee4;--muted:#9aaa9c;--accent:#6fc392;--on-accent:#0c180f;--danger:#f08a80;--line:#2c3b2e;--warn:#e7b35a}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#111812;--surface:#18221a;--fg:#e4eee4;--muted:#9aaa9c;--accent:#6fc392;--on-accent:#0c180f;--danger:#f08a80;--line:#2c3b2e;--warn:#e7b35a}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px}
+main{max-width:480px;margin:0 auto}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px}
+button{font:inherit;border:0;border-radius:8px;padding:10px 14px;cursor:pointer;background:var(--accent);color:var(--on-accent)}
+.tabs{display:flex;gap:6px;margin:0 0 16px;border-bottom:1px solid var(--line)}
+.resumo{background:linear-gradient(135deg,#2e9e5b,#1f7a43);color:#fff;border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 6px 18px rgba(31,122,67,.25)}
+.resumo-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.resumo-box{border:1px solid rgba(255,255,255,.3);border-radius:12px;padding:12px 8px;text-align:center}
+.resumo-box strong{display:block;font-size:26px;font-variant-numeric:tabular-nums;line-height:1.15}
+.resumo-box span{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.85;margin-top:4px}
+.badge-wrap{text-align:center;margin-top:12px}
+.badge{display:inline-block;background:#f2b705;color:#1c261e;font-weight:700;border-radius:999px;padding:5px 14px;font-size:15px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.resumo .badge,.resumo .badge.vazio-b{background:#fff;color:#1f7a43}
+.tabs button[data-tab="lista"]{background:#2e9e5b;color:#fff;border-color:#2e9e5b}
+.tabs button[data-tab="gastos"]{background:#f2b705;color:#1c261e;border-color:#f2b705}
+.tabs button[data-tab="limite"]{background:#d9413a;color:#fff;border-color:#d9413a}
+.tabs button[data-tab="historico"]{background:#7470b5;color:#fff;border-color:#7470b5}
+.tabs button[aria-selected="true"]{opacity:1;font-weight:700;box-shadow:inset 0 -4px 0 var(--fg)}
+.filtros{flex-wrap:nowrap;overflow-x:auto;background:transparent;padding:6px 2px 8px;gap:8px;margin:16px 0 0}
+.filtros button{flex:0 0 auto;white-space:nowrap;--c:#5f6d61;border:2px solid var(--c);color:var(--c);background:color-mix(in srgb,var(--c) 13%,transparent);font-size:14px;padding:6px 11px;font-weight:600;border-radius:999px}
+.filtros button[data-f="Todos"]{--c:#23663f}
+.filtros button[data-f="Compras"]{--c:#2e9e5b}
+.filtros button[data-f="Padaria"]{--c:#c99700}
+.filtros button[data-f="Hortifruti"]{--c:#e7772b}
+.filtros button[data-f="Açougue"]{--c:#d9413a}
+.filtros button[data-f="Limpeza"]{--c:#2f7fd1}
+.filtros button[data-f="Higiene pessoal"]{--c:#8e5bd6}
+.filtros button[data-f="Outros"]{--c:#6b7b8c}
+.filtros button[aria-pressed="true"]{background:var(--c);color:#fff;opacity:1;box-shadow:0 3px 10px color-mix(in srgb,var(--c) 40%,transparent)}
+.power-linha{display:flex;justify-content:center;align-items:flex-start;gap:28px}
+.bt-col{display:flex;flex-direction:column;align-items:center;gap:8px;width:120px}
+.power{width:80px;height:80px;background:var(--surface);color:#23663f;border:3px solid #2e9e5b;border-radius:50%;display:grid;place-items:center;padding:0;position:relative}
+.power.ligado{background:#2e9e5b;color:#fff}
+.scan-btn{width:80px;height:80px;padding:0;border-radius:50%;display:grid;place-items:center;background:var(--surface);color:#a87800;border:3px solid #f2b705;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.power.contando svg{width:30px;height:30px;transform:translateY(-9px)}
+.power.contando .power-seg{display:grid;place-items:center;position:absolute;left:50%;bottom:7px;transform:translateX(-50%);width:26px;height:26px;border-radius:50%;font-size:12px;font-weight:800;line-height:1;color:#1f7a43;background:radial-gradient(closest-side,#fff 76%,transparent 78% 100%),conic-gradient(#f2b705 calc(var(--p,1)*360deg),rgba(255,255,255,.35) 0);box-shadow:0 1px 3px rgba(0,0,0,.25)}
+#form button[type="submit"]{background:var(--surface);color:#23663f;border:3px solid #2e9e5b;border-radius:12px;min-height:40px;padding:4px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-weight:700;font-size:12px;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+main>h1{width:100vw;margin-left:calc(50% - 50vw);box-sizing:border-box;padding:0 16px;text-align:center;font-size:clamp(26px,9vw,40px);white-space:nowrap;overflow:hidden;background:linear-gradient(90deg,#2e9e5b,#f2b705,#d9413a);-webkit-background-clip:text;background-clip:text;color:transparent}
+#lista{width:100vw;max-width:none;margin-left:calc(50% - 50vw);box-sizing:border-box;padding:0 16px}
+li{border-left:4px solid #2e9e5b}
+.card{border-left:6px solid #2e9e5b}
+.total{border-left:6px solid #f2b705;display:flex;justify-content:space-between;align-items:baseline;margin-top:16px;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.total strong{font-size:22px;font-variant-numeric:tabular-nums;color:var(--accent)}
+#finalizar{background:#d9413a;color:#fff}
+.hstat.dest{background:linear-gradient(135deg,#7f7bc4,#5f5ba8);border-color:#5f5ba8;color:#fff}
+.seg button[data-p="ano"]{--c:#8e5bd6}
+.seg button[data-p="mes"]{--c:#2f7fd1}
+.seg button[data-p="semana"]{--c:#e7772b}
+.seg button{font-weight:600;border:2px solid var(--c);color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent)}
+.seg button[aria-pressed="true"]{background:var(--c);color:#fff}

@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lista de Compras</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="extra.css">
+<link rel="stylesheet" href="tema.css">
+<link rel="stylesheet" href="pwa.css">
+<link rel="stylesheet" href="transporte.css">
+<link rel="stylesheet" href="investimentos.css">
+<link rel="stylesheet" href="receitas.css">
+<link rel="stylesheet" href="bebidas.css">
+<style>.pg-dest{color:#ffd54a;font-weight:900;font-size:1.15em;letter-spacing:0;line-height:1.2;text-shadow:0 1px 3px rgba(0,0,0,.5)}.tabs button[data-tab="pgart"]{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;height:auto!important;line-height:1.25!important}</style>
+<meta name="description" content="Lista de compras com voz, leitor de código de barras, gastos do mês, histórico, gasolina, transporte, investimentos e backup.">
+<meta name="theme-color" content="#06150d">
+<meta name="color-scheme" content="dark">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Compras">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+</head>
+<body>
+<main>
+<h1>Lista de <span>Compras</span></h1>
+<div class="tabs" role="tablist" aria-label="Seções">
+<button type="button" role="tab" id="t-lista" aria-selected="true" aria-controls="p-lista" data-tab="lista">Lista</button>
+<button type="button" role="tab" id="t-gastos" aria-selected="false" aria-controls="p-gastos" data-tab="gastos">Gastos</button>
+<button type="button" role="tab" id="t-limite" aria-selected="false" aria-controls="p-limite" data-tab="limite">Limite</button>
+<button type="button" role="tab" id="t-historico" aria-selected="false" aria-controls="p-historico" data-tab="historico">Histórico</button>
+<button type="button" role="tab" id="t-transporte" aria-selected="false" aria-controls="p-transporte" data-tab="transporte">Transporte</button>
+<button type="button" role="tab" id="t-investir" aria-selected="false" aria-controls="p-investir" data-tab="investir">💹 Investir</button>
+<button type="button" role="tab" id="t-receitas" aria-selected="false" aria-controls="p-receitas" data-tab="receitas">🍳 Receitas</button>
+<button type="button" role="tab" id="t-bebidas" aria-selected="false" aria-controls="p-bebidas" data-tab="bebidas">🍹 Bebidas</button>
+<button type="button" role="tab" id="t-pgart" aria-selected="false" aria-controls="p-pgart" data-tab="pgart">🎨 <span class="pg-dest">PG Art em Papel · presentes personalizados</span></button>
+</div>
+<section id="p-lista" class="painel" role="tabpanel" aria-labelledby="t-lista">
+<section class="resumo" aria-label="Resumo do carrinho">
+<div class="resumo-grid">
+<div class="resumo-box"><strong id="rTotal">R$ 0,00</strong><span>Total</span></div>
+<div class="resumo-box"><strong id="rItens">0</strong><span id="rItensLbl">Itens</span></div>
+</div>
+<div class="badge-wrap"><span id="rLoja" class="badge vazio-b">Sem estabelecimento</span></div>
+</section>
+<section class="card">
+<form id="form" class="form" novalidate>
+<input id="nome" class="full" placeholder="Produto (ex: arroz 5 kg)" autocomplete="off" aria-label="Produto">
+<input id="preco" placeholder="Preço (ex: 5,50)" inputmode="decimal" autocomplete="off" aria-label="Preço">
+<button type="submit">Adicionar</button>
+</form>
+<input id="estab" class="estab" placeholder="Estabelecimento (ex: Economart)" autocomplete="off" aria-label="Estabelecimento">
+<div class="power-wrap">
+<div class="power-linha">
+<div class="bt-col">
+<button type="button" id="mic" class="power" aria-pressed="false" aria-label="Ligar assistente de voz">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 3v9"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></svg>
+<span id="cronoSeg" class="power-seg" aria-hidden="true">30 s</span>
+</button>
+<span id="powerTxt" class="power-txt">Voz desligada</span>
+</div>
+<div class="bt-col">
+<button type="button" id="scan" class="scan-btn" aria-label="Ler código de barras">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7V4h3M21 7V4h-3M3 17v3h3M21 17v3h-3"/><path d="M7 8v8M10 8v8M12.5 8v8M15 8v8M17 8v8" stroke-width="1.6"/></svg>
+</button>
+<span class="power-txt" aria-hidden="true">Código</span>
+</div>
+</div>
+<span id="powerVoz" class="power-voz"></span>
+</div>
+<details class="ajuda"><summary>ℹ️ Como usar</summary><p class="dica">Toque no botão power, fale o produto e o preço (ex: “arroz cinco e cinquenta”) e depois diga <b>“adiciona”</b> (ou <b>“pronto”</b>). Para o estabelecimento, diga por exemplo <b>“supermercado BH”</b> ou <b>“estou no Economart”</b>. Funciona também com o microfone do teclado do celular. O botão <b>Código</b> lê o código de barras do produto e preenche o nome.</p></details>
+<p id="msg" role="status" aria-live="polite"></p>
+</section>
+<div id="filtros" class="filtros" role="group" aria-label="Filtrar por categoria" hidden></div>
+<ul id="lista" aria-label="Itens da lista"></ul>
+<div id="vazioCat" class="vazio" hidden></div>
+<div id="vazio" class="vazio" hidden>Sua lista está vazia. Digite ou fale um produto acima.</div>
+<div class="total">
+<span>Total</span>
+<strong id="total">R$ 0,00</strong>
+</div>
+<button type="button" id="finalizar" class="finalizar">Finalizar compra</button>
+<div class="rodape">
+<span id="contagem"></span>
+<button type="button" id="limpar" class="ghost">Limpar lista</button>
+</div>
+</section>
+<section id="p-gastos" class="painel" role="tabpanel" aria-labelledby="t-gastos" hidden>
+<div class="mes">
+<span>Mês</span>
+<input type="month" id="mesSel" aria-label="Mês">
+</div>
+<div class="cats" id="cats"></div>
+<section class="card">
+<form id="gform" class="gform" novalidate>
+<select id="gcat" aria-label="Categoria">
+<option value="Compras">Compras</option>
+<option value="Padaria">Padaria</option>
+<option value="Hortifruti">Hortifruti</option>
+<option value="Açougue">Açougue</option>
+<option value="Limpeza">Limpeza</option>
+<option value="Higiene pessoal">Higiene pessoal</option>
+<option value="Outros">Outros</option>
+</select>
+<input id="gvalor" placeholder="Valor (ex: 42,90)" inputmode="decimal" autocomplete="off" aria-label="Valor">
+<input id="gdata" type="date" class="full" aria-label="Data">
+<button type="submit" class="full">Adicionar gasto</button>
+</form>
+<p id="gmsg" role="status" aria-live="polite"></p>
+</section>
+<ul id="gastos" aria-label="Gastos do mês"></ul>
+<div id="gvazio" class="vazio" hidden>Nenhum gasto neste mês.</div>
+<div class="total">
+<span>Total do mês</span>
+<strong id="gtotal">R$ 0,00</strong>
+</div>
+</section>
+<section id="p-limite" class="painel" role="tabpanel" aria-labelledby="t-limite" hidden>
+<div class="mes">
+<span>Mês</span>
+<span id="limMes" style="font-weight:600"></span>
+</div>
+<section class="card">
+<div class="lim">
+<div class="lim-head"><span>Limite do mês</span><b id="limTxt">—</b></div>
+<div class="barra"><i id="limBarra"></i></div>
+<p class="status" id="limStatus"></p>
+</div>
+</section>
+<section class="card" style="margin-top:12px">
+<form id="lform" class="lgrid" novalidate>
+<label class="full lc lc-total" style="--c:#d9413a">🎯 Limite total do mês (R$)
+<input id="lTotal" inputmode="decimal" placeholder="Ex: 1.200,00" autocomplete="off">
+</label>
+<label class="lc" style="--c:#2e9e5b">🛒 Compras (R$)<input id="lCompras" inputmode="decimal" autocomplete="off"></label>
+<label class="lc" style="--c:#c99700">🥖 Padaria (R$)<input id="lPadaria" inputmode="decimal" autocomplete="off"></label>
+<label class="lc" style="--c:#e7772b">🥬 Hortifruti (R$)<input id="lHortifruti" inputmode="decimal" autocomplete="off"></label>
+<label class="lc" style="--c:#d9413a">🥩 Açougue (R$)<input id="lAcougue" inputmode="decimal" autocomplete="off"></label>
+<label class="lc" style="--c:#2f7fd1">🧽 Limpeza (R$)<input id="lLimpeza" inputmode="decimal" autocomplete="off"></label>
+<label class="lc" style="--c:#8e5bd6">🧴 Higiene pessoal (R$)<input id="lHigiene" inputmode="decimal" autocomplete="off"></label>
+<label class="lc" style="--c:#6b7b8c">📦 Outros (R$)<input id="lOutros" inputmode="decimal" autocomplete="off"></label>
+<button type="submit" class="full">Salvar limites</button>
+</form>
+<p id="lmsg" role="status" aria-live="polite"></p>
+</section>
+<div id="limCats" class="cats" style="margin-top:12px"></div>
+</section>
+<section id="p-historico" class="painel" role="tabpanel" aria-labelledby="t-historico" hidden>
+<p class="h-rot">Filtrar pelo último:</p>
+<div class="seg" id="hPer" role="group" aria-label="Período">
+<button type="button" data-p="ano" aria-pressed="false">Ano</button>
+<button type="button" data-p="mes" aria-pressed="false">Mês</button>
+<button type="button" data-p="semana" aria-pressed="true">Semana</button>
+</div>
+<div class="hstats">
+<button type="button" class="hstat" data-det="media" aria-expanded="false" aria-controls="hDet"><i class="hi" aria-hidden="true">▮▮</i><span>Média</span><strong id="hMedia">R$ 0,00</strong></button>
+<button type="button" class="hstat" data-det="compras" aria-expanded="false" aria-controls="hDet"><i class="hi" aria-hidden="true">🛍</i><span>Compras</span><strong id="hQtd">0</strong></button>
+<button type="button" class="hstat dest" data-det="total" aria-expanded="false" aria-controls="hDet"><i class="hi" aria-hidden="true">R$</i><span>Total</span><strong id="hTotal">R$ 0,00</strong></button>
+</div>
+<div id="hDet" class="hdet" hidden aria-live="polite"></div>
+<div class="subtabs" role="tablist" aria-label="Histórico ou análise">
+<button type="button" role="tab" data-sub="hist" aria-selected="true">HISTÓRICO</button>
+<button type="button" role="tab" data-sub="anal" aria-selected="false">ANÁLISE</button>
+</div>
+<div id="hSecHist">
+<p class="h-rot" style="margin-top:14px">Histórico de compras:</p>
+<ul id="hLista" aria-label="Histórico de compras" style="margin-top:0"></ul>
+<div id="hVazio" class="vazio" hidden>Nenhuma compra neste período. Finalize uma compra na aba Lista para ela aparecer aqui.</div>
+</div>
+<div id="hSecAnal" hidden>
+<div class="an-bloco"><h3>Gasto por categoria</h3><div id="anCats"></div></div>
+<div class="an-bloco"><h3>Produtos em que mais gastou</h3><div id="anProd"></div></div>
+<div class="an-bloco"><h3>Onde você comprou</h3><div id="anLojas"></div></div>
+</div>
+</section>
+<section id="p-transporte" class="painel" role="tabpanel" aria-labelledby="t-transporte" hidden></section>
+<section id="p-investir" class="painel" role="tabpanel" aria-labelledby="t-investir" hidden></section>
+<section id="p-receitas" class="painel" role="tabpanel" aria-labelledby="t-receitas" hidden></section>
+<section id="p-bebidas" class="painel" role="tabpanel" aria-labelledby="t-bebidas" hidden></section>
+<section id="p-pgart" class="painel" role="tabpanel" aria-labelledby="t-pgart" hidden></section>
+</main>
+<script src="voz.js"></script>
+<script src="app.js"></script>
+<script src="fotos.js"></script>
+<script src="transporte.js"></script>
+<script src="investimentos.js"></script>
+<script src="receitas.js"></script>
+<script src="bebidas.js"></script>
+<script src="pwa.js"></script>
+<script src="contador.js"></script>
+<script src="compartilhar.js"></script>
+<script src="backup.js"></script>
+<script src="pgart.js"></script>
+<script>(function(){var h=document.querySelector('.pg-topo h2');if(h)h.innerHTML='🎨 <span class="pg-dest">PG Art em Papel</span>';})();</script>
+<script src="qr.js"></script>
+</body>
+</html>

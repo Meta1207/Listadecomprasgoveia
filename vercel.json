@@ -1,0 +1,14 @@
+{
+  "redirects": [
+    { "source": "/", "destination": "/src/index.html", "permanent": false }
+  ],
+  "headers": [
+    { "source": "/src/sw.js", "headers": [
+      { "key": "Cache-Control", "value": "no-cache" },
+      { "key": "Service-Worker-Allowed", "value": "/src/" }
+    ] },
+    { "source": "/src/manifest.webmanifest", "headers": [
+      { "key": "Content-Type", "value": "application/manifest+json; charset=utf-8" }
+    ] }
+  ]
+}

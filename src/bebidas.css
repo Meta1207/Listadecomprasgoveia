@@ -1,0 +1,56 @@
+/* Drinks (usa o visual da aba Receitas, em tons de vinho) */
+.tabs button[data-tab="bebidas"]{background:linear-gradient(180deg,#c2416b,#8a1f44)}
+.bb-topo{background:linear-gradient(135deg,#d24a78 0%,#8a1f44 60%,#4f0f27 100%);box-shadow:0 14px 30px rgba(138,31,68,.45)}
+.bb-topo .rc-mais{color:#8a1f44}
+.bb-chips button{border-color:rgba(232,110,150,.55);color:#f59ab8}
+.bb-chips button[aria-pressed="true"]{background:#e86e96;border-color:#e86e96;color:#2a0613}
+#p-bebidas .rc-voltar{border-color:rgba(232,110,150,.5);color:#f59ab8}
+#p-bebidas .rc-sub{color:#f59ab8}
+#p-bebidas .rc-ing input{accent-color:#e86e96}
+#p-bebidas .rc-passos i{background:#e86e96;color:#2a0613}
+#p-bebidas .rc-card:focus-visible{outline-color:#e86e96}
+.bb-hero{aspect-ratio:1/1}
+.bb-aviso{text-align:center;margin-top:14px}
+
+/* 💰 Comparador de preços */
+.pz[hidden]{display:none}
+.pz-seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:rgba(0,0,0,.3);padding:5px;border-radius:16px;margin-bottom:10px}
+.pz-seg button{border:0;border-radius:12px;padding:11px 6px;font-size:15px;font-weight:800;background:transparent;color:var(--muted)}
+.pz-seg button[aria-pressed="true"]{background:linear-gradient(180deg,#f5c518,#d49b06);color:#1c1402;box-shadow:0 6px 16px rgba(245,197,24,.3)}
+.pz-busca{display:grid;grid-template-columns:1fr 54px;gap:8px;margin-bottom:10px}
+.pz-busca input{min-width:0;width:100%;box-sizing:border-box}
+.pz-busca button{border:0;border-radius:14px;font-size:20px;background:#f5c518;color:#1c1402}
+.pz-marcas button,.pz-tam button{border-color:rgba(245,197,24,.5)!important;color:#ffd75e!important}
+.pz-marcas button[aria-pressed="true"],.pz-tam button[aria-pressed="true"]{background:#f5c518!important;border-color:#f5c518!important;color:#1c1402!important}
+.pz-carr{text-align:center;color:var(--muted);padding:24px 8px;font-size:15px}
+.pz-top{display:flex;flex-direction:column;gap:2px;background:linear-gradient(135deg,#2fd16f,#138a45);border-radius:20px;padding:14px 16px;margin:4px 0 12px;color:#fff;box-shadow:0 10px 24px rgba(19,138,69,.35)}
+.pz-top span{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.pz-top strong{font-size:30px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.1}
+.pz-top small{font-size:13px;opacity:.95}
+.pz-ordem{margin-bottom:8px}
+.pz-ordem button{font-size:14px;padding:9px 4px}
+.pz-info{font-size:12.5px;color:var(--muted);margin:2px 2px 8px}
+.pz-lista{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.pz-lista li{display:grid;grid-template-columns:56px 1fr auto;gap:10px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:10px}
+.pz-lista li.pz-melhor{border:2px solid #2fd16f;box-shadow:0 0 0 3px rgba(47,209,111,.15)}
+.pz-foto{width:56px;height:56px;border-radius:12px;background:#fff;display:grid;place-items:center;overflow:hidden;font-size:26px}
+.pz-foto img{width:100%;height:100%;object-fit:contain}
+.pz-meio{min-width:0;display:flex;flex-direction:column;gap:3px}
+.pz-meio b{color:#fff;font-size:14px;line-height:1.3}
+.pz-meio small{color:var(--muted);font-size:12px}
+.pz-tags{display:flex;flex-wrap:wrap;gap:4px}
+.pz-tags i{font-style:normal;background:rgba(0,0,0,.3);border-radius:999px;padding:2px 8px;font-size:11.5px;color:#cfe}
+.pz-acoes{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.pz-acoes a,.pz-acoes button{font-size:12.5px;font-weight:700;border-radius:999px;padding:6px 10px;text-decoration:none;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.25);color:#fff}
+.pz-acoes button{border-color:rgba(47,209,111,.6);color:#5fe39a}
+.pz-preco{display:flex;flex-direction:column;align-items:flex-end;gap:2px;white-space:nowrap}
+.pz-preco strong{font-size:18px;font-weight:900;color:#ffd75e;font-variant-numeric:tabular-nums}
+.pz-melhor .pz-preco strong{color:#5fe39a}
+.pz-preco s{font-size:12px;color:var(--muted)}
+.pz-preco em{font-style:normal;font-size:18px}
+.pz-ok{background:rgba(47,209,111,.15);border:1px solid rgba(47,209,111,.5);color:#bff5d4;border-radius:14px;padding:10px 12px;font-size:14px;margin:0 0 10px}
+.pz-pagos{margin-top:12px}
+.pz-pagos div{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.pz-pagos div:first-of-type{border-top:0}
+.pz-pagos span{display:flex;flex-direction:column;min-width:0}
+.pz-pagos small{color:var(--muted);font-size:12px}
