@@ -1,5 +1,5 @@
 /* Service worker: deixa o app abrir sem internet e atualiza sozinho quando há versão nova */
-const VERSAO = 'lc-app-v42';
+const VERSAO = 'lc-app-v43';
 const BASE = new URL('./', self.location).pathname;
 const ARQUIVOS = [
   'index.html', 'style.css', 'extra.css', 'tema.css', 'pwa.css', 'transporte.css', 'investimentos.css', 'receitas.css', 'bebidas.css', 'paletas.css',
