@@ -12,7 +12,6 @@
 <link rel="stylesheet" href="investimentos.css">
 <link rel="stylesheet" href="receitas.css">
 <link rel="stylesheet" href="bebidas.css">
-<style>.pg-dest{color:#ffd54a;font-weight:900;font-size:1.15em;letter-spacing:0;line-height:1.2;text-shadow:0 1px 3px rgba(0,0,0,.5)}.tabs button[data-tab="pgart"]{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;height:auto!important;line-height:1.25!important}</style>
 <meta name="description" content="Lista de compras com voz, leitor de código de barras, gastos do mês, histórico, gasolina, transporte, investimentos e backup.">
 <meta name="theme-color" content="#06150d">
 <meta name="color-scheme" content="dark">
@@ -37,7 +36,6 @@
 <button type="button" role="tab" id="t-investir" aria-selected="false" aria-controls="p-investir" data-tab="investir">💹 Investir</button>
 <button type="button" role="tab" id="t-receitas" aria-selected="false" aria-controls="p-receitas" data-tab="receitas">🍳 Receitas</button>
 <button type="button" role="tab" id="t-bebidas" aria-selected="false" aria-controls="p-bebidas" data-tab="bebidas">🍹 Bebidas</button>
-<button type="button" role="tab" id="t-pgart" aria-selected="false" aria-controls="p-pgart" data-tab="pgart">🎨 <span class="pg-dest">PG Art em Papel · presentes personalizados</span></button>
 </div>
 <section id="p-lista" class="painel" role="tabpanel" aria-labelledby="t-lista">
 <section class="resumo" aria-label="Resumo do carrinho">
@@ -176,7 +174,6 @@
 <section id="p-investir" class="painel" role="tabpanel" aria-labelledby="t-investir" hidden></section>
 <section id="p-receitas" class="painel" role="tabpanel" aria-labelledby="t-receitas" hidden></section>
 <section id="p-bebidas" class="painel" role="tabpanel" aria-labelledby="t-bebidas" hidden></section>
-<section id="p-pgart" class="painel" role="tabpanel" aria-labelledby="t-pgart" hidden></section>
 </main>
 <script src="voz.js"></script>
 <script src="app.js"></script>
@@ -189,8 +186,6 @@
 <script src="contador.js"></script>
 <script src="compartilhar.js"></script>
 <script src="backup.js"></script>
-<script src="pgart.js"></script>
-<script>(function(){var h=document.querySelector('.pg-topo h2');if(h)h.innerHTML='🎨 <span class="pg-dest">PG Art em Papel</span>';})();</script>
 <script src="qr.js"></script>
 </body>
 </html>
