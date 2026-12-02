@@ -17,7 +17,7 @@ export default async function handler(req, res) {
     let value = null;
     for (const re of patterns) {
       const m = html.match(re);
-      if (m) { const n = Number(m[1].replace(/,/g, '')); if (n > 0 && n < 100) { value = n; break; } }
+      if (m) { const raw = m[1].trim(); const normalized = raw.includes(',') && !raw.includes('.') ? raw.replace(',', '.') : raw.replace(/,/g, ''); const n = Number(normalized); if (n > 0 && n < 100) { value = n; break; } }
     }
     if (!value) throw new Error('Não foi possível interpretar a cotação do Google Finance');
     return res.status(200).json({ value, timestamp: Date.now(), source: 'Google Finance', symbol: 'USD/BRL' });
