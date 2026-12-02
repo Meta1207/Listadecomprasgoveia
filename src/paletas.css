@@ -55,3 +55,30 @@ body[data-palette="rosa"] .tabs button[data-tab]{background:linear-gradient(180d
 body[data-palette="rosa"] .tabs button[aria-selected="true"]{box-shadow:0 6px 18px rgba(0,0,0,.35),inset 0 -4px 0 #fff}
 body[data-palette="rosa"] #form button[type="submit"],body[data-palette="rosa"] .power.ligado,body[data-palette="rosa"] #lista .b-salvar{background:linear-gradient(180deg,#f08bc2,#d95b9f);color:#2a1020;border-color:#ec72b5}
 body[data-palette="rosa"] .power{color:#ff91c9;border-color:#ec72b5;background:radial-gradient(circle at 50% 35%,#512342,#24101e)}
+
+/* Novas paletas: marrom, laranja e roxo */
+#paletaCores .paleta-opcoes{flex-wrap:wrap;max-width:calc(100vw - 64px);justify-content:flex-end}
+#paletaCores [data-palette-choice="marrom"] .amostra{background:#c58a5a}
+#paletaCores [data-palette-choice="laranja"] .amostra{background:#ff8a24}
+#paletaCores [data-palette-choice="roxa"] .amostra{background:#a78bfa}
+body[data-palette="marrom"]{--bg:#1a100b;--surface:rgba(62,39,25,.82);--fg:#fff4e9;--muted:#d0b39b;--accent:#c58a5a;--on-accent:#21140c;--danger:#ff7770;--line:rgba(220,165,120,.22);--warn:#e6b35b;color-scheme:dark;background:radial-gradient(900px 500px at 85% -10%,rgba(197,138,90,.2),transparent 60%),radial-gradient(700px 500px at -10% 40%,rgba(197,138,90,.09),transparent 60%),var(--bg)}
+body[data-palette="marrom"] h1 span,body[data-palette="marrom"] .total strong{color:#e0aa7d}
+body[data-palette="marrom"] .resumo{background:linear-gradient(135deg,#a96d43,#59351f);box-shadow:0 12px 28px rgba(169,109,67,.25)}
+body[data-palette="marrom"] .tabs button[data-tab]{background:linear-gradient(180deg,#c58a5a,#80502f);color:#fff}
+body[data-palette="marrom"] .tabs button[aria-selected="true"]{box-shadow:0 6px 18px rgba(0,0,0,.35),inset 0 -4px 0 #fff}
+body[data-palette="marrom"] #form button[type="submit"],body[data-palette="marrom"] .power.ligado,body[data-palette="marrom"] #lista .b-salvar{background:linear-gradient(180deg,#d9a174,#a96d43);color:#21140c;border-color:#c58a5a}
+body[data-palette="marrom"] .power{color:#e0aa7d;border-color:#c58a5a;background:radial-gradient(circle at 50% 35%,#57351f,#24150d)}
+body[data-palette="laranja"]{--bg:#1b1008;--surface:rgba(68,37,13,.82);--fg:#fff5e9;--muted:#e0b995;--accent:#ff8a24;--on-accent:#281304;--danger:#ff6e61;--line:rgba(255,165,80,.22);--warn:#ffd166;color-scheme:dark;background:radial-gradient(900px 500px at 85% -10%,rgba(255,138,36,.2),transparent 60%),radial-gradient(700px 500px at -10% 40%,rgba(255,138,36,.09),transparent 60%),var(--bg)}
+body[data-palette="laranja"] h1 span,body[data-palette="laranja"] .total strong{color:#ffa64d}
+body[data-palette="laranja"] .resumo{background:linear-gradient(135deg,#f18a24,#a84e12);box-shadow:0 12px 28px rgba(241,138,36,.25)}
+body[data-palette="laranja"] .tabs button[data-tab]{background:linear-gradient(180deg,#ff9d3d,#cf6418);color:#fff}
+body[data-palette="laranja"] .tabs button[aria-selected="true"]{box-shadow:0 6px 18px rgba(0,0,0,.35),inset 0 -4px 0 #fff}
+body[data-palette="laranja"] #form button[type="submit"],body[data-palette="laranja"] .power.ligado,body[data-palette="laranja"] #lista .b-salvar{background:linear-gradient(180deg,#ffad55,#f07a1c);color:#281304;border-color:#ff8a24}
+body[data-palette="laranja"] .power{color:#ffa64d;border-color:#ff8a24;background:radial-gradient(circle at 50% 35%,#65330e,#271407)}
+body[data-palette="roxa"]{--bg:#120d20;--surface:rgba(39,28,66,.84);--fg:#f5f0ff;--muted:#c2b4df;--accent:#a78bfa;--on-accent:#1a1030;--danger:#ff789f;--line:rgba(180,150,255,.22);--warn:#e3c1ff;color-scheme:dark;background:radial-gradient(900px 500px at 85% -10%,rgba(167,139,250,.2),transparent 60%),radial-gradient(700px 500px at -10% 40%,rgba(167,139,250,.09),transparent 60%),var(--bg)}
+body[data-palette="roxa"] h1 span,body[data-palette="roxa"] .total strong{color:#c4afff}
+body[data-palette="roxa"] .resumo{background:linear-gradient(135deg,#8665d8,#49317e);box-shadow:0 12px 28px rgba(134,101,216,.25)}
+body[data-palette="roxa"] .tabs button[data-tab]{background:linear-gradient(180deg,#a78bfa,#7052bd);color:#fff}
+body[data-palette="roxa"] .tabs button[aria-selected="true"]{box-shadow:0 6px 18px rgba(0,0,0,.35),inset 0 -4px 0 #fff}
+body[data-palette="roxa"] #form button[type="submit"],body[data-palette="roxa"] .power.ligado,body[data-palette="roxa"] #lista .b-salvar{background:linear-gradient(180deg,#bba6ff,#8c6de0);color:#1a1030;border-color:#a78bfa}
+body[data-palette="roxa"] .power{color:#c4afff;border-color:#a78bfa;background:radial-gradient(circle at 50% 35%,#38275f,#171027)}
