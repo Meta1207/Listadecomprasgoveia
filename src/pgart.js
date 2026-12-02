@@ -26,10 +26,11 @@
   const INTEIRAS = ['canecas-breno', 'kit-presenca', 'bloquinho-leanne'];
   const INSTAGRAM = 'https://instagram.com/pgarteempapel';
   // Caminho absoluto das fotos dentro da própria versão publicada do aplicativo.
-  const FOTO_MAP = {caderneta:1,'livro-bebe':2,'kit-curso':4,'kit-presenca':11,agenda:0,'agenda-beatriz':13,'agenda-carol':0,canecas:6,'canecas-breno':6,'canecas-camila':7,'kit-agenda-caneca':10,'kit-caneca-bloquinho':9,'copo-termico':8,'copo-croche':8,'copo-lena':8,'copo-lider':8,'bloquinho-leanne':3,'bloquinho-nomes':3,'caixinha-bailarina':5,'cofrinho-valentina':14,'natal-estacao-razao':12,'natal-canecas-verbo':6};
-  const fotoPos = f => { const i = FOTO_MAP[f] ?? 0; return ((i % 5) * 25) + '% ' + (Math.floor(i / 5) * 50) + '%'; };
-  const fotoDiv = (f, cls = '') => '<div class="pg-sprite ' + cls + '" style="background-position:' + fotoPos(f) + '"></div>';
-  const SPRITE_URL = new URL('pgart-sprite.webp', document.currentScript.src).href;
+  const FOTO_MAP = {caderneta:1,'livro-bebe':2,'kit-curso':4,'kit-presenca':10,agenda:0,'agenda-beatriz':0,'agenda-carol':0,canecas:6,'canecas-breno':6,'canecas-camila':7,'kit-agenda-caneca':0,'kit-caneca-bloquinho':9,'copo-termico':8,'copo-croche':8,'copo-lena':8,'copo-lider':8,'bloquinho-leanne':3,'bloquinho-nomes':3,'caixinha-bailarina':14,'cofrinho-valentina':14,'natal-estacao-razao':12,'natal-canecas-verbo':12};
+  const fotoIndice = f => FOTO_MAP[f] ?? 0;
+  const fotoPos = f => ((fotoIndice(f) % 5) * 25) + '% 50%';
+  const fotoUrl = f => new URL('pgart-strip-' + (Math.floor(fotoIndice(f) / 5) + 1) + '.webp', document.currentScript.src).href;
+  const fotoDiv = (f, cls = '') => '<div class="pg-sprite ' + cls + '" style="background-image:url(' + fotoUrl(f) + ');background-position:' + fotoPos(f) + '"></div>';
   const painel = document.getElementById('p-pgart');
   if (!painel) return;
   const brl = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
@@ -90,7 +91,7 @@
 .pg-ig{flex:none;display:flex;flex-direction:column;align-items:center;gap:3px;color:#fff;font-size:10px;font-weight:800;line-height:1;text-decoration:none}
 .pg-ig svg{display:block;box-sizing:content-box;width:54px;height:54px;padding:3px;background:#fff;border-radius:8px;box-shadow:0 4px 10px rgba(0,0,0,.25)}
  .pg-nota{text-align:center;font-size:12.5px;color:var(--muted,#9cc2a9);margin:14px 4px 0}`;
-  css.textContent += '.pg-sprite{background-image:url("' + SPRITE_URL + '");background-size:500% 300%;background-repeat:no-repeat}.pg-principal .pg-sprite{width:100%;aspect-ratio:1/1}.pg-miniaturas .pg-sprite{width:100%;height:100%}.pg-tela .pg-modal-foto{width:min(100%,72vh);aspect-ratio:1/1;max-height:72vh;background-size:500% 300%;border-radius:14px}';
+  css.textContent += '.pg-sprite{display:block;background-size:500% 100%;background-repeat:no-repeat;background-color:#fff}.pg-principal .pg-sprite{width:100%;aspect-ratio:1/1}.pg-miniaturas .pg-sprite{width:100%;height:100%}.pg-tela .pg-modal-foto{width:min(100%,72vh);aspect-ratio:1/1;max-height:72vh;background-size:500% 100%;background-repeat:no-repeat;border-radius:14px}';
   document.head.appendChild(css);
 
   painel.innerHTML = `
@@ -122,6 +123,7 @@ ${botao(textoPedido(nome, preco, extra), preco == null ? 'Falar no WhatsApp' : '
     const [nome, , , fotos] = atual;
     idx = (idx + fotos.length) % fotos.length;
     const modalFoto = tela.querySelector('.pg-modal-foto');
+    modalFoto.style.backgroundImage = 'url(' + fotoUrl(fotos[idx]) + ')';
     modalFoto.style.backgroundPosition = fotoPos(fotos[idx]);
     modalFoto.setAttribute('aria-label', nome);
     tela.querySelector('p').textContent = nome + (fotos.length > 1 ? ` · ${idx + 1} de ${fotos.length}` : '');
@@ -147,6 +149,7 @@ ${botao(textoPedido(nome, preco, extra), preco == null ? 'Falar no WhatsApp' : '
     let sel = 0;
     card.querySelectorAll('.pg-miniaturas button').forEach(b => b.addEventListener('click', () => {
       sel = +b.dataset.i;
+      principal.style.backgroundImage = 'url(' + fotoUrl(fotos[sel]) + ')';
       principal.style.backgroundPosition = fotoPos(fotos[sel]);
       principal.classList.toggle('inteira', INTEIRAS.includes(fotos[sel]));
       card.querySelectorAll('.pg-miniaturas button').forEach(o => o.setAttribute('aria-pressed', String(o === b)));
