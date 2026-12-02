@@ -28,13 +28,16 @@
 <body>
 <main>
 <h1>Lista de <span>Compras</span></h1>
-<div id="paletaCores" role="group" aria-label="Escolher paleta de cores">
-<span class="paleta-titulo">🎨 Cores do aplicativo</span>
-<button type="button" data-palette-choice="preta" aria-pressed="false"><span class="amostra"></span>Preta</button>
-<button type="button" data-palette-choice="verde" aria-pressed="true"><span class="amostra"></span>Verde</button>
-<button type="button" data-palette-choice="amarela" aria-pressed="false"><span class="amostra"></span>Amarelo</button>
-<button type="button" data-palette-choice="azul" aria-pressed="false"><span class="amostra"></span>Azul</button>
+<details id="paletaCores">
+<summary aria-label="Personalizar cor do aplicativo">🎨 Tema</summary>
+<div class="paleta-opcoes" role="group" aria-label="Escolher paleta de cores">
+<button type="button" data-palette-choice="preta" aria-label="Tema preto" title="Preto" aria-pressed="false"><span class="amostra"></span></button>
+<button type="button" data-palette-choice="verde" aria-label="Tema verde" title="Verde" aria-pressed="true"><span class="amostra"></span></button>
+<button type="button" data-palette-choice="amarela" aria-label="Tema amarelo" title="Amarelo" aria-pressed="false"><span class="amostra"></span></button>
+<button type="button" data-palette-choice="azul" aria-label="Tema azul" title="Azul" aria-pressed="false"><span class="amostra"></span></button>
+<button type="button" data-palette-choice="vermelha" aria-label="Tema vermelho" title="Vermelho" aria-pressed="false"><span class="amostra"></span></button>
 </div>
+</details>
 <div class="tabs" role="tablist" aria-label="Seções">
 <button type="button" role="tab" id="t-lista" aria-selected="true" aria-controls="p-lista" data-tab="lista">Lista</button>
 <button type="button" role="tab" id="t-gastos" aria-selected="false" aria-controls="p-gastos" data-tab="gastos">Gastos</button>

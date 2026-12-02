@@ -1,13 +1,17 @@
 /* Paletas visuais independentes: não alteram dados nem funcionalidades do app */
-#paletaCores{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 14px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
-#paletaCores .paleta-titulo{font-size:13px;color:var(--muted);font-weight:700;margin-right:auto}
-#paletaCores button{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border:2px solid transparent;border-radius:999px;background:rgba(255,255,255,.08);color:var(--fg);font-size:12px;font-weight:700}
-#paletaCores button[aria-pressed="true"]{border-color:var(--fg);box-shadow:0 0 0 2px var(--accent)}
-#paletaCores .amostra{width:12px;height:12px;border-radius:50%;border:1px solid rgba(255,255,255,.35);display:inline-block}
+#paletaCores{position:relative;display:flex;justify-content:flex-end;margin:-6px 0 8px;padding:0;border:0;background:transparent}
+#paletaCores summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.035);color:var(--muted);font-size:11px;opacity:.72}
+#paletaCores summary::-webkit-details-marker{display:none}
+#paletaCores[open] summary{opacity:1;border-color:var(--accent)}
+#paletaCores .paleta-opcoes{position:absolute;z-index:20;right:0;top:calc(100% + 5px);display:flex;gap:7px;padding:8px;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:0 8px 24px rgba(0,0,0,.3)}
+#paletaCores button{width:27px;height:27px;display:grid;place-items:center;padding:0;border:2px solid transparent;border-radius:50%;background:transparent}
+#paletaCores button[aria-pressed="true"]{border-color:var(--fg);box-shadow:0 0 0 1px var(--accent)}
+#paletaCores .amostra{width:15px;height:15px;border-radius:50%;border:1px solid rgba(255,255,255,.4);display:block}
 #paletaCores [data-palette-choice="preta"] .amostra{background:#090b0e}
 #paletaCores [data-palette-choice="verde"] .amostra{background:#22d46f}
 #paletaCores [data-palette-choice="amarela"] .amostra{background:#f0bd27}
 #paletaCores [data-palette-choice="azul"] .amostra{background:#3297f0}
+#paletaCores [data-palette-choice="vermelha"] .amostra{background:#e04444}
 body[data-palette="preta"]{--bg:#080a0d;--surface:#15191f;--fg:#f2f4f7;--muted:#a3acb8;--accent:#d6dbe2;--on-accent:#101318;--danger:#ff6868;--line:#303741;--warn:#d6dbe2;color-scheme:dark;background:radial-gradient(900px 500px at 85% -10%,rgba(210,220,235,.09),transparent 60%),radial-gradient(700px 500px at -10% 40%,rgba(210,220,235,.045),transparent 60%),var(--bg)}
 body[data-palette="preta"] h1 span,body[data-palette="preta"] .total strong{color:#f2f4f7}
 body[data-palette="preta"] .resumo{background:linear-gradient(135deg,#343b46,#171c24);box-shadow:0 12px 28px rgba(0,0,0,.35)}
@@ -34,3 +38,11 @@ body[data-palette="azul"] .power{background:radial-gradient(circle at 50% 35%,#1
 body[data-palette="verde"] .power{background:radial-gradient(circle at 50% 35%,#0f3a24,#07190f)}
 body[data-palette="azul"] #lista li .precos .sub b,body[data-palette="azul"] .resumo-box strong{color:#fff}
 body[data-palette="amarela"] #lista li .precos .sub b,body[data-palette="amarela"] .resumo-box strong{color:#fff}
+
+body[data-palette="vermelha"]{--bg:#18090b;--surface:rgba(65,20,25,.78);--fg:#fff0f0;--muted:#d8a7aa;--accent:#e04444;--on-accent:#fff;--danger:#ff7777;--line:rgba(255,130,140,.22);--warn:#ffb0a0;color-scheme:dark;background:radial-gradient(900px 500px at 85% -10%,rgba(224,68,68,.2),transparent 60%),radial-gradient(700px 500px at -10% 40%,rgba(224,68,68,.09),transparent 60%),var(--bg)}
+body[data-palette="vermelha"] h1 span,body[data-palette="vermelha"] .total strong{color:#ff7777}
+body[data-palette="vermelha"] .resumo{background:linear-gradient(135deg,#d83c48,#821d2b);box-shadow:0 12px 28px rgba(216,60,72,.25)}
+body[data-palette="vermelha"] .tabs button[data-tab]{background:linear-gradient(180deg,#ed6666,#a92c38);color:#fff}
+body[data-palette="vermelha"] .tabs button[aria-selected="true"]{box-shadow:0 6px 18px rgba(0,0,0,.35),inset 0 -4px 0 #fff}
+body[data-palette="vermelha"] #form button[type="submit"],body[data-palette="vermelha"] .power.ligado,body[data-palette="vermelha"] #lista .b-salvar{background:linear-gradient(180deg,#f06c6c,#d63b48);color:#fff;border-color:#e04444}
+body[data-palette="vermelha"] .power{color:#ff7777;border-color:#e04444;background:radial-gradient(circle at 50% 35%,#4a171d,#210b0f)}
