@@ -91,7 +91,7 @@
 <section class="pg-topo"><h2>🎨 PG Art em Papel</h2><p>Presentes e papelaria personalizados, feitos com carinho para cada ocasião.</p>
 <div class="pg-acoes">${botao('Olá, PG Art em Papel! Vi seus produtos no app e gostaria de fazer um orçamento.', 'Chamar no WhatsApp', 'grande')}<a class="pg-ig" href="${INSTAGRAM}" target="_blank" rel="noopener" aria-label="Abrir o Instagram @pgarteempapel">${QR_IG}<span>Instagram</span></a></div></section>
 <div class="pg-grade">${PRODUTOS.map(([nome, preco, extra, fotos]) => `
-<article class="pg-card"><div class="pg-fotos"><button type="button" class="pg-principal" aria-label="Ver fotos de ${esc(nome)}"><img src="pgart/${fotos[0]}.webp" alt="${esc(nome)}"${INTEIRAS.includes(fotos[0]) ? ' class="inteira"' : ''}></button>${fotos.length > 1 ? `<span class="pg-qtd">📷 ${fotos.length} fotos</span>` : ''}</div>${fotos.length > 1 ? `<div class="pg-miniaturas">${fotos.map((f, i) => `<button type="button" data-i="${i}" aria-pressed="${i === 0}" aria-label="Foto ${i + 1} de ${fotos.length}"><img src="pgart/${f}.webp" alt=""></button>`).join('')}</div>` : ''}
+<article class="pg-card"><div class="pg-fotos"><button type="button" class="pg-principal" aria-label="Ver fotos de ${esc(nome)}"><img src="https://lista-de-compras-emiuiyv0x-goveia.vercel.app/src/pgart/${fotos[0]}.webp" alt="${esc(nome)}"${INTEIRAS.includes(fotos[0]) ? ' class="inteira"' : ''}></button>${fotos.length > 1 ? `<span class="pg-qtd">📷 ${fotos.length} fotos</span>` : ''}</div>${fotos.length > 1 ? `<div class="pg-miniaturas">${fotos.map((f, i) => `<button type="button" data-i="${i}" aria-pressed="${i === 0}" aria-label="Foto ${i + 1} de ${fotos.length}"><img src="https://lista-de-compras-emiuiyv0x-goveia.vercel.app/src/pgart/${f}.webp" alt=""></button>`).join('')}</div>` : ''}
 <div class="pg-info"><b>${esc(nome)}</b>${blocoPreco(preco, extra)}
 ${botao(textoPedido(nome, preco, extra), preco == null ? 'Falar no WhatsApp' : 'Pedir no WhatsApp')}</div></article>`).join('')}
 </div>
@@ -106,7 +106,7 @@ ${botao(textoPedido(nome, preco, extra), preco == null ? 'Falar no WhatsApp' : '
   const mostrar = () => {
     const [nome, , , fotos] = atual;
     idx = (idx + fotos.length) % fotos.length;
-    tela.querySelector('img').src = 'pgart/' + fotos[idx] + '.webp';
+    tela.querySelector('img').src = 'https://lista-de-compras-emiuiyv0x-goveia.vercel.app/src/pgart/' + fotos[idx] + '.webp';
     tela.querySelector('img').alt = nome;
     tela.querySelector('p').textContent = nome + (fotos.length > 1 ? ` · ${idx + 1} de ${fotos.length}` : '');
     tela.querySelectorAll('.pg-seta').forEach(b => b.hidden = fotos.length < 2);
@@ -131,7 +131,7 @@ ${botao(textoPedido(nome, preco, extra), preco == null ? 'Falar no WhatsApp' : '
     let sel = 0;
     card.querySelectorAll('.pg-miniaturas button').forEach(b => b.addEventListener('click', () => {
       sel = +b.dataset.i;
-      principal.src = 'pgart/' + fotos[sel] + '.webp';
+      principal.src = 'https://lista-de-compras-emiuiyv0x-goveia.vercel.app/src/pgart/' + fotos[sel] + '.webp';
       principal.classList.toggle('inteira', INTEIRAS.includes(fotos[sel]));
       card.querySelectorAll('.pg-miniaturas button').forEach(o => o.setAttribute('aria-pressed', String(o === b)));
     }));
