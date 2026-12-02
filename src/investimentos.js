@@ -244,7 +244,7 @@ async function atualizarDolar(forcar) {
   if (buscandoDolar || (!forcar && dolarAtual && Date.now() - Number(dolarAtual.timestamp || 0) * 1000 < 55e3)) return;
   buscandoDolar = true; renderDolar();
   try {
-    const r = await fetch('/api/dolar', { cache: 'no-store' });
+    const r = await fetch('https://economia.awesomeapi.com.br/json/last/USD-BRL', { cache: 'no-store' });
     if (!r.ok) throw new Error('HTTP ' + r.status);
     const j = await r.json();
     if (!j || !j.USDBRL || !(+j.USDBRL.bid > 0) || !(+j.USDBRL.ask > 0)) throw new Error('Cotação inválida');
