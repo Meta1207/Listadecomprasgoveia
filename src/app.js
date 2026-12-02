@@ -360,16 +360,9 @@ t.addEventListener('click', () => mostrarAba(t.dataset.tab)));
 let editando = -1;
 let filtro = 'Todos';
 function renderFiltros() {
-$('filtros').hidden = itens.length === 0;
-const rolagem = $('filtros').scrollLeft;
-$('filtros').innerHTML = ['Todos', ...CATS].map(c => {
-const n = c === 'Todos' ? itens.length : itens.filter(it => it.cat === c).length;
-return `<button type="button" data-f="${esc(c)}" data-n="${n}" aria-pressed="${c === filtro}">${c === 'Todos' ? '🛒 ' : (ICONE_CAT[c] || '') + ' '}${esc(c)} (${n})</button>`;
-}).join('');
-$('filtros').scrollLeft = rolagem;
-const vazioCat = filtro !== 'Todos' && itens.length && !itens.some(it => it.cat === filtro);
-$('vazioCat').hidden = !vazioCat;
-if (vazioCat) $('vazioCat').textContent = 'Nenhum item em ' + filtro + ' na lista.';
+$('filtros').hidden = true;
+$('filtros').innerHTML = '';
+$('vazioCat').hidden = true;
 }
 function renderResumo() {
 const tot = somaItens(itens);
