@@ -95,6 +95,7 @@ const painel = $('p-investir');
 if (!painel) return;
 painel.innerHTML = `
 <section class="iv-hero" id="ivHero" aria-live="polite"></section>
+<section class="card iv-dollar" id="ivDollar" aria-live="polite"><div class="iv-dollar-loading">💵 Carregando cotação do dólar…</div></section>
 <div class="iv-sec"><h3>Carteira por classe</h3><b id="ivTotCls"></b></div>
 <div class="iv-tiles" id="ivTiles"></div>
 <section class="card iv-graf"><h3>Alocação da carteira</h3><div id="ivDonut"></div></section>
@@ -212,6 +213,44 @@ function infoProv() {
   const d = new Date(divInfo.hora), hoje = isoDe(d) === hojeISO();
   const quando = (hoje ? 'hoje' : fmtData(isoDe(d))) + ' às ' + d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
   return `🤖 Dividendos lançados automaticamente · conferido ${quando}${divInfo.n ? ` · ${divInfo.n} ${divInfo.n === 1 ? 'novo' : 'novos'}` : ''}`;
+}
+
+
+/* ---------- Dólar comercial intradiário ---------- */
+let dolarAtual = null, buscandoDolar = false, erroDolar = false;
+const usdBrl = v => (+v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 4, maximumFractionDigits: 4 });
+function renderDolar() {
+  const el = $('ivDollar');
+  if (!el) return;
+  if (buscandoDolar && !dolarAtual) {
+    el.innerHTML = '<div class="iv-dollar-loading">💵 Buscando cotação do dólar…</div>';
+    return;
+  }
+  if (!dolarAtual) {
+    el.innerHTML = '<div class="iv-dollar-head"><span>🇺🇸 Dólar comercial</span><button type="button" class="iv-dollar-refresh" data-usd-refresh>↻ Atualizar</button></div><p class="iv-dollar-error">Não foi possível carregar a cotação agora.</p>';
+    return;
+  }
+  const alta = (+dolarAtual.pctChange || 0) >= 0;
+  const hora = dolarAtual.timestamp ? new Date(Number(dolarAtual.timestamp) * 1000) : new Date();
+  const horario = hora.toLocaleString('pt-BR', { day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit' });
+  el.innerHTML = `
+    <div class="iv-dollar-head"><span>🇺🇸 Dólar comercial <small>USD/BRL</small></span><button type="button" class="iv-dollar-refresh" data-usd-refresh ${buscandoDolar ? 'disabled' : ''} aria-label="Atualizar cotação do dólar">${buscandoDolar ? '…' : '↻'}</button></div>
+    <div class="iv-dollar-main"><strong>${usdBrl(dolarAtual.bid)}</strong><span class="${alta ? 'sobe' : 'desce'}">${alta ? '▲' : '▼'} ${Math.abs(+dolarAtual.pctChange || 0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}% hoje</span></div>
+    <div class="iv-dollar-grid"><div><small>Compra</small><b>${usdBrl(dolarAtual.bid)}</b></div><div><small>Venda</small><b>${usdBrl(dolarAtual.ask)}</b></div><div><small>Máxima</small><b>${usdBrl(dolarAtual.high)}</b></div><div><small>Mínima</small><b>${usdBrl(dolarAtual.low)}</b></div></div>
+    <div class="iv-dollar-foot"><span>${erroDolar ? '⚠️ Exibindo última cotação recebida' : '● Atualização automática a cada 60 s'}</span><span>Atualizado: ${horario}</span></div>
+    <div class="iv-dollar-source">Fonte: AwesomeAPI · cotação comercial indicativa, não é PTAX nem cotação de cartão</div>`;
+}
+async function atualizarDolar(forcar) {
+  if (buscandoDolar || (!forcar && dolarAtual && Date.now() - Number(dolarAtual.timestamp || 0) * 1000 < 55e3)) return;
+  buscandoDolar = true; renderDolar();
+  try {
+    const r = await fetch('/api/dolar', { cache: 'no-store' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const j = await r.json();
+    if (!j || !j.USDBRL || !(+j.USDBRL.bid > 0) || !(+j.USDBRL.ask > 0)) throw new Error('Cotação inválida');
+    dolarAtual = j.USDBRL; erroDolar = false;
+  } catch (e) { erroDolar = true; }
+  buscandoDolar = false; renderDolar();
 }
 
 /* ---------- Render ---------- */
@@ -605,11 +644,14 @@ async function atualizarProventos(forcar) {
   salvar();
 }
 painel.addEventListener('click', e => { if (e.target.closest('[data-sync]')) { atualizar(true); atualizarProventos(true); } });
+painel.addEventListener('click', e => { if (e.target.closest('[data-usd-refresh]')) atualizarDolar(true); });
 setInterval(() => { if (!document.hidden && pregaoAberto()) atualizar(); }, 60e3);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { render(); atualizar(); atualizarRef(); atualizarProventos(); } });
-tab && tab.addEventListener('click', () => { atualizar(); atualizarProventos(); });
+tab && tab.addEventListener('click', () => { atualizar(); atualizarProventos(); }); atualizarDolar();
 
 render();
+renderDolar(); atualizarDolar(true);
+setInterval(() => { if (!document.hidden) atualizarDolar(); }, 60e3);
 atualizar(); atualizarRef(); atualizarProventos();
 const porHash = () => { if (location.hash === '#investimentos') abrir(); };
 porHash();

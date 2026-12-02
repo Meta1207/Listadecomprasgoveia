@@ -144,3 +144,21 @@ border:1px solid rgba(247,201,72,.35);border-radius:24px;padding:18px 18px 16px;
 .tp-at b{font-size:14.5px!important;letter-spacing:-.02em}
 .iv-at em{font-style:normal;font-size:11.5px;font-weight:800;color:#cfe;white-space:nowrap}
 .iv-at em.sobe{color:#5fe39a}.iv-at em.desce{color:#ff8a80}
+
+/* Cotação do dólar na aba Investimentos */
+.iv-dollar{margin:12px 0;background:linear-gradient(135deg,rgba(20,194,168,.13),rgba(18,35,53,.82));border:1px solid rgba(20,194,168,.25)}
+.iv-dollar-head,.iv-dollar-main,.iv-dollar-foot{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.iv-dollar-head{font-weight:800;font-size:14px}
+.iv-dollar-head small{display:block;color:var(--muted,#9aa8b5);font-size:11px;font-weight:500;margin-top:2px}
+.iv-dollar-refresh{border:1px solid rgba(255,255,255,.16);border-radius:10px;background:rgba(255,255,255,.06);color:inherit;padding:7px 11px;font-size:15px}
+.iv-dollar-main{margin:12px 0 14px;flex-wrap:wrap}
+.iv-dollar-main strong{font-size:clamp(25px,7vw,34px);letter-spacing:-1px}
+.iv-dollar-main>span{font-size:12px;font-weight:800}
+.iv-dollar-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.iv-dollar-grid>div{background:rgba(0,0,0,.16);border-radius:10px;padding:9px 7px;min-width:0}
+.iv-dollar-grid small{display:block;color:var(--muted,#9aa8b5);font-size:10px;margin-bottom:4px}
+.iv-dollar-grid b{font-size:clamp(10px,2.8vw,13px);white-space:nowrap}
+.iv-dollar-foot{margin-top:12px;font-size:10px;color:var(--muted,#9aa8b5);flex-wrap:wrap}
+.iv-dollar-source{margin-top:6px;font-size:10px;color:var(--muted,#9aa8b5);line-height:1.4}
+.iv-dollar-loading,.iv-dollar-error{font-size:12px;color:var(--muted,#9aa8b5);padding:5px 0}
+@media(max-width:380px){.iv-dollar-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
