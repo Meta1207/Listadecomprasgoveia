@@ -22,6 +22,6 @@ export default async function handler(req, res) {
     if (!value) throw new Error('Não foi possível interpretar a cotação do Google Finance');
     return res.status(200).json({ value, timestamp: Date.now(), source: 'Google Finance', symbol: 'USD/BRL' });
   } catch (error) {
-    return res.status(502).json({ error: 'Cotação do Google Finance indisponível no momento.' });
+    return res.status(502).json({ error: 'Cotação do Google Finance indisponível no momento.', detail: String(error && error.message || error) });
   }
 }
