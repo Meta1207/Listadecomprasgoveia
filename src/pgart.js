@@ -26,7 +26,10 @@
   const INTEIRAS = ['canecas-breno', 'kit-presenca', 'bloquinho-leanne'];
   const INSTAGRAM = 'https://instagram.com/pgarteempapel';
   // Caminho absoluto das fotos dentro da própria versão publicada do aplicativo.
-  const FOTO_BASE = new URL('pgart/', document.currentScript.src).href;
+  const FOTO_MAP = {caderneta:1,'livro-bebe':2,'kit-curso':4,'kit-presenca':11,agenda:0,'agenda-beatriz':13,'agenda-carol':0,canecas:6,'canecas-breno':6,'canecas-camila':7,'kit-agenda-caneca':10,'kit-caneca-bloquinho':9,'copo-termico':8,'copo-croche':8,'copo-lena':8,'copo-lider':8,'bloquinho-leanne':3,'bloquinho-nomes':3,'caixinha-bailarina':5,'cofrinho-valentina':14,'natal-estacao-razao':12,'natal-canecas-verbo':6};
+  const fotoPos = f => { const i = FOTO_MAP[f] ?? 0; return ((i % 5) * 25) + '% ' + (Math.floor(i / 5) * 50) + '%'; };
+  const fotoDiv = (f, cls = '') => '<div class="pg-sprite ' + cls + '" style="background-position:' + fotoPos(f) + '"></div>';
+  const SPRITE_URL = new URL('pgart-sprite.webp', document.currentScript.src).href;
   const painel = document.getElementById('p-pgart');
   if (!painel) return;
   const brl = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
@@ -86,14 +89,15 @@
 .pg-acoes .pg-zap.grande{flex:1;min-width:0;margin:0;max-width:none}
 .pg-ig{flex:none;display:flex;flex-direction:column;align-items:center;gap:3px;color:#fff;font-size:10px;font-weight:800;line-height:1;text-decoration:none}
 .pg-ig svg{display:block;box-sizing:content-box;width:54px;height:54px;padding:3px;background:#fff;border-radius:8px;box-shadow:0 4px 10px rgba(0,0,0,.25)}
-.pg-nota{text-align:center;font-size:12.5px;color:var(--muted,#9cc2a9);margin:14px 4px 0}`;
+ .pg-nota{text-align:center;font-size:12.5px;color:var(--muted,#9cc2a9);margin:14px 4px 0}`;
+  css.textContent += '.pg-sprite{background-image:url("' + SPRITE_URL + '");background-size:500% 300%;background-repeat:no-repeat}.pg-principal .pg-sprite{width:100%;aspect-ratio:1/1}.pg-miniaturas .pg-sprite{width:100%;height:100%}.pg-tela .pg-modal-foto{width:min(100%,72vh);aspect-ratio:1/1;max-height:72vh;background-size:500% 300%;border-radius:14px}';
   document.head.appendChild(css);
 
   painel.innerHTML = `
 <section class="pg-topo"><h2>🎨 <span class="pg-dest">PG Art em Papel</span></h2><p>Presentes e papelaria personalizados, feitos com carinho para cada ocasião.</p>
 <div class="pg-acoes">${botao('Olá, PG Art em Papel! Vi seus produtos no app e gostaria de fazer um orçamento.', 'Chamar no WhatsApp', 'grande')}<a class="pg-ig" href="${INSTAGRAM}" target="_blank" rel="noopener" aria-label="Abrir o Instagram @pgarteempapel"><span>Instagram</span></a></div></section>
 <div class="pg-grade">${PRODUTOS.map(([nome, preco, extra, fotos]) => `
-<article class="pg-card"><div class="pg-fotos"><button type="button" class="pg-principal" aria-label="Ver fotos de ${esc(nome)}"><img src="${FOTO_BASE}${fotos[0]}.webp" alt="${esc(nome)}"${INTEIRAS.includes(fotos[0]) ? ' class="inteira"' : ''}></button>${fotos.length > 1 ? `<span class="pg-qtd">📷 ${fotos.length} fotos</span>` : ''}</div>${fotos.length > 1 ? `<div class="pg-miniaturas">${fotos.map((f, i) => `<button type="button" data-i="${i}" aria-pressed="${i === 0}" aria-label="Foto ${i + 1} de ${fotos.length}"><img src="${FOTO_BASE}${f}.webp" alt=""></button>`).join('')}</div>` : ''}
+<article class="pg-card"><div class="pg-fotos"><button type="button" class="pg-principal" aria-label="Ver fotos de ${esc(nome)}">${fotoDiv(fotos[0], INTEIRAS.includes(fotos[0]) ? 'inteira' : '')}</button>${fotos.length > 1 ? `<span class="pg-qtd">📷 ${fotos.length} fotos</span>` : ''}</div>${fotos.length > 1 ? `<div class="pg-miniaturas">${fotos.map((f, i) => `<button type="button" data-i="${i}" aria-pressed="${i === 0}" aria-label="Foto ${i + 1} de ${fotos.length}">${fotoDiv(f)}</button>`).join('')}</div>` : ''}
 <div class="pg-info"><b>${esc(nome)}</b>${blocoPreco(preco, extra)}
 ${botao(textoPedido(nome, preco, extra), preco == null ? 'Falar no WhatsApp' : 'Pedir no WhatsApp')}</div></article>`).join('')}
 </div>
@@ -111,14 +115,15 @@ ${botao(textoPedido(nome, preco, extra), preco == null ? 'Falar no WhatsApp' : '
   // Galeria: miniaturas trocam a foto principal; tocar na foto abre em tela cheia
   const tela = document.createElement('div');
   tela.className = 'pg-tela'; tela.hidden = true;
-  tela.innerHTML = '<button type="button" class="pg-fechar" aria-label="Fechar">✕</button><button type="button" class="pg-seta pg-ant" aria-label="Foto anterior">‹</button><img alt=""><button type="button" class="pg-seta pg-prox" aria-label="Próxima foto">›</button><p></p>';
+  tela.innerHTML = '<button type="button" class="pg-fechar" aria-label="Fechar">✕</button><button type="button" class="pg-seta pg-ant" aria-label="Foto anterior">‹</button><div class="pg-sprite pg-modal-foto" role="img"></div><button type="button" class="pg-seta pg-prox" aria-label="Próxima foto">›</button><p></p>';
   document.body.appendChild(tela);
   let atual = null, idx = 0;
   const mostrar = () => {
     const [nome, , , fotos] = atual;
     idx = (idx + fotos.length) % fotos.length;
-    tela.querySelector('img').src = FOTO_BASE + fotos[idx] + '.webp';
-    tela.querySelector('img').alt = nome;
+    const modalFoto = tela.querySelector('.pg-modal-foto');
+    modalFoto.style.backgroundPosition = fotoPos(fotos[idx]);
+    modalFoto.setAttribute('aria-label', nome);
     tela.querySelector('p').textContent = nome + (fotos.length > 1 ? ` · ${idx + 1} de ${fotos.length}` : '');
     tela.querySelectorAll('.pg-seta').forEach(b => b.hidden = fotos.length < 2);
   };
@@ -138,11 +143,11 @@ ${botao(textoPedido(nome, preco, extra), preco == null ? 'Falar no WhatsApp' : '
 
   painel.querySelectorAll('.pg-card').forEach((card, n) => {
     const prod = PRODUTOS[n], fotos = prod[3];
-    const principal = card.querySelector('.pg-principal img');
+    const principal = card.querySelector('.pg-principal .pg-sprite');
     let sel = 0;
     card.querySelectorAll('.pg-miniaturas button').forEach(b => b.addEventListener('click', () => {
       sel = +b.dataset.i;
-      principal.src = FOTO_BASE + fotos[sel] + '.webp';
+      principal.style.backgroundPosition = fotoPos(fotos[sel]);
       principal.classList.toggle('inteira', INTEIRAS.includes(fotos[sel]));
       card.querySelectorAll('.pg-miniaturas button').forEach(o => o.setAttribute('aria-pressed', String(o === b)));
     }));
