@@ -1,0 +1,57 @@
+{
+  "id": "/src/index.html",
+  "name": "Lista de Compras",
+  "short_name": "Compras",
+  "description": "Lista de compras com voz, leitor de código de barras, gastos do mês, histórico, gasolina, transporte, investimentos e backup.",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "start_url": "./index.html?app=1",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "portrait",
+  "background_color": "#211a07",
+  "theme_color": "#211a07",
+  "categories": [
+    "shopping",
+    "finance",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-amarela.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Gasolina e transporte",
+      "short_name": "Transporte",
+      "url": "./index.html?app=1#transporte",
+      "icons": [
+        {
+          "src": "icons/icon-amarela.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "Histórico",
+      "short_name": "Histórico",
+      "url": "./index.html?app=1#historico",
+      "icons": [
+        {
+          "src": "icons/icon-amarela.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    }
+  ]
+}
