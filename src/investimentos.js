@@ -95,10 +95,9 @@ const painel = $('p-investir');
 if (!painel) return;
 painel.innerHTML = `
 <section class="iv-hero" id="ivHero" aria-live="polite"></section>
-<section class="card iv-dollar" id="ivDollar" aria-live="polite"><div class="iv-dollar-loading">💵 Carregando cotação do dólar…</div></section>
+<section class="card iv-dollar" id="ivDollar" aria-live="polite" style="text-align:center;font-size:32px;font-weight:800;padding:14px">5,89</section>
 <div class="iv-sec"><h3>Carteira por classe</h3><b id="ivTotCls"></b></div>
-<div class="iv-tiles" id="ivTiles"></div>
-<section class="card iv-graf"><h3>Alocação da carteira</h3><div id="ivDonut"></div></section>
+<div class="iv-tiles" id="ivTiles"></div><section class="card iv-graf"><h3>Alocação da carteira</h3><div id="ivDonut"></div></section>
 <section class="card iv-graf"><h3>Proventos · últimos 12 meses</h3><div id="ivProv"></div><p class="iv-nota" id="ivProvInfo" aria-live="polite"></p></section>
 <section class="card iv-add" id="ivAdd">
 <h3>Novo investimento</h3>
@@ -197,8 +196,7 @@ function grafProv() {
       const h = Math.max(2, d.t[k] / max * (base - topo)); y -= h;
       g += `<rect x="${x}" y="${y}" width="${bw}" height="${h}" rx="2" fill="${corDe(k)}" opacity="${at ? 1 : .7}"/>`;
     });
-    if (d.tot > 0) g += `<text x="${cx}" y="${y - 4}" text-anchor="middle" class="iv-bv">${esc(curto(d.tot).replace('R$', ''))}</text>`;
-    g += `<text x="${cx}" y="${base + 16}" text-anchor="middle" class="iv-bm${at ? ' at' : ''}">${MESES[+d.m.slice(5) - 1]}</text>`;
+    if (d.tot > 0) g += `<text x="${cx}" y="${y - 4}" text-anchor="middle" class="iv-bv">${esc(curto(d.tot).replace('R$', ''))}</text>`;    g += `<text x="${cx}" y="${base + 16}" text-anchor="middle" class="iv-bm${at ? ' at' : ''}">${MESES[+d.m.slice(5) - 1]}</text>`;
   });
   g += `<line x1="0" x2="${W}" y1="${base}" y2="${base}" stroke="rgba(255,255,255,.18)"/>`;
   return `<div class="iv-prov-top"><span>Total 12 meses <b>${brl(tot12)}</b></span><span>Média/mês <b>${brl(tot12 / 12)}</b></span></div>
@@ -222,23 +220,7 @@ const usdBrl = v => (+v || 0).toLocaleString('pt-BR', { style: 'currency', curre
 function renderDolar() {
   const el = $('ivDollar');
   if (!el) return;
-  if (buscandoDolar && !dolarAtual) {
-    el.innerHTML = '<div class="iv-dollar-loading">💵 Buscando cotação do dólar…</div>';
-    return;
-  }
-  if (!dolarAtual) {
-    el.innerHTML = '<div class="iv-dollar-head"><span>🇺🇸 Dólar comercial</span><button type="button" class="iv-dollar-refresh" data-usd-refresh>↻ Atualizar</button></div><p class="iv-dollar-error">Não foi possível carregar a cotação agora.</p>';
-    return;
-  }
-  const alta = (+dolarAtual.pctChange || 0) >= 0;
-  const hora = dolarAtual.timestamp ? new Date(Number(dolarAtual.timestamp) * 1000) : new Date();
-  const horario = hora.toLocaleString('pt-BR', { day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit' });
-  el.innerHTML = `
-    <div class="iv-dollar-head"><span>🇺🇸 Dólar comercial <small>USD/BRL</small></span><button type="button" class="iv-dollar-refresh" data-usd-refresh ${buscandoDolar ? 'disabled' : ''} aria-label="Atualizar cotação do dólar">${buscandoDolar ? '…' : '↻'}</button></div>
-    <div class="iv-dollar-main"><strong>${usdBrl(dolarAtual.bid)}</strong><span class="${alta ? 'sobe' : 'desce'}">${alta ? '▲' : '▼'} ${Math.abs(+dolarAtual.pctChange || 0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}% hoje</span></div>
-    <div class="iv-dollar-grid"><div><small>Compra</small><b>${usdBrl(dolarAtual.bid)}</b></div><div><small>Venda</small><b>${usdBrl(dolarAtual.ask)}</b></div><div><small>Máxima</small><b>${usdBrl(dolarAtual.high)}</b></div><div><small>Mínima</small><b>${usdBrl(dolarAtual.low)}</b></div></div>
-    <div class="iv-dollar-foot"><span>${erroDolar ? '⚠️ Exibindo última cotação recebida' : '● Atualização automática a cada 60 s'}</span><span>Atualizado: ${horario}</span></div>
-    <div class="iv-dollar-source">Fonte: AwesomeAPI · cotação comercial indicativa, não é PTAX nem cotação de cartão</div>`;
+  el.textContent = '5,89';
 }
 async function atualizarDolar(forcar) {
   if (buscandoDolar || (!forcar && dolarAtual && Date.now() - Number(dolarAtual.timestamp || 0) * 1000 < 55e3)) return;
@@ -297,8 +279,7 @@ ${pat > 0 ? `<div class="iv-seg">${seg}</div>` : ''}
   }).join('');
 
   $('ivDonut').innerHTML = donut(NOMES.map(k => ({ nome: k, ic: icDe(k), v: porCls[k] || 0, cor: corDe(k) })));
-  $('ivProv').innerHTML = grafProv();
-  $('ivProvInfo').textContent = infoProv();
+  $('ivProv').innerHTML = grafProv();  $('ivProvInfo').textContent = infoProv();
 
   // Formulário
   document.querySelectorAll('#ivSubs button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.c === sel)));
@@ -397,8 +378,7 @@ function irParaForm() { setTimeout(() => { try { $('ivAdd').scrollIntoView({ beh
 function abrir(foco) {
   if (tab) tab.click();
   if (NOMES.includes(foco)) { sel = foco; render(); irParaForm(); }
-  else setTimeout(() => { try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {} }, 30);
-}
+  else setTimeout(() => { try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {} }, 30);}
 document.querySelectorAll('.tabs [role="tab"]').forEach(t => t.addEventListener('click', () => {
   const ativo = t.dataset.tab === 'investir';
   painel.hidden = !ativo;
@@ -497,8 +477,7 @@ painel.addEventListener('submit', e => {
   const f = e.target;
   if (!f || !f.classList.contains('iv-mini')) return;
   e.preventDefault();
-  const ins = f.querySelectorAll('input');
-  const bad = el => { el.setCustomValidity('Valor inválido'); el.reportValidity(); setTimeout(() => el.setCustomValidity(''), 1500); };
+  const ins = f.querySelectorAll('input');  const bad = el => { el.setCustomValidity('Valor inválido'); el.reportValidity(); setTimeout(() => el.setCustomValidity(''), 1500); };
   const a = ativos.find(x => x.id === Number(f.dataset.cot || f.dataset.prov || f.dataset.comprar || f.dataset.aporte || f.dataset.aplicar || f.dataset.resgatar));
   if (!a) return;
   const v = parseValor(ins[0].value);
@@ -597,8 +576,7 @@ async function atualizarRef(forcar) {
     if (!r.ok) return;
     const j = (await r.json()).ref || {};
     if (j.cdi > 0) ref.cdi = r2(j.cdi);
-    if (j.ipca != null && isFinite(j.ipca)) ref.ipca = r2(j.ipca);
-    if (j.selic > 0) ref.selic = r2(j.selic);
+    if (j.ipca != null && isFinite(j.ipca)) ref.ipca = r2(j.ipca);    if (j.selic > 0) ref.selic = r2(j.selic);
     ref.refData = j.data || ''; ref.refEm = Date.now();
     salvar();
   } catch (e) {}
