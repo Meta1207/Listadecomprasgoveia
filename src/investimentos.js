@@ -95,7 +95,7 @@ const painel = $('p-investir');
 if (!painel) return;
 painel.innerHTML = `
 <section class="iv-hero" id="ivHero" aria-live="polite"></section>
-<section class="card iv-dollar" id="ivDollar" aria-live="polite" style="text-align:center;font-size:32px;font-weight:800;padding:14px">💵 USD 5,89</section>
+<section class="card iv-dollar" id="ivDollar" aria-live="polite" style="text-align:center;font-size:32px;font-weight:800;padding:14px">$ USD 5,89</section>
 <div class="iv-sec"><h3>Carteira por classe</h3><b id="ivTotCls"></b></div>
 <div class="iv-tiles" id="ivTiles"></div><section class="card iv-graf"><h3>Alocação da carteira</h3><div id="ivDonut"></div></section>
 <section class="card iv-graf"><h3>Proventos · últimos 12 meses</h3><div id="ivProv"></div><p class="iv-nota" id="ivProvInfo" aria-live="polite"></p></section>
@@ -220,7 +220,7 @@ const usdBrl = v => (+v || 0).toLocaleString('pt-BR', { style: 'currency', curre
 function renderDolar() {
   const el = $('ivDollar');
   if (!el) return;
-  el.textContent = '💵 USD 5,89';
+  el.textContent = '$ USD 5,89';
 }
 async function atualizarDolar(forcar) {
   if (buscandoDolar || (!forcar && dolarAtual && Date.now() - Number(dolarAtual.timestamp || 0) * 1000 < 55e3)) return;
