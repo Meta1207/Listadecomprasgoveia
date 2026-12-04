@@ -125,6 +125,18 @@
         background: #1e5631; border: 1px solid rgba(0,0,0,0.18); pointer-events: none;
       }
       .theme-label { font-size: 0.625rem; line-height: 1; font-weight: 700; letter-spacing: 0.02em; color: var(--dim); text-transform: uppercase; }
+      .qr-wrap { position: relative; flex-shrink: 0; display:flex; flex-direction:column; align-items:center; gap:.125rem; }
+      .qr-toggle { width:2rem;height:2rem;min-height:2rem;min-width:2rem;border-radius:9999px;border:1px solid var(--border);background:var(--surface);color:var(--text);display:grid;place-items:center;padding:0;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.12); }
+      .qr-label { font-size:.625rem;line-height:1;font-weight:700;color:var(--dim);text-transform:uppercase; }
+      .qr-modal { position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.58);display:flex;align-items:center;justify-content:center;padding:1rem; }
+      .qr-card { width:min(100%,22rem);background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:1rem;padding:1.25rem;text-align:center;box-shadow:0 16px 40px rgba(0,0,0,.25); }
+      .qr-card h2 { margin:0;font-size:1.25rem; }
+      .qr-card p { color:var(--dim);font-size:.875rem;margin:.35rem 0 .8rem; }
+      .qr-image { display:block;width:min(100%,17rem);aspect-ratio:1;margin:0 auto .75rem;object-fit:contain;background:#fff;border-radius:.5rem;padding:.5rem; }
+      .qr-url { display:block;overflow-wrap:anywhere;font-size:.75rem;color:var(--dim);margin-bottom:.8rem; }
+      .qr-actions { display:flex;gap:.5rem; }
+      .qr-actions button { flex:1; }
+      .qr-close { background:transparent!important;color:var(--text)!important;border:1px solid var(--border)!important; }
       .palette {
         position: absolute; top: calc(100% + 0.5rem); right: 0; z-index: 50;
         width: 17.5rem; max-width: calc(100vw - 2rem);
@@ -408,6 +420,12 @@
         <div class="top-bar">
           <h1 class="font-display">O que falta comprar?</h1>
 
+          <div class="qr-wrap">
+            <button type="button" class="qr-toggle" id="qrToggle" aria-label="Mostrar QR Code para compartilhar a lista" title="QR Code">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v2M14 20h2M19 19h2v2h-2z"/></svg>
+            </button>
+            <span class="qr-label" aria-hidden="true">QR Code</span>
+          </div>
           <!-- Tema: botãozinho redondo no canto — toque para abrir as cores -->
           <div class="theme-wrap">
             <button type="button" class="theme-toggle" id="themeToggle" aria-label="Tema — escolher a cor do aplicativo" aria-expanded="false" aria-controls="palettePanel" title="Tema">
@@ -511,6 +529,20 @@
       <section class="list" id="listSection" aria-label="Itens da lista"></section>
     </main>
 
+
+    <div class="qr-modal" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrTitle" hidden>
+      <div class="qr-card">
+        <h2 id="qrTitle" class="font-display">Compartilhar Nova Lista</h2>
+        <p>Aponte a câmera do outro celular para acessar a lista.</p>
+        <img class="qr-image" id="qrImage" alt="QR Code para abrir a Nova Lista de Compras" />
+        <span class="qr-url" id="qrUrlText">https://lista-de-compras-goveia.vercel.app/nova-lista/</span>
+        <div class="qr-actions">
+          <button type="button" id="qrShare">Compartilhar link</button>
+          <button type="button" class="qr-close" id="qrClose">Fechar</button>
+        </div>
+      </div>
+    </div>
+
     <datalist id="lista-categorias"></datalist>
 
     <script>
@@ -534,6 +566,28 @@
           { name: "Sabão em pó", category: "Limpeza", unit: "pacote" },
           { name: "Papel higiênico", category: "Higiene", unit: "pacote" }
         ];
+
+
+        var publicListUrl = "https://lista-de-compras-goveia.vercel.app/nova-lista/";
+        var qrModal = document.getElementById("qrModal");
+        var qrImage = document.getElementById("qrImage");
+        document.getElementById("qrToggle").addEventListener("click", function () {
+          qrImage.src = "https://api.qrserver.com/v1/create-qr-code/?size=360x360&margin=12&data=" + encodeURIComponent(publicListUrl);
+          qrModal.hidden = false;
+        });
+        document.getElementById("qrClose").addEventListener("click", function () { qrModal.hidden = true; });
+        qrModal.addEventListener("click", function (e) { if (e.target === qrModal) qrModal.hidden = true; });
+        document.addEventListener("keydown", function (e) { if (e.key === "Escape") qrModal.hidden = true; });
+        document.getElementById("qrShare").addEventListener("click", async function () {
+          try {
+            if (navigator.share) await navigator.share({ title: "Nova Lista de Compras", url: publicListUrl });
+            else if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(publicListUrl);
+              this.textContent = "Link copiado!";
+              var btn = this; setTimeout(function () { btn.textContent = "Compartilhar link"; }, 1800);
+            } else { window.prompt("Copie o link da lista:", publicListUrl); }
+          } catch (e) {}
+        });
 
         var items = [];
         var nextId = 1;
