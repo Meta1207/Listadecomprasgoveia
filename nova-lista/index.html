@@ -572,7 +572,22 @@
         var qrModal = document.getElementById("qrModal");
         var qrImage = document.getElementById("qrImage");
         document.getElementById("qrToggle").addEventListener("click", function () {
-          qrImage.src = "https://api.qrserver.com/v1/create-qr-code/?size=360x360&margin=12&data=" + encodeURIComponent(publicListUrl);
+          qrImage.onerror = function () {
+            if (this.dataset.fallback !== "1") {
+              this.dataset.fallback = "1";
+              this.src = "https://api.qrserver.com/v1/create-qr-code/?size=360x360&format=png&margin=12&data=" + encodeURIComponent(publicListUrl);
+            } else {
+              this.style.display = "none";
+              document.getElementById("qrUrlText").textContent = "Não foi possível carregar a imagem do QR Code. Use o link abaixo para compartilhar: " + publicListUrl;
+            }
+          };
+          qrImage.onload = function () {
+            this.style.display = "block";
+            this.dataset.fallback = "0";
+            document.getElementById("qrUrlText").textContent = publicListUrl;
+          };
+          qrImage.style.display = "block";
+          qrImage.src = "https://quickchart.io/qr?text=" + encodeURIComponent(publicListUrl) + "&size=360&margin=2&format=png";
           qrModal.hidden = false;
         });
         document.getElementById("qrClose").addEventListener("click", function () { qrModal.hidden = true; });
