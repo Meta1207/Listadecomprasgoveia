@@ -1,0 +1,1528 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f6f1" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#131711" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Nova Lista de Compras" />
+    <link rel="manifest" href="data:application/manifest+json,%7B%22background_color%22%3A%22%23f4f6f1%22%2C%22display%22%3A%22standalone%22%2C%22icons%22%3A%5B%7B%22purpose%22%3A%22any%22%2C%22sizes%22%3A%22192x192%22%2C%22src%22%3A%22icon-192.png%22%2C%22type%22%3A%22image%2Fpng%22%7D%2C%7B%22purpose%22%3A%22any%22%2C%22sizes%22%3A%22512x512%22%2C%22src%22%3A%22icon-512.png%22%2C%22type%22%3A%22image%2Fpng%22%7D%5D%2C%22lang%22%3A%22pt-BR%22%2C%22name%22%3A%22Nova%20Lista%20de%20Compras%22%2C%22scope%22%3A%22.%2F%22%2C%22short_name%22%3A%22Nova%20Lista%22%2C%22start_url%22%3A%22.%2F%22%2C%22theme_color%22%3A%22%23f4f6f1%22%7D" />
+    <link rel="apple-touch-icon" href="data:image/png;base64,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" />
+    <link rel="icon" href="data:," />
+    <title>Lista de Compras</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f4f6f1;
+        --surface: #ffffff;
+        --text: #17251b;
+        --dim: #5f7263;
+        --border: #dde5da;
+        --accent: #1e5631;
+        --accent-ink: #ffffff;
+        --accent-soft: #e3efe2;
+        --tomato: #d9481f;
+        --radius: 12px;
+      }
+      /* ---------- Temas da paleta (Cor do aplicativo) ---------- */
+      :root[data-theme="preto"]    { --accent: #1a1a1a; --accent-ink: #ffffff; --accent-soft: #e7e7e7; }
+      :root[data-theme="vermelho"] { --accent: #b91c1c; --accent-ink: #ffffff; --accent-soft: #fde8e8; }
+      :root[data-theme="roxo"]     { --accent: #6b21a8; --accent-ink: #ffffff; --accent-soft: #f1e7f9; }
+      :root[data-theme="rosa"]     { --accent: #be185d; --accent-ink: #ffffff; --accent-soft: #fce7f1; }
+      :root[data-theme="amarelo"]  { --accent: #eab308; --accent-ink: #1c1503; --accent-soft: #fef9c3; }
+      :root[data-theme="laranja"]  { --accent: #c2410c; --accent-ink: #ffffff; --accent-soft: #ffedd5; }
+      :root[data-theme="marrom"]   { --accent: #6d4c41; --accent-ink: #ffffff; --accent-soft: #efebe9; }
+      :root[data-theme="violeta"]  { --accent: #6d28d9; --accent-ink: #ffffff; --accent-soft: #ede9fe; }
+      :root[data-theme="cinza"]    { --accent: #4b5563; --accent-ink: #ffffff; --accent-soft: #e5e7eb; }
+      :root[data-theme="azul"]     { --accent: #1d4ed8; --accent-ink: #ffffff; --accent-soft: #dbeafe; }
+      /* ---------- Modo escuro (acompanha o ajuste do celular) ----------
+         Vem depois dos temas claros para valer sobre eles no escuro:
+         fundo, cartões e textos escuros, e cada cor da paleta ganha uma
+         versão mais clara, que continua legível no fundo escuro. */
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #131711;
+          --surface: #1f261e;
+          --text: #edf2ea;
+          --dim: #a9bba6;
+          --border: #3a453a;
+          --accent: #4da868;
+          --accent-ink: #ffffff;
+          --accent-soft: #223626;
+          --tomato: #ff7a52;
+        }
+        :root[data-theme="preto"]    { --accent: #d4d4d4; --accent-ink: #171717; --accent-soft: #2b2b2b; }
+        :root[data-theme="vermelho"] { --accent: #e05252; --accent-ink: #ffffff; --accent-soft: #3d2020; }
+        :root[data-theme="roxo"]     { --accent: #a259d9; --accent-ink: #ffffff; --accent-soft: #2f2140; }
+        :root[data-theme="rosa"]     { --accent: #e7549c; --accent-ink: #ffffff; --accent-soft: #3a2130; }
+        :root[data-theme="amarelo"]  { --accent: #f0c41c; --accent-ink: #1c1503; --accent-soft: #38320f; }
+        :root[data-theme="laranja"]  { --accent: #e0651f; --accent-ink: #ffffff; --accent-soft: #3a2716; }
+        :root[data-theme="marrom"]   { --accent: #9c7867; --accent-ink: #ffffff; --accent-soft: #32261f; }
+        :root[data-theme="violeta"]  { --accent: #9a6cf0; --accent-ink: #ffffff; --accent-soft: #2c2145; }
+        :root[data-theme="cinza"]    { --accent: #8b95a3; --accent-ink: #ffffff; --accent-soft: #2b2f36; }
+        :root[data-theme="azul"]     { --accent: #4f83e8; --accent-ink: #ffffff; --accent-soft: #1f2c47; }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; overflow-x: hidden; background: var(--bg); }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 16px;
+        line-height: 1.5;
+        overflow-x: hidden;
+        max-width: 100%;
+      }
+      button, select, input { font: inherit; color: inherit; }
+      button, [role="button"], select, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      .font-display { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; }
+
+      /* ---------- Tela de abertura (aparece na hora) ----------
+         Fica visível assim que a página começa a abrir, para a pessoa nunca
+         ficar olhando uma tela vazia enquanto a lista carrega. Acompanha o
+         modo claro/escuro do celular, igual ao resto da lista.
+         O script some com ela assim que a lista está pronta; se algo travar,
+         a animação de segurança abaixo também some com ela sozinha. */
+      #appSplash {
+        position: fixed; inset: 0; z-index: 200;
+        background: var(--bg); color: var(--text);
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        gap: 0.625rem; padding: 1rem; text-align: center;
+        animation: splash-fallback 0.5s ease 6s forwards;
+      }
+      @keyframes splash-fallback { to { opacity: 0; visibility: hidden; } }
+      .splash-spinner {
+        width: 2.75rem; height: 2.75rem; border-radius: 9999px; flex-shrink: 0;
+        border: 4px solid var(--border); border-top-color: var(--accent);
+        animation: splash-spin 0.9s linear infinite;
+      }
+      @keyframes splash-spin { to { transform: rotate(360deg); } }
+      .splash-title { font-size: 1.375rem; line-height: 1.3; font-weight: 700; margin: 0.375rem 0 0; }
+      .splash-text { margin: 0; font-size: 0.9375rem; color: var(--dim); }
+      @media (prefers-reduced-motion: reduce) { .splash-spinner { animation: none; } }
+
+      main { margin: 0 auto; width: 100%; max-width: 42rem; padding: 0 1rem 2.5rem; overflow-x: clip; }
+      section.add { padding-top: 1.25rem; }
+      h1 { font-size: 1.5rem; line-height: 2rem; font-weight: 700; margin: 0; }
+
+      /* ---------- Tema: botão redondinho no cantinho ---------- */
+      .top-bar { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+      .theme-wrap { position: relative; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 0.125rem; }
+      .theme-toggle {
+        width: 2.5rem; height: 2.5rem; min-height: 2.5rem; min-width: 2.5rem;
+        border-radius: 9999px; border: 1px solid var(--border); background: var(--surface);
+        display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+      }
+      .theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .theme-toggle-dot {
+        width: 1.375rem; height: 1.375rem; border-radius: 9999px; flex-shrink: 0;
+        background: #1e5631; border: 1px solid rgba(0,0,0,0.18); pointer-events: none;
+      }
+      .theme-label { font-size: 0.625rem; line-height: 1; font-weight: 700; letter-spacing: 0.02em; color: var(--dim); text-transform: uppercase; }
+      .palette {
+        position: absolute; top: calc(100% + 0.5rem); right: 0; z-index: 50;
+        width: 17.5rem; max-width: calc(100vw - 2rem);
+        border-radius: var(--radius);
+        border: 1px solid var(--border);
+        background: var(--surface);
+        padding: 1rem;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.18), 0 2px 6px rgba(0,0,0,0.1);
+      }
+      .palette[hidden] { display: none !important; }
+      .palette-title { font-size: 1rem; line-height: 1.35; font-weight: 700; margin: 0; }
+      .palette-desc { margin: 0.125rem 0 0; font-size: 0.8125rem; line-height: 1.35; color: var(--dim); }
+      .palette-grid { margin-top: 0.75rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+      .swatch-btn {
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.375rem;
+        min-height: 4.5rem; border-radius: var(--radius); border: 1px solid var(--border);
+        background: var(--surface); padding: 0.625rem 0.25rem;
+        font-size: 0.875rem; font-weight: 600; color: var(--text); cursor: pointer;
+      }
+      .swatch-btn .dot {
+        width: 2.25rem; height: 2.25rem; border-radius: 9999px; flex-shrink: 0;
+        border: 1px solid rgba(0,0,0,0.18);
+      }
+      .swatch-btn.selected { border-color: var(--text); box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--text); }
+      .palette-current { margin: 0.75rem 0 0; font-size: 0.875rem; font-weight: 600; color: var(--accent); }
+      .palette-reset {
+        margin-top: 0.25rem; border: none; background: transparent; padding: 0.5rem 0;
+        font-size: 0.875rem; font-weight: 600; color: var(--dim); cursor: pointer; text-decoration: underline;
+      }
+
+      /* ---------- Voz ---------- */
+      .voice-panel {
+        margin-top: 1rem;
+        border-radius: var(--radius);
+        border: 2px dashed var(--accent);
+        background: var(--accent-soft);
+        padding: 1rem;
+      }
+      .voice-row { display: flex; align-items: center; gap: 1rem; }
+      .mic-btn {
+        position: relative;
+        flex-shrink: 0;
+        width: 4rem; height: 4rem; min-height: 4rem;
+        border: none; border-radius: 9999px;
+        background: var(--accent); color: var(--accent-ink);
+        box-shadow: 0 4px 6px -1px rgba(0,0,0,0.15), 0 2px 4px -2px rgba(0,0,0,0.15);
+        display: flex; align-items: center; justify-content: center;
+        cursor: pointer;
+        transition: all 0.15s ease;
+      }
+      .mic-btn.listening { background: var(--tomato); transform: scale(1.1); animation: pulse 2s cubic-bezier(0.4,0,0.6,1) infinite; }
+      @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.65; } }
+      .mic-btn .ping-dot { position: absolute; right: -0.25rem; top: -0.25rem; display: flex; width: 1rem; height: 1rem; }
+      .mic-btn .ping-dot .core {
+        position: relative; display: inline-flex; width: 1rem; height: 1rem;
+        border-radius: 9999px; background: var(--tomato); border: 2px solid #fff;
+      }
+      .voice-main { min-width: 0; flex: 1; }
+      .voice-title { font-size: 1.125rem; line-height: 1.35; font-weight: 700; margin: 0; }
+      .voice-desc { margin: 0.125rem 0 0; font-size: 0.875rem; line-height: 1.35; color: var(--dim); }
+      .voice-interim {
+        margin: 0.375rem 0 0; border-radius: 6px; background: var(--surface);
+        padding: 0.25rem 0.5rem; font-size: 0.875rem; font-weight: 500; font-style: italic;
+      }
+      .voice-success {
+        margin: 0.75rem 0 0; border-radius: var(--radius); background: var(--accent);
+        padding: 0.5rem 0.75rem; font-size: 0.875rem; font-weight: 600; color: var(--accent-ink);
+      }
+      .voice-error {
+        margin: 0.75rem 0 0; border-radius: var(--radius); background: var(--surface);
+        padding: 0.5rem 0.75rem; font-size: 0.875rem; font-weight: 500; color: var(--tomato);
+        border: 1px solid rgba(217,72,31,0.3);
+      }
+      .voice-note { margin: 0.75rem 0 0; font-size: 0.875rem; color: var(--dim); }
+      .voice-help { margin: 0.75rem 0 0; font-size: 0.875rem; color: var(--dim); }
+      .voice-help summary { cursor: pointer; font-weight: 600; color: var(--accent); min-height: 2rem; }
+      .voice-help ol { margin: 0.25rem 0 0; padding-left: 1.25rem; }
+      .voice-help li { margin-top: 0.375rem; }
+      .voice-stop {
+        margin-top: 0.75rem; width: 100%; border-radius: var(--radius);
+        border: 1px solid var(--border); background: var(--surface);
+        padding: 0.5rem 0.75rem; font-size: 0.875rem; font-weight: 600; cursor: pointer;
+      }
+      .voice-embed {
+        margin: 0.75rem 0 0; border-radius: var(--radius); background: var(--surface);
+        border: 1px solid rgba(217,72,31,0.35); padding: 0.75rem; font-size: 0.875rem;
+      }
+      .voice-embed p { margin: 0; }
+      .voice-open-full {
+        margin-top: 0.5rem; display: flex; align-items: center; justify-content: center;
+        width: 100%; min-height: 2.75rem; border: none; border-radius: var(--radius); background: var(--accent);
+        padding: 0.625rem 0.75rem; font-size: 0.9375rem; font-weight: 700;
+        color: var(--accent-ink); text-decoration: none; text-align: center; cursor: pointer;
+      }
+      .voice-full-error {
+        margin: 0.5rem 0 0; border-radius: var(--radius); background: var(--surface);
+        padding: 0.5rem 0.75rem; font-size: 0.875rem; font-weight: 500; color: var(--tomato);
+        border: 1px solid rgba(217,72,31,0.3);
+      }
+      .voice-open-alt {
+        margin-top: 0.5rem; display: flex; align-items: center; justify-content: center;
+        width: 100%; min-height: 2.75rem; border-radius: var(--radius); background: transparent;
+        border: 2px solid var(--accent);
+        padding: 0.625rem 0.75rem; font-size: 0.9375rem; font-weight: 700;
+        color: var(--accent); text-decoration: none; text-align: center;
+      }
+      .voice-perm {
+        margin-top: 0.5rem; display: flex; align-items: center; justify-content: center;
+        width: 100%; min-height: 2.75rem; border: none; border-radius: var(--radius);
+        background: var(--accent); padding: 0.625rem 0.75rem; font-size: 0.9375rem;
+        font-weight: 700; color: var(--accent-ink); cursor: pointer; text-align: center;
+      }
+      .voice-help a { color: var(--accent); font-weight: 600; }
+      @media (prefers-reduced-motion: reduce) { .mic-btn.listening { animation: none; } .mic-btn { transition: none; } }
+
+      .or-divider {
+        margin: 1rem 0 0.25rem; text-align: center;
+        font-size: 0.75rem; font-weight: 600; text-transform: uppercase;
+        letter-spacing: 0.025em; color: var(--dim);
+      }
+
+      /* ---------- Formulário ---------- */
+      form.add-form {
+        margin-top: 0.75rem;
+        border-radius: var(--radius);
+        border: 1px solid var(--border);
+        background: var(--surface);
+        padding: 1rem;
+        box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+      }
+      .fields { display: flex; flex-direction: column; gap: 0.75rem; }
+      .fields label { display: block; font-size: 0.75rem; font-weight: 600; color: var(--dim); margin-bottom: 0.25rem; }
+      .fields input, .fields select {
+        width: 100%; border-radius: var(--radius); border: 1px solid var(--border);
+        background: var(--surface); padding: 0.5rem 0.75rem; font-size: 1rem;
+        color: var(--text); outline: none;
+      }
+      .fields input:focus, .fields select:focus { border-color: var(--accent); }
+      .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+      .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem; }
+      .form-error { margin: 0.5rem 0 0; font-size: 0.875rem; font-weight: 500; color: var(--tomato); }
+      .submit-btn {
+        margin-top: 1rem; display: flex; width: 100%; align-items: center; justify-content: center; gap: 0.5rem;
+        border: none; border-radius: var(--radius); background: var(--accent);
+        padding: 0.75rem 1rem; font-size: 1rem; font-weight: 700; color: var(--accent-ink); cursor: pointer;
+      }
+      .edit-actions { margin-top: 0.75rem; display: flex; gap: 0.5rem; }
+      .edit-save {
+        flex: 1; border: none; border-radius: var(--radius); background: var(--accent);
+        padding: 0.5rem 1rem; font-weight: 600; color: var(--accent-ink); cursor: pointer;
+      }
+      .edit-cancel {
+        border-radius: var(--radius); border: 1px solid var(--border); background: transparent;
+        padding: 0.5rem 1rem; font-weight: 500; color: var(--text); cursor: pointer;
+      }
+
+      /* ---------- Adição rápida ---------- */
+      .quick-row { margin-top: 0.75rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+      .quick-btn {
+        border-radius: 9999px; border: 1px solid var(--border); background: var(--accent-soft);
+        padding: 0.375rem 0.75rem; font-size: 0.875rem; font-weight: 500; color: var(--text); cursor: pointer;
+      }
+
+      /* ---------- Resumo ---------- */
+      .summary {
+        margin-top: 1.25rem; border-radius: var(--radius); background: var(--accent);
+        padding: 1rem; color: var(--accent-ink);
+      }
+      .summary-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 0.75rem; }
+      .summary .lbl { font-size: 0.875rem; opacity: 0.85; margin: 0; }
+      .summary .total { font-size: 2.25rem; line-height: 1.15; font-weight: 700; margin: 0; }
+      .summary .right { text-align: right; font-size: 0.875rem; line-height: 1.35; }
+      .summary .right p { margin: 0; }
+      .summary .right .faltam { opacity: 0.85; }
+      .progress-track { margin-top: 0.75rem; height: 0.5rem; overflow: hidden; border-radius: 9999px; background: rgba(0,0,0,0.25); }
+      .progress-fill { height: 100%; border-radius: 9999px; background: var(--accent-ink); transition: all 0.2s ease; }
+      @media (prefers-reduced-motion: reduce) { .progress-fill { transition: none; } }
+      .summary .unpriced { margin: 0.5rem 0 0; font-size: 0.75rem; opacity: 0.85; }
+      .summary .saved-note { margin: 0.5rem 0 0; font-size: 0.75rem; opacity: 0.85; }
+      .row-actions { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0.25rem 0.5rem; min-width: 0; }
+
+      /* ---------- Filtros ---------- */
+      .filters-row {
+        margin-top: 1.25rem; display: flex; align-items: center; justify-content: center;
+        gap: 0.5rem 0.75rem; flex-wrap: wrap; width: 100%; max-width: 100%;
+      }
+      .filters {
+        display: flex; flex-wrap: wrap; justify-content: center; max-width: 100%;
+        border-radius: 9999px; border: 1px solid var(--border); background: var(--surface); padding: 0.25rem;
+      }
+      .filters button {
+        border: none; background: transparent; border-radius: 9999px;
+        padding: 0.375rem 0.75rem; font-size: 0.875rem; font-weight: 600; color: var(--dim); cursor: pointer;
+      }
+      .filters button.active { background: var(--accent); color: var(--accent-ink); }
+      .clear-btn {
+        border: none; background: transparent; padding: 0.5rem; font-size: 0.875rem;
+        font-weight: 600; color: var(--tomato); cursor: pointer; white-space: normal;
+        text-align: center; overflow-wrap: anywhere;
+      }
+      /* No celular: filtros numa linha centralizada e os botões vermelhos
+         (Limpar comprados / Apagar lista salva) centralizados logo abaixo,
+         sem empurrar a página para o lado nem sumir no canto direito. */
+      @media (max-width: 640px) {
+        main { padding: 0 0.75rem 2.5rem; }
+        .filters-row { flex-direction: column; align-items: center; justify-content: center; gap: 0.25rem; }
+        .filters { margin: 0 auto; }
+        .filters button { padding: 0.375rem 0.6rem; }
+        .row-actions { width: 100%; justify-content: center; }
+        .clear-btn { padding: 0.375rem 0.5rem; }
+        .summary-top { flex-wrap: wrap; justify-content: center; text-align: center; }
+        .summary .right { text-align: center; margin: 0 auto; }
+        .summary .total, .summary .lbl { text-align: center; }
+        .group h2 { justify-content: center; text-align: center; flex-wrap: wrap; }
+        .quick-row { justify-content: center; }
+      }
+
+      /* ---------- Lista ---------- */
+      section.list { margin-top: 1rem; }
+      .group { margin-bottom: 1.25rem; }
+      .group h2 {
+        margin: 0 0 0.5rem; display: flex; align-items: baseline; gap: 0.5rem;
+        font-size: 0.875rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.025em; color: var(--dim);
+      }
+      .group h2 .count { font-weight: 500; text-transform: none; letter-spacing: normal; }
+      ul.items { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+      li.item {
+        display: flex; align-items: flex-start; gap: 0.75rem;
+        border-radius: var(--radius); border: 1px solid var(--border);
+        background: var(--surface); padding: 0.75rem;
+        width: 100%; max-width: 100%; min-width: 0;
+      }
+      .item-total { overflow-wrap: anywhere; }
+      @media (max-width: 640px) {
+        li.item { gap: 0.5rem; padding: 0.625rem; }
+        .item-side { min-width: 0; }
+      }
+      li.item.checked { opacity: 0.6; }
+      li.item.editing { border-color: var(--accent); display: block; }
+      li.item input[type="checkbox"] {
+        margin-top: 0.25rem; width: 1.5rem; height: 1.5rem; flex-shrink: 0;
+        cursor: pointer; accent-color: var(--accent);
+      }
+      .item-main { min-width: 0; flex: 1; }
+      .item-name { font-size: 1rem; font-weight: 500; line-height: 1.35; margin: 0; overflow-wrap: anywhere; }
+      li.item.checked .item-name { text-decoration: line-through; }
+      .item-meta { margin: 0.125rem 0 0; font-size: 0.875rem; color: var(--dim); }
+      .item-note { margin: 0.125rem 0 0; font-size: 0.875rem; font-style: italic; color: var(--dim); }
+      .item-side { display: flex; flex-shrink: 0; flex-direction: column; align-items: flex-end; gap: 0.25rem; }
+      .item-total { font-size: 1.125rem; font-weight: 700; line-height: 1; }
+      .item-btns { display: flex; }
+      .icon-btn {
+        display: flex; width: 2.25rem; height: 2.25rem; min-height: 2.25rem; align-items: center; justify-content: center;
+        border: none; background: transparent; border-radius: 9999px; color: var(--dim); cursor: pointer;
+      }
+      .confirm-btn {
+        height: 2.25rem; min-height: 2.25rem; border: none; background: transparent; border-radius: 9999px;
+        padding: 0 0.5rem; font-size: 0.875rem; font-weight: 700; color: var(--tomato); cursor: pointer;
+      }
+      .empty-box {
+        border-radius: var(--radius); border: 1px dashed var(--border);
+        padding: 3rem 1rem; text-align: center;
+      }
+      .empty-box .t { font-size: 1.25rem; font-weight: 700; margin: 0; }
+      .empty-box .d { margin: 0.5rem auto 0; max-width: 20rem; font-size: 0.875rem; color: var(--dim); }
+      .center-msg { padding: 1rem 0; text-align: center; font-weight: 500; color: var(--accent); margin: 0; }
+      .center-msg.dim { color: var(--dim); font-weight: 400; }
+    </style>
+  </head>
+  <body>
+    <!-- Tela de abertura: aparece na hora, acompanhando o modo claro/escuro do celular, enquanto a lista carrega -->
+    <div id="appSplash" role="status" aria-label="Abrindo sua lista">
+      <div class="splash-spinner" aria-hidden="true"></div>
+      <p class="splash-title font-display">Lista de Compras</p>
+      <p class="splash-text">Abrindo sua lista…</p>
+    </div>
+
+    <main>
+      <!-- Adicionar item -->
+      <section class="add" aria-label="Adicionar item">
+        <div class="top-bar">
+          <h1 class="font-display">O que falta comprar?</h1>
+
+          <!-- Tema: botãozinho redondo no canto — toque para abrir as cores -->
+          <div class="theme-wrap">
+            <button type="button" class="theme-toggle" id="themeToggle" aria-label="Tema — escolher a cor do aplicativo" aria-expanded="false" aria-controls="palettePanel" title="Tema">
+              <span class="theme-toggle-dot" id="themeToggleDot" aria-hidden="true"></span>
+            </button>
+            <span class="theme-label" aria-hidden="true">Tema</span>
+            <section class="palette" id="palettePanel" aria-label="Cor do aplicativo" hidden>
+              <p class="palette-title font-display">Tema</p>
+              <p class="palette-desc">Toque em uma cor para mudar a cor do aplicativo.</p>
+              <div class="palette-grid" id="paletteGrid" role="group" aria-label="Escolher a cor do aplicativo"></div>
+              <p class="palette-current" id="paletteCurrent" aria-live="polite"></p>
+              <button type="button" class="palette-reset" id="paletteReset">Voltar à cor original (verde)</button>
+            </section>
+          </div>
+        </div>
+
+        <!-- Comando de voz -->
+        <div class="voice-panel">
+          <div class="voice-row">
+            <button type="button" class="mic-btn" id="micBtn" aria-label="Adicionar produto por voz — toque e fale nome, quantidade, unidade e preço do produto" aria-pressed="false">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/></svg>
+              <span class="ping-dot" id="pingDot" style="display:none"><span class="core"></span></span>
+            </button>
+            <div class="voice-main">
+              <p class="voice-title font-display" id="voiceTitle">Fale o produto</p>
+              <p class="voice-desc" id="voiceDesc">Toque no microfone e diga nome, quantidade, unidade e preço — ele aparece na lista na hora.</p>
+              <p class="voice-interim" id="voiceInterim" aria-live="polite" style="display:none"></p>
+            </div>
+          </div>
+          <p class="voice-success" id="voiceSuccess" role="status" style="display:none"></p>
+          <p class="voice-error" id="voiceError" role="alert" style="display:none"></p>
+          <button type="button" class="voice-perm" id="voicePermBtn" style="display:none">Permitir o microfone</button>
+          <p class="voice-note" id="voiceUnsupported" style="display:none">Comando de voz não disponível neste navegador — use o formulário abaixo para digitar.</p>
+          <button type="button" class="voice-stop" id="voiceStop" style="display:none">Parar de ouvir</button>
+          <div class="voice-embed" id="voiceEmbed" style="display:none">
+            <p><strong>Para usar o microfone, abra a lista sozinha.</strong> Você abriu o link dentro de outro aplicativo ou página, e nesse caso o Chrome bloqueia o microfone sem nem mostrar a pergunta para permitir. Toque em um dos botões abaixo — na lista aberta sozinha, é só tocar no microfone e em <strong>Permitir</strong>:</p>
+            <button type="button" class="voice-open-full" id="openFullBtn">Abrir a lista em tela cheia</button>
+            <p class="voice-full-error" id="fullError" role="alert" style="display:none"></p>
+            <a class="voice-open-alt" id="openFullBlank" href="https://is.gd/eaDHXt" target="_blank" rel="noopener">Abrir a lista no navegador (nova guia)</a>
+            <p style="margin-top:0.5rem">Se nenhum botão abrir, toque no campo <strong>Item</strong> aqui embaixo e use o microfone do próprio teclado para ditar o produto — esse funciona em qualquer aplicativo.</p>
+          </div>
+          <details class="voice-help" id="voiceHelp">
+            <summary>A voz não funcionou? Toque aqui</summary>
+            <ol>
+              <li>Se a pergunta para permitir o microfone não aparecer, toque em <a href="https://is.gd/eaDHXt" target="_blank" rel="noopener" class="open-full-link">abrir a lista no navegador</a> e, na página que abrir, toque no microfone de novo — é nela que o Chrome mostra a pergunta.</li>
+              <li>Abra o link direto no <strong>Google Chrome</strong>. Dentro do aplicativo do Google, do WhatsApp ou do Facebook, o microfone costuma ficar bloqueado.</li>
+              <li id="helpStandalone" style="display:none">Você abriu pelo <strong>ícone da tela inicial</strong> (modo aplicativo, sem barra de endereço) — nesse modo não aparece cadeado para tocar. Feche o aplicativo, abra o link uma vez no <strong>Google Chrome</strong>, toque no microfone e em <strong>Permitir</strong> por lá; depois volte ao ícone da tela inicial, que a permissão fica valendo para ele também.</li>
+              <li>Quando o navegador perguntar, toque em <strong>Permitir</strong> o microfone. Se você já negou antes: toque no cadeado ao lado do endereço da página → Configurações do site → Microfone → Permitir.</li>
+              <li>Confira a internet — o comando de voz precisa dela para entender o que você fala.</li>
+              <li>Depois toque no microfone de novo e fale o produto, por exemplo: “2 quilos de frango por 25 reais”.</li>
+              <li>Se mesmo assim não der: toque no campo <strong>Item</strong> do formulário e use o microfone do próprio teclado para ditar — ele não depende da permissão da página e funciona em qualquer aplicativo.</li>
+            </ol>
+          </details>
+        </div>
+
+        <p class="or-divider">ou digite abaixo</p>
+
+        <form class="add-form" id="addForm">
+          <div class="fields" id="addFields"></div>
+          <p class="form-error" id="formError" style="display:none"></p>
+          <button type="submit" class="submit-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            Adicionar à lista
+          </button>
+        </form>
+
+        <div class="quick-row" id="quickRow" aria-label="Adição rápida"></div>
+      </section>
+
+      <!-- Resumo -->
+      <section class="summary" id="summary" aria-label="Resumo da compra" style="display:none">
+        <div class="summary-top">
+          <div>
+            <p class="lbl">Total estimado</p>
+            <p class="total font-display" id="sumTotal">R$ 0,00</p>
+          </div>
+          <div class="right">
+            <p id="sumCount"></p>
+            <p class="faltam" id="sumMissing"></p>
+          </div>
+        </div>
+        <div class="progress-track" role="progressbar" id="progressTrack" aria-label="Progresso da compra"><div class="progress-fill" id="progressFill"></div></div>
+        <p class="unpriced" id="sumUnpriced" style="display:none"></p>
+        <p class="saved-note" id="savedNote">✓ Lista salva neste celular — salva automaticamente neste aparelho</p>
+      </section>
+
+      <!-- Filtros -->
+      <div class="filters-row" id="filtersRow" style="display:none">
+        <div class="filters" role="group" aria-label="Filtrar itens">
+          <button type="button" data-filter="todos" class="active" aria-pressed="true">Todos</button>
+          <button type="button" data-filter="faltam" aria-pressed="false">Faltam</button>
+          <button type="button" data-filter="comprados" aria-pressed="false">Comprados</button>
+        </div>
+        <div class="row-actions">
+          <button type="button" class="clear-btn" id="clearBtn" style="display:none">Limpar comprados</button>
+          <button type="button" class="clear-btn" id="eraseBtn" style="display:none">Apagar lista salva</button>
+        </div>
+      </div>
+
+      <!-- Lista -->
+      <section class="list" id="listSection" aria-label="Itens da lista"></section>
+    </main>
+
+    <datalist id="lista-categorias"></datalist>
+
+    <script>
+      (function () {
+        "use strict";
+
+        var CATEGORIES = ["Mercado", "Hortifruti", "Padaria", "Açougue", "Limpeza", "Higiene", "Bebidas", "Farmácia", "Casa", "Outros"];
+        var UNITS = ["un", "kg", "g", "L", "ml", "pacote", "caixa", "dúzia"];
+        var QUICK_ITEMS = [
+          { name: "Arroz", category: "Mercado", unit: "pacote" },
+          { name: "Feijão", category: "Mercado", unit: "pacote" },
+          { name: "Leite", category: "Mercado", unit: "caixa" },
+          { name: "Ovos", category: "Mercado", unit: "dúzia" },
+          { name: "Pão", category: "Padaria", unit: "un" },
+          { name: "Café", category: "Mercado", unit: "pacote" },
+          { name: "Açúcar", category: "Mercado", unit: "pacote" },
+          { name: "Óleo", category: "Mercado", unit: "un" },
+          { name: "Frango", category: "Açougue", unit: "kg" },
+          { name: "Banana", category: "Hortifruti", unit: "kg" },
+          { name: "Tomate", category: "Hortifruti", unit: "kg" },
+          { name: "Sabão em pó", category: "Limpeza", unit: "pacote" },
+          { name: "Papel higiênico", category: "Higiene", unit: "pacote" }
+        ];
+
+        var items = [];
+        var nextId = 1;
+        var filter = "todos";
+        var editingId = null;
+        var confirmingId = null;
+        var confirmingErase = false;
+
+        var STORAGE_KEY = "lista-compras-v1";
+        function saveItems() {
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(items)); } catch (e) {}
+        }
+        function clearSavedItems() {
+          try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        }
+        function loadItems() {
+          var raw = null;
+          try { raw = localStorage.getItem(STORAGE_KEY); } catch (e) { return; }
+          if (!raw) return;
+          var parsed = null;
+          try { parsed = JSON.parse(raw); } catch (e) { return; }
+          if (!parsed || Object.prototype.toString.call(parsed) !== "[object Array]") return;
+          var valid = [];
+          var maxId = 0;
+          parsed.forEach(function (it) {
+            if (!it || typeof it !== "object") return;
+            if (typeof it.name !== "string" || !it.name.trim()) return;
+            var qty = Number(it.quantity);
+            if (!isFinite(qty) || qty <= 0) return;
+            var price = null;
+            if (it.priceCents != null) {
+              price = Number(it.priceCents);
+              if (!isFinite(price) || price < 0) return;
+              price = Math.round(price);
+            }
+            var id = Number(it.id);
+            if (!isFinite(id) || id <= 0) id = maxId + 1;
+            id = Math.floor(id);
+            if (id > maxId) maxId = id;
+            valid.push({
+              id: id,
+              name: it.name,
+              quantity: qty,
+              unit: typeof it.unit === "string" && it.unit ? it.unit : "un",
+              category: typeof it.category === "string" && it.category.trim() ? it.category : "Outros",
+              priceCents: price,
+              note: typeof it.note === "string" && it.note.trim() ? it.note : null,
+              checked: it.checked === true
+            });
+          });
+          items = valid;
+          nextId = maxId + 1;
+        }
+        loadItems();
+
+        /* ---------- Paleta de cores: mudar a cor do aplicativo ---------- */
+        var THEMES = [
+          { id: "preto", label: "Preto", swatch: "#1a1a1a", themeColor: "#1a1a1a" },
+          { id: "vermelho", label: "Vermelho", swatch: "#d92d20", themeColor: "#b91c1c" },
+          { id: "roxo", label: "Roxo", swatch: "#7e22ce", themeColor: "#6b21a8" },
+          { id: "rosa", label: "Rosa", swatch: "#ec4899", themeColor: "#be185d" },
+          { id: "amarelo", label: "Amarelo", swatch: "#facc15", themeColor: "#eab308" },
+          { id: "laranja", label: "Laranja", swatch: "#f97316", themeColor: "#c2410c" },
+          { id: "marrom", label: "Marrom", swatch: "#795548", themeColor: "#6d4c41" },
+          { id: "violeta", label: "Violeta", swatch: "#8b5cf6", themeColor: "#6d28d9" },
+          { id: "cinza", label: "Cinza", swatch: "#6b7280", themeColor: "#4b5563" },
+          { id: "azul", label: "Azul", swatch: "#2563eb", themeColor: "#1d4ed8" }
+        ];
+        var THEME_KEY = "lista-compras-tema-v1";
+        var currentTheme = null;
+        var paletteGrid = document.getElementById("paletteGrid");
+        var paletteCurrent = document.getElementById("paletteCurrent");
+        var themeToggle = document.getElementById("themeToggle");
+        var palettePanel = document.getElementById("palettePanel");
+        var themeToggleDot = document.getElementById("themeToggleDot");
+        function setPaletteOpen(open) {
+          if (!palettePanel || !themeToggle) return;
+          palettePanel.hidden = !open;
+          themeToggle.setAttribute("aria-expanded", open ? "true" : "false");
+        }
+        if (themeToggle && palettePanel) {
+          themeToggle.addEventListener("click", function (ev) {
+            ev.stopPropagation();
+            setPaletteOpen(palettePanel.hidden);
+          });
+          palettePanel.addEventListener("click", function (ev) { ev.stopPropagation(); });
+          document.addEventListener("click", function () { setPaletteOpen(false); });
+          document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") setPaletteOpen(false); });
+        }
+
+        function themeById(id) {
+          for (var i = 0; i < THEMES.length; i++) if (THEMES[i].id === id) return THEMES[i];
+          return null;
+        }
+        function applyTheme(id, save) {
+          var theme = id ? themeById(id) : null;
+          currentTheme = theme ? theme.id : null;
+          if (theme) {
+            document.documentElement.setAttribute("data-theme", theme.id);
+            /* A barra do navegador acompanha o modo claro/escuro do
+               celular (metas theme-color com media no cabeçalho) — a cor
+               do Tema não pinta a barra. */
+            paletteCurrent.textContent = "Cor atual: " + theme.label;
+            if (themeToggleDot) themeToggleDot.style.background = theme.swatch;
+            if (themeToggle) themeToggle.setAttribute("aria-label", "Tema — cor atual: " + theme.label + ". Toque para mudar a cor do aplicativo");
+          } else {
+            document.documentElement.removeAttribute("data-theme");
+            paletteCurrent.textContent = "Cor atual: Verde (original)";
+            if (themeToggleDot) themeToggleDot.style.background = "#1e5631";
+            if (themeToggle) themeToggle.setAttribute("aria-label", "Tema — escolher a cor do aplicativo");
+          }
+          var btns = paletteGrid.querySelectorAll(".swatch-btn");
+          btns.forEach(function (b) {
+            var on = theme && b.getAttribute("data-theme-id") === theme.id;
+            b.classList.toggle("selected", !!on);
+            b.setAttribute("aria-pressed", on ? "true" : "false");
+          });
+          if (save) {
+            try {
+              if (theme) localStorage.setItem(THEME_KEY, theme.id);
+              else localStorage.removeItem(THEME_KEY);
+            } catch (e) {}
+          }
+        }
+        THEMES.forEach(function (t) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "swatch-btn";
+          b.setAttribute("data-theme-id", t.id);
+          b.setAttribute("aria-pressed", "false");
+          b.setAttribute("aria-label", "Mudar a cor do aplicativo para " + t.label);
+          var dot = document.createElement("span");
+          dot.className = "dot";
+          dot.style.background = t.swatch;
+          dot.setAttribute("aria-hidden", "true");
+          var lbl = document.createElement("span");
+          lbl.textContent = t.label;
+          b.appendChild(dot); b.appendChild(lbl);
+          b.addEventListener("click", function () { applyTheme(t.id, true); setPaletteOpen(false); });
+          paletteGrid.appendChild(b);
+        });
+        document.getElementById("paletteReset").addEventListener("click", function () { applyTheme(null, true); setPaletteOpen(false); });
+        (function loadTheme() {
+          var saved = null;
+          try { saved = localStorage.getItem(THEME_KEY); } catch (e) {}
+          applyTheme(saved && themeById(saved) ? saved : null, false);
+        })();
+
+        var brl = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
+        var qtyFmt = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 3 });
+        function formatCents(c) { return brl.format(c / 100); }
+        function parsePriceToCents(raw) {
+          var t = String(raw || "").trim().replace(/^R\$\s*/, "");
+          if (!t) return null;
+          var normalized = t.indexOf(",") >= 0 ? t.replace(/\./g, "").replace(",", ".") : t;
+          var value = Number(normalized);
+          if (!isFinite(value) || value < 0) return NaN;
+          return Math.round(value * 100);
+        }
+        function centsToInput(c) { return c == null ? "" : (c / 100).toFixed(2).replace(".", ","); }
+        function esc(s) {
+          return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+        }
+
+        /* ---------- Campos do formulário (adicionar e editar) ---------- */
+        function fieldsHTML(prefix, v) {
+          var unitOpts = UNITS.map(function (u) {
+            return '<option value="' + esc(u) + '"' + (u === v.unit ? " selected" : "") + ">" + esc(u) + "</option>";
+          }).join("");
+          return "" +
+            '<div><label for="' + prefix + '-name">Item</label>' +
+            '<input id="' + prefix + '-name" type="text" placeholder="Ex.: Leite, Detergente, Pilha AA…" value="' + esc(v.name) + '" autocomplete="off" /></div>' +
+            '<div class="grid-3">' +
+              '<div><label for="' + prefix + '-qty">Qtd.</label>' +
+              '<input id="' + prefix + '-qty" type="text" inputmode="decimal" value="' + esc(v.quantity) + '" /></div>' +
+              '<div><label for="' + prefix + '-unit">Unidade</label>' +
+              '<select id="' + prefix + '-unit">' + unitOpts + "</select></div>" +
+              '<div><label for="' + prefix + '-price">Preço (R$)</label>' +
+              '<input id="' + prefix + '-price" type="text" inputmode="decimal" placeholder="0,00" value="' + esc(v.price) + '" autocomplete="off" /></div>' +
+            "</div>" +
+            '<div class="grid-2">' +
+              '<div><label for="' + prefix + '-category">Categoria</label>' +
+              '<input id="' + prefix + '-category" type="text" list="lista-categorias" value="' + esc(v.category) + '" autocomplete="off" /></div>' +
+              '<div><label for="' + prefix + '-note">Observação</label>' +
+              '<input id="' + prefix + '-note" type="text" placeholder="Opcional" value="' + esc(v.note) + '" autocomplete="off" /></div>' +
+            "</div>";
+        }
+        function readFields(prefix) {
+          return {
+            name: document.getElementById(prefix + "-name").value,
+            quantity: document.getElementById(prefix + "-qty").value,
+            unit: document.getElementById(prefix + "-unit").value,
+            price: document.getElementById(prefix + "-price").value,
+            category: document.getElementById(prefix + "-category").value,
+            note: document.getElementById(prefix + "-note").value
+          };
+        }
+        function validateForm(v) {
+          if (!v.name.trim()) return "Escreva o nome do item.";
+          var qty = Number(String(v.quantity).replace(",", "."));
+          if (!isFinite(qty) || qty <= 0) return "A quantidade precisa ser maior que zero.";
+          var cents = parsePriceToCents(v.price);
+          if (cents != null && isNaN(cents)) return "Preço inválido — use algo como 12,90.";
+          return null;
+        }
+        function formToItem(v) {
+          return {
+            name: v.name.trim(),
+            quantity: Number(String(v.quantity).replace(",", ".")),
+            unit: v.unit,
+            category: v.category.trim() || "Outros",
+            priceCents: parsePriceToCents(v.price),
+            note: v.note.trim() ? v.note.trim() : null
+          };
+        }
+
+        var datalist = document.getElementById("lista-categorias");
+        CATEGORIES.forEach(function (c) {
+          var o = document.createElement("option");
+          o.value = c;
+          datalist.appendChild(o);
+        });
+
+        var addFields = document.getElementById("addFields");
+        function resetAddForm() {
+          addFields.innerHTML = fieldsHTML("add", { name: "", quantity: "1", unit: "un", category: "Mercado", price: "", note: "" });
+        }
+        resetAddForm();
+
+        var quickRow = document.getElementById("quickRow");
+        QUICK_ITEMS.forEach(function (q) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "quick-btn";
+          b.textContent = "+ " + q.name;
+          b.setAttribute("aria-label", "Adicionar " + q.name + " à lista");
+          b.addEventListener("click", function () {
+            items.unshift({ id: nextId++, name: q.name, quantity: 1, unit: q.unit, category: q.category, priceCents: null, note: null, checked: false });
+            confirmingErase = false;
+            saveItems();
+            render();
+          });
+          quickRow.appendChild(b);
+        });
+
+        /* ---------- Render ---------- */
+        var summaryEl = document.getElementById("summary");
+        var sumTotal = document.getElementById("sumTotal");
+        var sumCount = document.getElementById("sumCount");
+        var sumMissing = document.getElementById("sumMissing");
+        var sumUnpriced = document.getElementById("sumUnpriced");
+        var progressTrack = document.getElementById("progressTrack");
+        var progressFill = document.getElementById("progressFill");
+        var filtersRow = document.getElementById("filtersRow");
+        var clearBtn = document.getElementById("clearBtn");
+        var eraseBtn = document.getElementById("eraseBtn");
+        var listSection = document.getElementById("listSection");
+
+        function groupByCategory(list) {
+          var groups = [], seen = {};
+          CATEGORIES.forEach(function (cat) {
+            var inCat = list.filter(function (i) { return i.category === cat; });
+            if (inCat.length) { groups.push({ category: cat, items: inCat }); seen[cat] = true; }
+          });
+          var extras = [];
+          list.forEach(function (i) { if (!seen[i.category] && extras.indexOf(i.category) < 0) extras.push(i.category); });
+          extras.sort(function (a, b) { return a.localeCompare(b, "pt-BR"); });
+          extras.forEach(function (cat) {
+            groups.push({ category: cat, items: list.filter(function (i) { return i.category === cat; }) });
+          });
+          return groups;
+        }
+
+        function pencilSVG() {
+          return '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>';
+        }
+        function trashSVG() {
+          return '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2m2 0v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V6"/></svg>';
+        }
+
+        function itemRow(item) {
+          var li = document.createElement("li");
+          if (editingId === item.id) {
+            li.className = "item editing";
+            var wrap = document.createElement("div");
+            var fields = document.createElement("div");
+            fields.className = "fields";
+            fields.innerHTML = fieldsHTML("edit-" + item.id, {
+              name: item.name,
+              quantity: String(item.quantity).replace(".", ","),
+              unit: item.unit,
+              category: item.category,
+              price: centsToInput(item.priceCents),
+              note: item.note || ""
+            });
+            var err = document.createElement("p");
+            err.className = "form-error";
+            err.style.display = "none";
+            var actions = document.createElement("div");
+            actions.className = "edit-actions";
+            var save = document.createElement("button");
+            save.type = "button"; save.className = "edit-save"; save.textContent = "Salvar";
+            var cancel = document.createElement("button");
+            cancel.type = "button"; cancel.className = "edit-cancel"; cancel.textContent = "Cancelar";
+            save.addEventListener("click", function () {
+              var v = readFields("edit-" + item.id);
+              var error = validateForm(v);
+              if (error) { err.textContent = error; err.style.display = "block"; return; }
+              var data = formToItem(v);
+              item.name = data.name; item.quantity = data.quantity; item.unit = data.unit;
+              item.category = data.category; item.priceCents = data.priceCents; item.note = data.note;
+              editingId = null;
+              confirmingErase = false;
+              saveItems();
+              render();
+            });
+            cancel.addEventListener("click", function () { editingId = null; render(); });
+            actions.appendChild(save); actions.appendChild(cancel);
+            wrap.appendChild(fields); wrap.appendChild(err); wrap.appendChild(actions);
+            li.appendChild(wrap);
+            return li;
+          }
+
+          li.className = "item" + (item.checked ? " checked" : "");
+          var cb = document.createElement("input");
+          cb.type = "checkbox";
+          cb.checked = item.checked;
+          cb.setAttribute("aria-label", item.checked ? "Desmarcar " + item.name + " como comprado" : "Marcar " + item.name + " como comprado");
+          cb.addEventListener("change", function () { item.checked = !item.checked; confirmingErase = false; saveItems(); render(); });
+
+          var main = document.createElement("div");
+          main.className = "item-main";
+          var nameEl = document.createElement("p");
+          nameEl.className = "item-name";
+          nameEl.textContent = item.name;
+          var meta = document.createElement("p");
+          meta.className = "item-meta";
+          meta.textContent = qtyFmt.format(item.quantity) + " × " + item.unit + (item.priceCents != null ? " · " + formatCents(item.priceCents) + " cada" : "");
+          main.appendChild(nameEl); main.appendChild(meta);
+          if (item.note) {
+            var noteEl = document.createElement("p");
+            noteEl.className = "item-note";
+            noteEl.textContent = item.note;
+            main.appendChild(noteEl);
+          }
+
+          var side = document.createElement("div");
+          side.className = "item-side";
+          if (item.priceCents != null) {
+            var tot = document.createElement("span");
+            tot.className = "item-total font-display";
+            tot.textContent = formatCents(Math.round(item.priceCents * item.quantity));
+            side.appendChild(tot);
+          }
+          var btns = document.createElement("div");
+          btns.className = "item-btns";
+          var editBtn = document.createElement("button");
+          editBtn.type = "button"; editBtn.className = "icon-btn";
+          editBtn.setAttribute("aria-label", "Editar " + item.name);
+          editBtn.innerHTML = pencilSVG();
+          editBtn.addEventListener("click", function () { editingId = item.id; confirmingId = null; render(); });
+          btns.appendChild(editBtn);
+          if (confirmingId === item.id) {
+            var conf = document.createElement("button");
+            conf.type = "button"; conf.className = "confirm-btn";
+            conf.textContent = "Apagar?";
+            conf.setAttribute("aria-label", "Confirmar remoção de " + item.name);
+            conf.addEventListener("click", function () {
+              items = items.filter(function (x) { return x.id !== item.id; });
+              confirmingId = null;
+              confirmingErase = false;
+              saveItems();
+              render();
+            });
+            btns.appendChild(conf);
+          } else {
+            var rm = document.createElement("button");
+            rm.type = "button"; rm.className = "icon-btn";
+            rm.setAttribute("aria-label", "Remover " + item.name);
+            rm.innerHTML = trashSVG();
+            rm.addEventListener("click", function () { confirmingId = item.id; render(); });
+            btns.appendChild(rm);
+          }
+          side.appendChild(btns);
+
+          li.appendChild(cb); li.appendChild(main); li.appendChild(side);
+          return li;
+        }
+
+        function renderGroup(parent, title, list) {
+          var div = document.createElement("div");
+          div.className = "group";
+          var h = document.createElement("h2");
+          h.textContent = title;
+          var count = document.createElement("span");
+          count.className = "count";
+          count.textContent = list.length + (list.length === 1 ? " item" : " itens");
+          h.appendChild(count);
+          var ul = document.createElement("ul");
+          ul.className = "items";
+          list.forEach(function (it) { ul.appendChild(itemRow(it)); });
+          div.appendChild(h); div.appendChild(ul);
+          parent.appendChild(div);
+        }
+
+        function render() {
+          var pending = items.filter(function (i) { return !i.checked; });
+          var done = items.filter(function (i) { return i.checked; });
+          var totalCents = items.reduce(function (s, i) { return i.priceCents != null ? s + Math.round(i.priceCents * i.quantity) : s; }, 0);
+          var pendingCents = pending.reduce(function (s, i) { return i.priceCents != null ? s + Math.round(i.priceCents * i.quantity) : s; }, 0);
+          var pricedCount = items.filter(function (i) { return i.priceCents != null; }).length;
+
+          if (items.length > 0) {
+            summaryEl.style.display = "block";
+            sumTotal.textContent = formatCents(totalCents);
+            sumCount.textContent = done.length + " de " + items.length + (items.length === 1 ? " item comprado" : " itens comprados");
+            sumMissing.textContent = pending.length > 0 ? "Faltam " + formatCents(pendingCents) : "";
+            sumMissing.style.display = pending.length > 0 ? "block" : "none";
+            progressTrack.setAttribute("aria-valuenow", String(done.length));
+            progressTrack.setAttribute("aria-valuemin", "0");
+            progressTrack.setAttribute("aria-valuemax", String(items.length));
+            progressFill.style.width = (items.length ? (done.length / items.length) * 100 : 0) + "%";
+            if (pricedCount < items.length) {
+              var n = items.length - pricedCount;
+              sumUnpriced.textContent = n + (n === 1 ? " item sem preço — o total conta só os itens com preço." : " itens sem preço — o total conta só os itens com preço.");
+              sumUnpriced.style.display = "block";
+            } else {
+              sumUnpriced.style.display = "none";
+            }
+            filtersRow.style.display = "flex";
+            clearBtn.style.display = done.length > 0 ? "block" : "none";
+            eraseBtn.style.display = "block";
+            eraseBtn.textContent = confirmingErase ? "Apagar tudo?" : "Apagar lista salva";
+            eraseBtn.setAttribute("aria-label", confirmingErase ? "Confirmar: apagar toda a lista salva" : "Apagar lista salva");
+          } else {
+            summaryEl.style.display = "none";
+            filtersRow.style.display = "none";
+            eraseBtn.style.display = "none";
+          }
+
+          listSection.innerHTML = "";
+          if (items.length === 0) {
+            var empty = document.createElement("div");
+            empty.className = "empty-box";
+            empty.innerHTML = '<p class="t font-display">Sua lista está vazia</p><p class="d">Adicione o primeiro item no campo acima — vale para mercado, farmácia, material de construção, qualquer compra.</p>';
+            listSection.appendChild(empty);
+            return;
+          }
+
+          if (filter !== "comprados") {
+            groupByCategory(pending).forEach(function (g) { renderGroup(listSection, g.category, g.items); });
+          }
+          if (filter !== "comprados" && filter === "todos" && pending.length === 0 && done.length > 0) {
+            var m1 = document.createElement("p");
+            m1.className = "center-msg";
+            m1.textContent = "Tudo comprado. Bom trabalho!";
+            listSection.appendChild(m1);
+          }
+          if (filter === "faltam" && pending.length === 0) {
+            var m2 = document.createElement("p");
+            m2.className = "center-msg";
+            m2.textContent = "Não falta nada — tudo já foi comprado.";
+            listSection.appendChild(m2);
+          }          if (filter !== "faltam" && done.length > 0) {
+            renderGroup(listSection, "Já peguei", done);
+          }
+          if (filter === "comprados" && done.length === 0) {
+            var m3 = document.createElement("p");
+            m3.className = "center-msg dim";
+            m3.textContent = "Nenhum item comprado ainda — marque a caixinha ao pegar o item.";
+            listSection.appendChild(m3);
+          }
+        }
+
+        /* ---------- Formulário: adicionar ---------- */
+        var formError = document.getElementById("formError");
+        document.getElementById("addForm").addEventListener("submit", function (ev) {
+          ev.preventDefault();
+          var v = readFields("add");
+          var error = validateForm(v);
+          if (error) { formError.textContent = error; formError.style.display = "block"; return; }
+          formError.style.display = "none";
+          var data = formToItem(v);
+          data.id = nextId++; data.checked = false;
+          items.unshift(data);
+          confirmingErase = false;
+          saveItems();
+          resetAddForm();
+          render();
+        });
+
+        /* ---------- Filtros e limpar ---------- */
+        var filterBtns = document.querySelectorAll(".filters button");
+        filterBtns.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            filter = btn.getAttribute("data-filter");
+            filterBtns.forEach(function (b) {
+              var on = b === btn;
+              b.classList.toggle("active", on);
+              b.setAttribute("aria-pressed", on ? "true" : "false");
+            });
+            render();
+          });
+        });
+        clearBtn.addEventListener("click", function () {
+          items = items.filter(function (i) { return !i.checked; });
+          confirmingErase = false;
+          saveItems();
+          render();
+        });
+        eraseBtn.addEventListener("click", function () {
+          if (!confirmingErase) {
+            confirmingErase = true;
+            render();
+            return;
+          }
+          items = [];
+          editingId = null;
+          confirmingId = null;
+          confirmingErase = false;
+          clearSavedItems();
+          render();
+        });
+
+        /* ---------- Voz: interpretação (igual ao aplicativo original) ---------- */
+        function normalizeWord(w) {
+          return w.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        }
+        var NUMBER_WORDS = { um: 1, uma: 1, dois: 2, duas: 2, tres: 3, "três": 3, quatro: 4, cinco: 5, seis: 6, sete: 7, oito: 8, nove: 9, dez: 10, meia: 0.5, meio: 0.5 };
+        var PRICE_UNITS = { zero: 0, um: 1, uma: 1, dois: 2, duas: 2, tres: 3, quatro: 4, cinco: 5, seis: 6, sete: 7, oito: 8, nove: 9 };
+        var PRICE_TEENS = { dez: 10, onze: 11, doze: 12, treze: 13, quatorze: 14, catorze: 14, quinze: 15, dezesseis: 16, dezessete: 17, dezoito: 18, dezenove: 19 };
+        var PRICE_TENS = { vinte: 20, trinta: 30, quarenta: 40, cinquenta: 50, sessenta: 60, setenta: 70, oitenta: 80, noventa: 90 };
+        var PRICE_HUNDREDS = { cem: 100, cento: 100, duzentos: 200, duzentas: 200, trezentos: 300, trezentas: 300, quatrocentos: 400, quatrocentas: 400, quinhentos: 500, quinhentas: 500, seiscentos: 600, seiscentas: 600, setecentos: 700, setecentas: 700, oitocentos: 800, oitocentas: 800, novecentos: 900, novecentas: 900 };
+
+        function priceWordRank(norm) {
+          if (PRICE_HUNDREDS[norm] != null) return { value: PRICE_HUNDREDS[norm], rank: 3 };
+          if (PRICE_TENS[norm] != null) return { value: PRICE_TENS[norm], rank: 2 };
+          if (PRICE_TEENS[norm] != null) return { value: PRICE_TEENS[norm], rank: 1.5 };
+          if (PRICE_UNITS[norm] != null) return { value: PRICE_UNITS[norm], rank: 1 };
+          if (/^\d+$/.test(norm)) return { value: Number(norm), rank: 0 };
+          return null;
+        }
+        function parseNumberPhrase(norms, start) {
+          var value = 0, i = start, lastRank = Infinity, consumed = false;
+          while (i < norms.length) {
+            var part = priceWordRank(norms[i] || "");
+            if (!part || part.rank >= lastRank) break;
+            value += part.value; lastRank = part.rank; consumed = true; i += 1;
+            if ((norms[i] || "") === "e") {
+              var nextPart = priceWordRank(norms[i + 1] || "");
+              if (nextPart && nextPart.rank < lastRank) { i += 1; continue; }
+              break;
+            }
+          }
+          return consumed ? { value: value, next: i } : null;
+        }
+        var DECIMAL_RE = /^(\d+)[.,](\d{1,2})$/;
+        function decimalTokenToCents(norm) {
+          var m = DECIMAL_RE.exec(norm);
+          if (!m) return null;
+          return Number(m[1]) * 100 + Number((m[2] || "0").padEnd(2, "0"));
+        }
+        function isPriceNumberToken(norm) { return priceWordRank(norm) != null || DECIMAL_RE.test(norm); }
+        function numberStartBefore(norms, endExclusive) {
+          var start = endExclusive;
+          while (start - 1 >= 0) {
+            var prev = norms[start - 1] || "";
+            if (isPriceNumberToken(prev)) { start -= 1; continue; }
+            if (prev === "e" && start - 2 >= 0 && priceWordRank(norms[start - 2] || "") != null) { start -= 1; continue; }
+            break;
+          }
+          if ((norms[start] || "") === "e") start += 1;
+          return start;
+        }
+        var PRICE_TRIGGERS = { por: 1, a: 1, custa: 1, custam: 1, custou: 1, sai: 1, saiu: 1 };
+
+        function extractSpokenPrice(tokens) {
+          var norms = tokens.map(normalizeWord);
+          function removeRange(from, to) { return tokens.filter(function (_, i) { return i < from || i > to; }); }
+          function withTrigger(from) { return from - 1 >= 0 && PRICE_TRIGGERS[norms[from - 1] || ""] ? from - 1 : from; }
+
+          var reaisIdx = -1;
+          norms.forEach(function (n, i) { if (reaisIdx < 0 && (n === "reais" || n === "real")) reaisIdx = i; });
+          if (reaisIdx > 0) {
+            var start = numberStartBefore(norms, reaisIdx);
+            var priceCents = null, end = reaisIdx;
+            var decimal = decimalTokenToCents(norms[start] || "");
+            if (decimal != null && start === reaisIdx - 1) {
+              priceCents = decimal;
+            } else {
+              var phrase = parseNumberPhrase(norms, start);
+              if (phrase && phrase.next <= reaisIdx) {
+                priceCents = phrase.value * 100;
+                if ((norms[reaisIdx + 1] || "") === "e") {
+                  if ((norms[reaisIdx + 2] || "") === "meia") { priceCents += 50; end = reaisIdx + 2; }
+                  else {
+                    var cents = parseNumberPhrase(norms, reaisIdx + 2);
+                    if (cents && cents.value > 0 && cents.value < 100) { priceCents += cents.value; end = cents.next - 1; }
+                  }
+                  if ((norms[end + 1] || "") === "centavos") end += 1;
+                }
+              }
+            }
+            if (priceCents != null) return { rest: removeRange(withTrigger(start), end), priceCents: priceCents };
+          }
+
+          var centIdx = norms.indexOf("centavos");
+          if (centIdx > 0) {
+            var s2 = numberStartBefore(norms, centIdx);
+            var ph2 = parseNumberPhrase(norms, s2);
+            if (ph2 && ph2.next <= centIdx && ph2.value > 0) {
+              return { rest: removeRange(withTrigger(s2), centIdx), priceCents: ph2.value };
+            }
+          }
+
+          var rsIdx = norms.indexOf("r$");
+          if (rsIdx >= 0 && rsIdx + 1 < norms.length) {
+            var dec3 = decimalTokenToCents(norms[rsIdx + 1] || "");
+            if (dec3 != null) return { rest: removeRange(rsIdx, rsIdx + 1), priceCents: dec3 };
+            var ph3 = parseNumberPhrase(norms, rsIdx + 1);
+            if (ph3) {
+              var c3 = ph3.value * 100, e3 = ph3.next - 1;
+              if ((norms[ph3.next] || "") === "e") {
+                var cc = parseNumberPhrase(norms, ph3.next + 1);
+                if (cc && cc.value > 0 && cc.value < 100) { c3 += cc.value; e3 = cc.next - 1; }
+              }
+              return { rest: removeRange(rsIdx, e3), priceCents: c3 };
+            }
+          }
+
+          for (var t = 0; t < norms.length; t++) {
+            var n = norms[t] || "";
+            if (n !== "por" && n !== "custa" && n !== "custam" && n !== "custou") continue;
+            var dec4 = decimalTokenToCents(norms[t + 1] || "");
+            if (dec4 != null) return { rest: removeRange(t, t + 1), priceCents: dec4 };
+            var ph4 = parseNumberPhrase(norms, t + 1);
+            if (ph4) {
+              var c4 = ph4.value * 100, e4 = ph4.next - 1;
+              if ((norms[ph4.next] || "") === "e") {
+                var c5 = parseNumberPhrase(norms, ph4.next + 1);
+                if (c5 && c5.value > 0 && c5.value < 100) { c4 += c5.value; e4 = c5.next - 1; }
+              }
+              return { rest: removeRange(t, e4), priceCents: c4 };
+            }
+          }
+
+          for (var i = 1; i < norms.length; i++) {
+            var dec6 = decimalTokenToCents(norms[i] || "");
+            if (dec6 != null) {
+              var from = PRICE_TRIGGERS[norms[i - 1] || ""] ? i - 1 : i;
+              return { rest: removeRange(from, i), priceCents: dec6 };
+            }
+          }
+          return { rest: tokens, priceCents: null };
+        }
+
+        function parseSpokenItem(raw) {
+          var text = raw.trim();
+          if (!text) return null;
+          text = text.replace(/^(adicionar|adiciona|adicione|comprar|quero|coloca|colocar|bota|botar|põe|poe|anota|anotar)\s+/i, "").trim();
+          if (!text) return null;
+          var extracted = extractSpokenPrice(text.split(/\s+/));
+          var priceCents = extracted.priceCents;
+          var tokens = extracted.rest;
+          if (tokens.length === 0) return null;
+          var quantity = 1, idx = 0;
+          var first = tokens[0] || "";
+          var firstNorm = normalizeWord(first);
+          var numericQty = Number(first.replace(",", "."));
+          if (isFinite(numericQty) && numericQty > 0 && /^\d/.test(first)) { quantity = numericQty; idx = 1; }
+          else if (NUMBER_WORDS[firstNorm] != null) { quantity = NUMBER_WORDS[firstNorm]; idx = 1; }
+
+          var unit = "un", unitFound = false;
+          if (idx < tokens.length) {
+            var candNorm = normalizeWord(tokens[idx] || "");
+            var unitMap = { un: "un", unidade: "un", unidades: "un", kg: "kg", quilo: "kg", quilos: "kg", quilograma: "kg", quilogramas: "kg", g: "g", grama: "g", gramas: "g", l: "L", litro: "L", litros: "L", ml: "ml", pacote: "pacote", pacotes: "pacote", caixa: "caixa", caixas: "caixa", duzia: "dúzia", duzias: "dúzia" };
+            if (unitMap[candNorm]) { unit = unitMap[candNorm]; unitFound = true; idx += 1; }
+          }
+          if (idx < tokens.length && /^(de|do|da)$/i.test(tokens[idx] || "")) idx += 1;
+          var name = tokens.slice(idx).join(" ").trim().replace(/^[.,\s]+|[.,\s]+$/g, "");
+          if (!name) return null;
+          name = name.charAt(0).toUpperCase() + name.slice(1);
+          var nameNorm = normalizeWord(name);
+          var known = null;
+          QUICK_ITEMS.forEach(function (q) {
+            if (!known && (normalizeWord(q.name) === nameNorm || nameNorm.indexOf(normalizeWord(q.name)) === 0)) known = q;
+          });
+          var category = known ? known.category : "Mercado";
+          if (!unitFound && known) unit = known.unit;
+          return { name: name, quantity: quantity, unit: unit, category: category, priceCents: priceCents };
+        }
+
+        /* ---------- Voz: reconhecimento ---------- */
+        var micBtn = document.getElementById("micBtn");
+        var pingDot = document.getElementById("pingDot");
+        var voiceTitle = document.getElementById("voiceTitle");
+        var voiceDesc = document.getElementById("voiceDesc");
+        var voiceInterim = document.getElementById("voiceInterim");
+        var voiceSuccess = document.getElementById("voiceSuccess");
+        var voiceError = document.getElementById("voiceError");
+        var voiceUnsupported = document.getElementById("voiceUnsupported");
+        var voiceStop = document.getElementById("voiceStop");
+        var voicePermBtn = document.getElementById("voicePermBtn");
+        var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        var recognition = null;
+        var listening = false;
+        var successTimer = null;
+
+        /* A página pode estar aberta dentro de outra página/aplicativo (iframe).
+           Nesse caso, se o iframe não libera o microfone, o Chrome bloqueia o
+           pedido SEM mostrar a pergunta de permissão — e o site nem aparece
+           na lista de permissões do Chrome. Detectamos isso para oferecer a
+           saída: abrir a lista sozinha (tela cheia ou no navegador). */
+        var inIframe = false;
+        try { inIframe = window.self !== window.top; } catch (e) { inIframe = true; }
+        var voiceEmbed = document.getElementById("voiceEmbed");
+        function showEmbedBlock(scroll) {
+          if (!voiceEmbed) return;
+          voiceEmbed.style.display = "block";
+          if (scroll) {
+            try { voiceEmbed.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) {}
+            var btn = document.getElementById("openFullBtn");
+            if (btn) { try { btn.focus({ preventScroll: true }); } catch (e2) {} }
+          }
+        }
+        function policyAllows(feature) {
+          try {
+            var pp = document.permissionsPolicy || document.featurePolicy;
+            if (pp && typeof pp.allowsFeature === "function") return pp.allowsFeature(feature);
+          } catch (e) {}
+          return null;
+        }
+        function featureKnown(feature) {
+          try {
+            var pp = document.permissionsPolicy || document.featurePolicy;
+            if (pp && typeof pp.features === "function") return pp.features().indexOf(feature) >= 0;
+          } catch (e) {}
+          return true;
+        }
+        function micBlockedByEmbed() {
+          if (!inIframe) return false;
+          // Basta UM dos dois estar bloqueado pela página/aplicativo que
+          // embute a lista: sem "microphone" não há áudio, e sem
+          // "speech-recognition" o Chrome recusa a escuta na hora, sem
+          // mostrar a pergunta de permissão. A versão anterior exigia os
+          // dois bloqueados ao mesmo tempo, então a detecção falhava e o
+          // botão de tela cheia nunca aparecia para quem abria pelo link.
+          // O nome "speech-recognition" só entra na conta quando o
+          // navegador conhece essa função — onde ele não conhece,
+          // allowsFeature responde "não" para qualquer nome e a lista
+          // parecia bloqueada mesmo sem estar.
+          if (policyAllows("microphone") === false) return true;
+          return featureKnown("speech-recognition") && policyAllows("speech-recognition") === false;
+        }
+        /* Aberto pelo ícone da tela inicial, a lista roda em modo
+           aplicativo (standalone): página sozinha, sem barra de endereço
+           e sem cadeado. Nesse modo a permissão concedida uma vez vale
+           para sempre — mas quem negou uma vez não tem cadeado para
+           liberar de novo, então a orientação precisa ser outra. */
+        var isStandalone = false;
+        try {
+          isStandalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
+        } catch (e) {}
+        if (isStandalone) {
+          var helpStandalone = document.getElementById("helpStandalone");
+          if (helpStandalone) helpStandalone.style.display = "list-item";
+        }
+        /* Botão "Abrir a lista em tela cheia": usa a tela cheia do próprio
+           navegador (Fullscreen API), sem navegar para endereço nenhum.
+           A versão anterior era um link para o endereço da página embutida
+           (window.location.href com target="_top"): dentro da visualização
+           embutida esse endereço é interno e abrir ele direto dava erro —
+           a tela cheia nunca abria para quem recebia o link. Se o aparelho
+           recusar a tela cheia aqui dentro, mostramos o caminho que sempre
+           funciona: abrir a lista no navegador pelo link público, que já
+           está fixo no HTML (nunca o endereço interno da página embutida). */
+        var openFullBtn = document.getElementById("openFullBtn");
+        var fullError = document.getElementById("fullError");
+        if (openFullBtn) {
+          openFullBtn.addEventListener("click", function () {
+            if (fullError) fullError.style.display = "none";
+            function fail() {
+              if (!fullError) return;
+              fullError.textContent = "Este aparelho não deixou abrir em tela cheia aqui dentro. Toque no botão “Abrir a lista no navegador (nova guia)” logo abaixo — a lista abre direto no navegador, onde o microfone funciona.";
+              fullError.style.display = "block";
+            }
+            var el = document.documentElement;
+            var req = el.requestFullscreen || el.webkitRequestFullscreen;
+            if (!req) { fail(); return; }
+            try {
+              var p = req.call(el);
+              if (p && typeof p.catch === "function") p.catch(fail);
+            } catch (e) { fail(); }
+          });
+        }
+        if (micBlockedByEmbed()) showEmbedBlock(false);
+
+        function showVoiceError(msg) { voiceError.textContent = msg; voiceError.style.display = "block"; }
+        function hideVoiceError() { voiceError.style.display = "none"; voiceError.textContent = ""; }
+        function openVoiceHelp() { var h = document.getElementById("voiceHelp"); if (h) h.open = true; }
+
+        function handleVoiceTranscript(transcript) {
+          var parsed = parseSpokenItem(transcript);
+          if (!parsed) {
+            showVoiceError("Não entendi o produto. Tente falar como “arroz”, “2 pacotes de leite” ou “frango por 30 reais”.");
+            document.getElementById("add-name").value = transcript.trim();
+            return;
+          }
+          hideVoiceError();
+          // Preenche o formulário para a pessoa ver o que foi entendido
+          document.getElementById("add-name").value = parsed.name;
+          document.getElementById("add-qty").value = String(parsed.quantity).replace(".", ",");
+          document.getElementById("add-unit").value = parsed.unit;
+          document.getElementById("add-category").value = parsed.category;
+          document.getElementById("add-price").value = centsToInput(parsed.priceCents);
+          document.getElementById("add-note").value = "";
+          // E já adiciona direto na lista — o produto aparece na hora
+          items.unshift({ id: nextId++, name: parsed.name, quantity: parsed.quantity, unit: parsed.unit, category: parsed.category, priceCents: parsed.priceCents, note: null, checked: false });
+          confirmingErase = false;
+          saveItems();
+          render();
+          voiceSuccess.textContent = "✓ Adicionado: " + qtyFmt.format(parsed.quantity) + " × " + parsed.unit + " de " + parsed.name + (parsed.priceCents != null ? " · " + formatCents(parsed.priceCents) + " cada" : "");
+          voiceSuccess.style.display = "block";
+          if (successTimer) clearTimeout(successTimer);
+          successTimer = setTimeout(function () { voiceSuccess.style.display = "none"; }, 3500);
+        }
+
+        function setListeningUI(on) {
+          listening = on;
+          micBtn.classList.toggle("listening", on);
+          micBtn.setAttribute("aria-pressed", on ? "true" : "false");
+          micBtn.setAttribute("aria-label", on ? "Parar de ouvir" : "Adicionar produto por voz — toque e fale nome, quantidade, unidade e preço do produto");
+          pingDot.style.display = on ? "flex" : "none";
+          voiceTitle.textContent = on ? "Ouvindo… fale agora" : "Fale o produto";
+          voiceDesc.textContent = on ? "Ex.: “2 quilos de frango por 25 reais”, “1 caixa de leite a 6 reais e 50”" : "Toque no microfone e diga nome, quantidade, unidade e preço — ele aparece na lista na hora.";
+          voiceStop.style.display = on ? "block" : "none";
+          if (!on) { voiceInterim.style.display = "none"; voiceInterim.textContent = ""; }
+        }
+
+        if (!SR) {
+          voiceUnsupported.textContent = window.isSecureContext === false
+            ? "Comando de voz precisa do link seguro (https). Abra o link da página direto no Google Chrome e toque no microfone."
+            : "Este navegador não tem comando de voz. Abra esta página no Google Chrome (no Android) ou no Safari (no iPhone) — dentro do aplicativo do Google, do WhatsApp ou do Facebook a voz costuma não funcionar. Enquanto isso, use o formulário abaixo para digitar.";
+          voiceUnsupported.style.display = "block";
+          micBtn.disabled = true;
+          micBtn.style.opacity = "0.5";
+          if (inIframe) showEmbedBlock(false);
+        } else {
+          function stopListening() {
+            if (recognition) { try { recognition.stop(); } catch (e) {} }
+            setListeningUI(false);
+          }
+          voiceStop.addEventListener("click", stopListening);
+
+          function deniedMessage() {
+            if (isStandalone) {
+              return "O microfone está bloqueado para a lista. Como você abriu pelo ícone da tela inicial, aqui não aparece cadeado para liberar: feche o aplicativo, abra o link uma vez no Google Chrome, toque no microfone e em Permitir por lá — depois o ícone da tela inicial passa a funcionar também.";
+            }
+            return "O microfone está bloqueado para esta página — por isso a pergunta para permitir não aparece mais. Toque no botão “Permitir o microfone” logo abaixo; se mesmo assim não der, toque no cadeado ao lado do endereço → Configurações do site → Microfone → Permitir, recarregue a página e toque no microfone de novo.";
+          }
+          function showPermButton() { if (voicePermBtn) voicePermBtn.style.display = "flex"; }
+          function hidePermButton() { if (voicePermBtn) voicePermBtn.style.display = "none"; }
+
+          /* Pedido de permissão direto, chamado pelo toque no botão
+             "Permitir o microfone": é o getUserMedia, dentro do próprio
+             clique, quem faz o Chrome mostrar a pergunta. Se a pessoa
+             permitir, já começamos a ouvir em seguida; se o navegador
+             nem perguntar (permissão já negada antes), mostramos o
+             caminho manual para liberar. */
+          function requestMicPermission() {
+            hideVoiceError();
+            if (micBlockedByEmbed()) { showEmbedBlock(true); return; }
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { beginListening(); return; }
+            navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+              stream.getTracks().forEach(function (t) { t.stop(); });
+              hidePermButton();
+              hideVoiceError();
+              beginListening();
+            }).catch(function () {
+              showVoiceError(deniedMessage());
+              showPermButton();
+              openVoiceHelp();
+            });
+          }
+          if (voicePermBtn) voicePermBtn.addEventListener("click", requestMicPermission);
+
+          /* Consulta do estado salvo da permissão, só para orientar:
+             roda em segundo plano na abertura da página e quando o estado
+             muda — NUNCA no caminho do toque no microfone, porque esperar
+             essa resposta antes de começar a ouvir perdia o toque e a
+             pergunta de permissão não aparecia (no iPhone, essa consulta
+             podia até travar o botão sem fazer nada). */
+          if (!inIframe && navigator.permissions && navigator.permissions.query) {
+            try {
+              navigator.permissions.query({ name: "microphone" }).then(function (st) {
+                function checkState() {
+                  if (st.state === "denied" && !micBlockedByEmbed()) {
+                    showVoiceError(deniedMessage());
+                    showPermButton();
+                  } else if (st.state === "granted") {
+                    hidePermButton();
+                  }
+                }
+                checkState();
+                st.onchange = checkState;
+              }).catch(function () {});
+            } catch (e) {}
+          }
+          function beginListening() {
+            hidePermButton();
+            try { recognition = new SR(); } catch (e) { showVoiceError("Não consegui abrir o microfone. Tente de novo."); return; }
+            recognition.lang = "pt-BR";
+            recognition.interimResults = true;
+            recognition.continuous = false;
+            recognition.maxAlternatives = 1;
+            recognition.onresult = function (ev) {
+              var interim = "", finalText = "";
+              for (var i = ev.resultIndex; i < ev.results.length; i++) {
+                if (ev.results[i].isFinal) finalText += ev.results[i][0].transcript;
+                else interim += ev.results[i][0].transcript;
+              }
+              if (interim) { voiceInterim.textContent = "“" + interim + "”"; voiceInterim.style.display = "block"; }
+              if (finalText.trim()) { voiceInterim.style.display = "none"; handleVoiceTranscript(finalText); }
+            };
+            recognition.onerror = function (ev) {
+              setListeningUI(false);
+              if (ev.error === "not-allowed") {
+                if (inIframe) {
+                  showEmbedBlock(true);
+                  showVoiceError("O Chrome não mostrou a pergunta para permitir o microfone porque a lista está aberta dentro de outra página ou aplicativo. Toque no botão “Abrir a lista em tela cheia” logo abaixo e, na página que abrir, toque no microfone — aí a pergunta aparece.");
+                } else {
+                  showVoiceError(deniedMessage());
+                  showPermButton();
+                  openVoiceHelp();
+                }
+              } else if (ev.error === "service-not-allowed") {
+                if (inIframe) showEmbedBlock(true);
+                showVoiceError("O comando de voz foi bloqueado neste navegador ou aplicativo. Abra o link direto no Google Chrome e tente de novo — dentro do aplicativo do Google, do WhatsApp ou do Facebook a voz costuma não funcionar.");
+                openVoiceHelp();
+              } else if (ev.error === "no-speech") {
+                showVoiceError("Não ouvi nada. Toque no microfone e fale o nome do produto.");
+              } else if (ev.error === "audio-capture") {
+                showVoiceError("Não encontrei um microfone neste aparelho.");
+              } else if (ev.error === "network") {
+                showVoiceError("Precisa de internet para o comando de voz funcionar.");
+              } else if (ev.error !== "aborted") {
+                showVoiceError("Não consegui ouvir. Tente de novo, falando perto do celular.");
+              }
+            };
+            recognition.onend = function () { setListeningUI(false); recognition = null; };
+            try {
+              recognition.start();
+              setListeningUI(true);
+            } catch (e) {
+              showVoiceError("Não consegui iniciar o microfone. Tente de novo.");
+              setListeningUI(false);
+            }
+          }
+          micBtn.addEventListener("click", function () {
+            if (listening) { stopListening(); return; }
+            hideVoiceError();
+            voiceSuccess.style.display = "none";
+            // Se a página está embutida e o iframe não libera o microfone, o
+            // Chrome jamais mostra a pergunta de permissão aqui dentro.
+            // Não adianta tentar ouvir: mostramos a saída em tela cheia.
+            if (micBlockedByEmbed()) {
+              showEmbedBlock(true);
+              showVoiceError("Aqui o microfone fica bloqueado e a pergunta para permitir não aparece. Toque no botão “Abrir a lista em tela cheia” logo abaixo e, na página que abrir, toque no microfone de novo.");
+              return;
+            }
+            // A escuta começa NA HORA, dentro do próprio toque: é esse
+            // início imediato que faz o Chrome mostrar a pergunta para
+            // permitir o microfone — inclusive para quem abriu pelo ícone
+            // da tela inicial, onde a permissão concedida uma vez fica
+            // valendo. A versão anterior consultava a permissão salva e só
+            // começava a ouvir depois da resposta; essa espera perdia o
+            // toque, a pergunta nunca aparecia e, no iPhone, a consulta
+            // podia falhar e o botão não fazia nada. Se a permissão já
+            // estiver negada, o erro "not-allowed" mostra como liberar.
+            beginListening();
+          });
+        }
+
+        render();
+
+        /* Lista pronta: some com a tela de abertura na hora. */
+        var appSplash = document.getElementById("appSplash");
+        if (appSplash) appSplash.style.display = "none";
+      })();
+    </script>
+  </body>
+</html>
