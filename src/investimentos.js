@@ -95,7 +95,6 @@ const painel = $('p-investir');
 if (!painel) return;
 painel.innerHTML = `
 <section class="iv-hero" id="ivHero" aria-live="polite"></section>
-<section class="card iv-dollar" id="ivDollar" aria-live="polite" style="text-align:center;font-size:32px;font-weight:800;padding:14px">$ USD —</section>
 <div class="iv-sec"><h3>Carteira por classe</h3><b id="ivTotCls"></b></div>
 <div class="iv-tiles" id="ivTiles"></div><section class="card iv-graf"><h3>Alocação da carteira</h3><div id="ivDonut"></div></section>
 <section class="card iv-graf"><h3>Proventos · últimos 12 meses</h3><div id="ivProv"></div><p class="iv-nota" id="ivProvInfo" aria-live="polite"></p></section>
@@ -213,30 +212,6 @@ function infoProv() {
   return `🤖 Dividendos lançados automaticamente · conferido ${quando}${divInfo.n ? ` · ${divInfo.n} ${divInfo.n === 1 ? 'novo' : 'novos'}` : ''}`;
 }
 
-
-/* ---------- Dólar comercial intradiário ---------- */
-let dolarAtual = null, buscandoDolar = false, erroDolar = false;
-const usdBrl = v => (+v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 4, maximumFractionDigits: 4 });
-function renderDolar() {
-  const el = $('ivDollar');
-  if (!el) return;
-  const valor = dolarAtual && +dolarAtual.bid > 0
-    ? (+dolarAtual.bid).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
-    : '—';
-  el.textContent = '$ USD ' + valor;
-}
-async function atualizarDolar(forcar) {
-  if (buscandoDolar || (!forcar && dolarAtual && Date.now() - Number(dolarAtual.timestamp || 0) * 1000 < 55e3)) return;
-  buscandoDolar = true; renderDolar();
-  try {
-    const r = await fetch('https://economia.awesomeapi.com.br/json/last/USD-BRL', { cache: 'no-store' });
-    if (!r.ok) throw new Error('HTTP ' + r.status);
-    const j = await r.json();
-    if (!j || !j.USDBRL || !(+j.USDBRL.bid > 0) || !(+j.USDBRL.ask > 0)) throw new Error('Cotação inválida');
-    dolarAtual = j.USDBRL; erroDolar = false;
-  } catch (e) { erroDolar = true; }
-  buscandoDolar = false; renderDolar();
-}
 
 /* ---------- Render ---------- */
 function render() {
@@ -625,14 +600,11 @@ async function atualizarProventos(forcar) {
   salvar();
 }
 painel.addEventListener('click', e => { if (e.target.closest('[data-sync]')) { atualizar(true); atualizarProventos(true); } });
-painel.addEventListener('click', e => { if (e.target.closest('[data-usd-refresh]')) atualizarDolar(true); });
 setInterval(() => { if (!document.hidden && pregaoAberto()) atualizar(); }, 60e3);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { render(); atualizar(); atualizarRef(); atualizarProventos(); } });
-tab && tab.addEventListener('click', () => { atualizar(); atualizarProventos(); }); atualizarDolar();
+tab && tab.addEventListener('click', () => { atualizar(); atualizarProventos(); });
 
 render();
-renderDolar(); atualizarDolar(true);
-setInterval(() => { if (!document.hidden) atualizarDolar(); }, 60e3);
 atualizar(); atualizarRef(); atualizarProventos();
 const porHash = () => { if (location.hash === '#investimentos') abrir(); };
 porHash();
