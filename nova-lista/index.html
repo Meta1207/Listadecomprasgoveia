@@ -107,7 +107,16 @@
       @media (prefers-reduced-motion: reduce) { .splash-spinner { animation: none; } }
 
       main { margin: 0 auto; width: 100%; max-width: 42rem; padding: 0 1rem 2.5rem; overflow-x: clip; }
-      section.add { padding-top: 1.25rem; }
+      /* Correção de layout mobile: mantém título, voz e formulário empilhados */
+      *, *::before, *::after { box-sizing: border-box; }
+      main { display: block; }
+      section.add { display: block; width: 100%; min-width: 0; padding-top: 1.25rem; }
+      .top-bar { display: flex; width: 100%; min-width: 0; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+      .top-bar h1 { flex: 1 1 auto; min-width: 0; }
+      .voice-panel { display: block; clear: both; width: 100%; max-width: 100%; min-width: 0; margin: 1rem 0 0; }
+      .voice-row { display: flex; width: 100%; min-width: 0; align-items: center; gap: 1rem; }
+      .voice-main { min-width: 0; flex: 1 1 auto; overflow-wrap: anywhere; }
+      .voice-desc, .voice-title { overflow-wrap: anywhere; }
       h1 { font-size: 1.5rem; line-height: 2rem; font-weight: 700; margin: 0; }
 
       /* ---------- Tema: botão redondinho no cantinho ---------- */
