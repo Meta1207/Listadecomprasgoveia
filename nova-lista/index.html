@@ -125,18 +125,6 @@
         background: #1e5631; border: 1px solid rgba(0,0,0,0.18); pointer-events: none;
       }
       .theme-label { font-size: 0.625rem; line-height: 1; font-weight: 700; letter-spacing: 0.02em; color: var(--dim); text-transform: uppercase; }
-      .qr-wrap { position: relative; flex-shrink: 0; display:flex; flex-direction:column; align-items:center; gap:.125rem; }
-      .qr-toggle { width:2rem;height:2rem;min-height:2rem;min-width:2rem;border-radius:9999px;border:1px solid var(--border);background:var(--surface);color:var(--text);display:grid;place-items:center;padding:0;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.12); }
-      .qr-label { font-size:.625rem;line-height:1;font-weight:700;color:var(--dim);text-transform:uppercase; }
-      .qr-modal { position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.58);display:flex;align-items:center;justify-content:center;padding:1rem; }
-      .qr-card { width:min(100%,22rem);background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:1rem;padding:1.25rem;text-align:center;box-shadow:0 16px 40px rgba(0,0,0,.25); }
-      .qr-card h2 { margin:0;font-size:1.25rem; }
-      .qr-card p { color:var(--dim);font-size:.875rem;margin:.35rem 0 .8rem; }
-      .qr-image { display:block;width:min(100%,17rem);aspect-ratio:1;margin:0 auto .75rem;object-fit:contain;background:#fff;border-radius:.5rem;padding:.5rem; }
-      .qr-url { display:block;overflow-wrap:anywhere;font-size:.75rem;color:var(--dim);margin-bottom:.8rem; }
-      .qr-actions { display:flex;gap:.5rem; }
-      .qr-actions button { flex:1; }
-      .qr-close { background:transparent!important;color:var(--text)!important;border:1px solid var(--border)!important; }
       .palette {
         position: absolute; top: calc(100% + 0.5rem); right: 0; z-index: 50;
         width: 17.5rem; max-width: calc(100vw - 2rem);
@@ -420,12 +408,6 @@
         <div class="top-bar">
           <h1 class="font-display">O que falta comprar?</h1>
 
-          <div class="qr-wrap">
-            <button type="button" class="qr-toggle" id="qrToggle" aria-label="Mostrar QR Code para compartilhar a lista" title="QR Code">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v2M14 20h2M19 19h2v2h-2z"/></svg>
-            </button>
-            <span class="qr-label" aria-hidden="true">QR Code</span>
-          </div>
           <!-- Tema: botãozinho redondo no canto — toque para abrir as cores -->
           <div class="theme-wrap">
             <button type="button" class="theme-toggle" id="themeToggle" aria-label="Tema — escolher a cor do aplicativo" aria-expanded="false" aria-controls="palettePanel" title="Tema">
@@ -530,19 +512,6 @@
     </main>
 
 
-    <div class="qr-modal" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrTitle" hidden>
-      <div class="qr-card">
-        <h2 id="qrTitle" class="font-display">Compartilhar Nova Lista</h2>
-        <p>Aponte a câmera do outro celular para acessar a lista.</p>
-        <img class="qr-image" id="qrImage" alt="QR Code para abrir a Nova Lista de Compras" />
-        <span class="qr-url" id="qrUrlText">https://lista-de-compras-goveia.vercel.app/nova-lista/</span>
-        <div class="qr-actions">
-          <button type="button" id="qrShare">Compartilhar link</button>
-          <button type="button" class="qr-close" id="qrClose">Fechar</button>
-        </div>
-      </div>
-    </div>
-
     <datalist id="lista-categorias"></datalist>
 
     <script>
@@ -567,31 +536,6 @@
           { name: "Papel higiênico", category: "Higiene", unit: "pacote" }
         ];
 
-
-        var publicListUrl = "https://lista-de-compras-goveia.vercel.app/nova-lista/";
-        var qrModal = document.getElementById("qrModal");
-        var qrImage = document.getElementById("qrImage");
-        document.getElementById("qrToggle").addEventListener("click", function () {
-          qrImage.alt = "QR Code para abrir a Nova Lista de Compras";
-          qrImage.style.display = "block";
-          qrImage.style.background = "#ffffff";
-          qrImage.style.padding = "0.5rem";
-          qrImage.src = "data:image/png;base64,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";
-          qrModal.hidden = false;
-        });
-        document.getElementById("qrClose").addEventListener("click", function () { qrModal.hidden = true; });
-        qrModal.addEventListener("click", function (e) { if (e.target === qrModal) qrModal.hidden = true; });
-        document.addEventListener("keydown", function (e) { if (e.key === "Escape") qrModal.hidden = true; });
-        document.getElementById("qrShare").addEventListener("click", async function () {
-          try {
-            if (navigator.share) await navigator.share({ title: "Nova Lista de Compras", url: publicListUrl });
-            else if (navigator.clipboard && navigator.clipboard.writeText) {
-              await navigator.clipboard.writeText(publicListUrl);
-              this.textContent = "Link copiado!";
-              var btn = this; setTimeout(function () { btn.textContent = "Compartilhar link"; }, 1800);
-            } else { window.prompt("Copie o link da lista:", publicListUrl); }
-          } catch (e) {}
-        });
 
         var items = [];
         var nextId = 1;
