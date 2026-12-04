@@ -401,6 +401,21 @@
       .empty-box .d { margin: 0.5rem auto 0; max-width: 20rem; font-size: 0.875rem; color: var(--dim); }
       .center-msg { padding: 1rem 0; text-align: center; font-weight: 500; color: var(--accent); margin: 0; }
       .center-msg.dim { color: var(--dim); font-weight: 400; }
+      .checkout-panel {
+        margin-top: 1rem; padding: 1rem; border: 1px solid var(--border);
+        border-radius: var(--radius); background: var(--surface);
+      }
+      .checkout-title { margin: 0; font-size: 1rem; font-weight: 700; }
+      .checkout-status { margin: 0.25rem 0 0; color: var(--dim); font-size: 0.875rem; }
+      .checkout-actions { display: grid; grid-template-columns: 1fr; gap: 0.625rem; margin-top: 0.875rem; }
+      .checkout-btn {
+        width: 100%; min-height: 2.875rem; border: 0; border-radius: 10px;
+        padding: 0.75rem 1rem; font-weight: 700; cursor: pointer;
+      }
+      .checkout-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+      .checkout-finish { background: var(--accent); color: var(--accent-ink); }
+      .checkout-whatsapp { background: #25d366; color: #083b1c; }
+      .checkout-success { margin: 0.75rem 0 0; color: var(--accent); font-weight: 700; text-align: center; }
     </style>
   </head>
   <body>
@@ -552,6 +567,7 @@
         var editingId = null;
         var confirmingId = null;
         var confirmingErase = false;
+        var purchaseFinalized = false;
 
         var STORAGE_KEY = "lista-compras-v1";
         function saveItems() {
@@ -873,7 +889,7 @@
           cb.type = "checkbox";
           cb.checked = item.checked;
           cb.setAttribute("aria-label", item.checked ? "Desmarcar " + item.name + " como comprado" : "Marcar " + item.name + " como comprado");
-          cb.addEventListener("change", function () { item.checked = !item.checked; confirmingErase = false; saveItems(); render(); });
+          cb.addEventListener("change", function () { item.checked = !item.checked; confirmingErase = false; purchaseFinalized = false; saveItems(); render(); });
 
           var main = document.createElement("div");
           main.className = "item-main";
@@ -1016,6 +1032,71 @@
             m3.className = "center-msg dim";
             m3.textContent = "Nenhum item comprado ainda — marque a caixinha ao pegar o item.";
             listSection.appendChild(m3);
+          }
+
+          // Ações de fechamento aparecem no rodapé depois que houver itens comprados.
+          if (filter !== "faltam" && done.length > 0) {
+            var checkout = document.createElement("section");
+            checkout.className = "checkout-panel";
+            checkout.setAttribute("aria-label", "Finalizar e compartilhar compra");
+
+            var checkoutTitle = document.createElement("p");
+            checkoutTitle.className = "checkout-title";
+            checkoutTitle.textContent = "Compra";
+            checkout.appendChild(checkoutTitle);
+
+            var checkoutStatus = document.createElement("p");
+            checkoutStatus.className = "checkout-status";
+            checkoutStatus.textContent = pending.length > 0
+              ? "Você já marcou " + done.length + " de " + items.length + " produtos. Marque os que faltam para finalizar."
+              : "Todos os produtos foram marcados como comprados. Você já pode finalizar.";
+            checkout.appendChild(checkoutStatus);
+
+            var actions = document.createElement("div");
+            actions.className = "checkout-actions";
+
+            var finishBtn = document.createElement("button");
+            finishBtn.type = "button";
+            finishBtn.className = "checkout-btn checkout-finish";
+            finishBtn.textContent = purchaseFinalized ? "✓ Compra finalizada" : "Finalizar compra";
+            finishBtn.disabled = pending.length > 0 || purchaseFinalized;
+            finishBtn.addEventListener("click", function () {
+              if (pending.length > 0) return;
+              purchaseFinalized = true;
+              render();
+            });
+            actions.appendChild(finishBtn);
+
+            var shareBtn = document.createElement("button");
+            shareBtn.type = "button";
+            shareBtn.className = "checkout-btn checkout-whatsapp";
+            shareBtn.textContent = "Compartilhar no WhatsApp";
+            shareBtn.addEventListener("click", function () {
+              var lines = ["🛒 *Minha compra*", ""];
+              done.forEach(function (it) {
+                var line = "✓ " + it.name + " — " + qtyFmt.format(it.quantity) + " " + it.unit;
+                if (it.priceCents != null) line += " — " + formatCents(Math.round(it.priceCents * it.quantity));
+                lines.push(line);
+              });
+              var boughtTotal = done.reduce(function (sum, it) {
+                return it.priceCents != null ? sum + Math.round(it.priceCents * it.quantity) : sum;
+              }, 0);
+              lines.push("");
+              lines.push("*Total dos produtos comprados: " + formatCents(boughtTotal) + "*");
+              if (pending.length > 0) lines.push("Ainda faltam " + pending.length + " produto(s) na lista.");
+              var url = "https://wa.me/?text=" + encodeURIComponent(lines.join("\n"));
+              window.open(url, "_blank", "noopener,noreferrer");
+            });
+            actions.appendChild(shareBtn);
+            checkout.appendChild(actions);
+
+            if (purchaseFinalized) {
+              var success = document.createElement("p");
+              success.className = "checkout-success";
+              success.textContent = "Compra finalizada com sucesso!";
+              checkout.appendChild(success);
+            }
+            listSection.appendChild(checkout);
           }
         }
 
