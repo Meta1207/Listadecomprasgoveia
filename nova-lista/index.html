@@ -112,7 +112,19 @@
 
       /* ---------- Tema: botão redondinho no cantinho ---------- */
       .top-bar { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+      .top-actions { display: flex; align-items: flex-start; gap: 0.65rem; flex-shrink: 0; }
       .theme-wrap { position: relative; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 0.125rem; }
+      .app-qr-overlay { position: fixed; inset: 0; z-index: 300; display: flex; align-items: center; justify-content: center; padding: 1rem; background: rgba(0,0,0,.68); }
+      .app-qr-overlay[hidden] { display: none !important; }
+      .app-qr-dialog { position: relative; width: min(100%, 22rem); max-height: min(90dvh, 42rem); overflow-y: auto; border: 1px solid var(--border); border-radius: 18px; background: var(--surface); color: var(--text); padding: 1.35rem; text-align: center; box-shadow: 0 18px 50px rgba(0,0,0,.3); }
+      .app-qr-dialog h2 { margin: .25rem 1.8rem .5rem; font-size: 1.35rem; line-height: 1.25; }
+      .app-qr-dialog p { margin: .5rem 0; color: var(--dim); font-size: .9rem; }
+      .app-qr-dialog img { display: block; width: min(72vw, 240px); height: auto; aspect-ratio: 1; object-fit: contain; margin: 1rem auto; padding: .5rem; background: #fff; border-radius: 12px; }
+      .app-qr-dialog .app-qr-install { font-size: .82rem; }
+      .app-qr-close { position: absolute; top: .55rem; right: .65rem; width: 2rem; height: 2rem; border: 0; border-radius: 50%; background: var(--accent-soft); color: var(--text); font-size: 1.5rem; cursor: pointer; }
+      .app-qr-link, .app-qr-copy { display: block; width: 100%; margin-top: .65rem; border: 0; border-radius: 10px; padding: .75rem 1rem; background: var(--accent); color: var(--accent-ink); font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+      .app-qr-copy { background: var(--accent-soft); color: var(--text); border: 1px solid var(--border); }
+      .app-qr-feedback { min-height: 1.2em; font-size: .8rem !important; }
       .theme-toggle {
         width: 2.5rem; height: 2.5rem; min-height: 2.5rem; min-width: 2.5rem;
         border-radius: 9999px; border: 1px solid var(--border); background: var(--surface);
@@ -408,8 +420,19 @@
         <div class="top-bar">
           <h1 class="font-display">O que falta comprar?</h1>
 
-          <!-- Tema: botãozinho redondo no canto — toque para abrir as cores -->
-          <div class="theme-wrap">
+          <div class="top-actions">
+            <!-- QR Code para compartilhar e instalar o aplicativo em outro celular -->
+            <div class="theme-wrap">
+              <button type="button" class="theme-toggle" id="appQrToggle" aria-label="Mostrar QR Code para abrir e instalar o aplicativo" title="QR Code">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>
+                  <path d="M6 6h1v1H6zM17 6h1v1h-1zM6 17h1v1H6zM14 14h2v2h-2zM18 14h3M18 18h3M14 19v2"/>
+                </svg>
+              </button>
+              <span class="theme-label" aria-hidden="true">QR Code</span>
+            </div>
+            <!-- Tema: botãozinho redondo no canto — toque para abrir as cores -->
+            <div class="theme-wrap">
             <button type="button" class="theme-toggle" id="themeToggle" aria-label="Tema — escolher a cor do aplicativo" aria-expanded="false" aria-controls="palettePanel" title="Tema">
               <span class="theme-toggle-dot" id="themeToggleDot" aria-hidden="true"></span>
             </button>
@@ -421,7 +444,22 @@
               <p class="palette-current" id="paletteCurrent" aria-live="polite"></p>
               <button type="button" class="palette-reset" id="paletteReset">Voltar à cor original (verde)</button>
             </section>
+            </div>
           </div>
+        </div>
+
+        <!-- QR Code de compartilhamento: abre a página para adicionar à tela inicial -->
+        <div class="app-qr-overlay" id="appQrOverlay" hidden>
+          <section class="app-qr-dialog" role="dialog" aria-modal="true" aria-labelledby="appQrTitle">
+            <button type="button" class="app-qr-close" id="appQrClose" aria-label="Fechar">×</button>
+            <h2 class="font-display" id="appQrTitle">Compartilhe o aplicativo</h2>
+            <p>Escaneie este QR Code com a câmera de outro celular para abrir a Lista de Compras.</p>
+            <img id="appQrImage" alt="QR Code para abrir a Lista de Compras" width="240" height="240">
+            <p class="app-qr-install">Depois, no navegador, escolha <strong>Adicionar à tela inicial</strong> ou <strong>Instalar aplicativo</strong>.</p>
+            <a class="app-qr-link" id="appQrLink" href="https://lista-de-compras-goveia.vercel.app/nova-lista/" target="_blank" rel="noopener">Abrir aplicativo</a>
+            <button type="button" class="app-qr-copy" id="appQrCopy">Copiar link do aplicativo</button>
+            <p class="app-qr-feedback" id="appQrFeedback" role="status" aria-live="polite"></p>
+          </section>
         </div>
 
         <!-- Comando de voz -->
@@ -1518,6 +1556,34 @@
             beginListening();
           });
         }
+
+        /* ---------- QR Code para compartilhar o aplicativo ---------- */
+        (function setupAppQr() {
+          var toggle = document.getElementById("appQrToggle");
+          var overlay = document.getElementById("appQrOverlay");
+          var close = document.getElementById("appQrClose");
+          var qrImage = document.getElementById("appQrImage");
+          var qrLink = document.getElementById("appQrLink");
+          var copy = document.getElementById("appQrCopy");
+          var feedback = document.getElementById("appQrFeedback");
+          var appUrl = "https://lista-de-compras-goveia.vercel.app/nova-lista/";
+          if (!toggle || !overlay) return;
+          qrLink.href = appUrl;
+          qrImage.src = "https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=12&data=" + encodeURIComponent(appUrl);
+          function openQr() { overlay.hidden = false; if (close) close.focus(); }
+          function closeQr() { overlay.hidden = true; toggle.focus(); }
+          toggle.addEventListener("click", openQr);
+          close.addEventListener("click", closeQr);
+          overlay.addEventListener("click", function (event) { if (event.target === overlay) closeQr(); });
+          document.addEventListener("keydown", function (event) { if (event.key === "Escape" && !overlay.hidden) closeQr(); });
+          copy.addEventListener("click", function () {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(appUrl).then(function () { feedback.textContent = "Link copiado!"; }).catch(function () { feedback.textContent = appUrl; });
+            } else {
+              feedback.textContent = appUrl;
+            }
+          });
+        })();
 
         render();
 
