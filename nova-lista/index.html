@@ -444,6 +444,18 @@
       .checkout-finish { background: var(--accent); color: var(--accent-ink); }
       .checkout-whatsapp { background: #25d366; color: #083b1c; }
       .checkout-success { margin: 0.75rem 0 0; color: var(--accent); font-weight: 700; text-align: center; }
+      .history-panel { margin-top: 1rem; padding: 1rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+      .history-title { margin: 0; font-size: 1rem; font-weight: 700; }
+      .history-empty { margin: 0.5rem 0 0; color: var(--dim); font-size: 0.875rem; }
+      .history-item { border-top: 1px solid var(--border); margin-top: 0.75rem; padding-top: 0.75rem; }
+      .history-head { display: flex; justify-content: space-between; gap: 0.5rem; align-items: baseline; }
+      .history-date { font-weight: 700; }
+      .history-total { font-weight: 700; color: var(--accent); white-space: nowrap; }
+      .history-count { margin: 0.125rem 0 0; color: var(--dim); font-size: 0.875rem; }
+      .history-toggle { margin-top: 0.5rem; border: none; background: transparent; color: var(--accent); font-weight: 700; cursor: pointer; padding: 0; font-size: 0.875rem; }
+      .history-items { margin: 0.5rem 0 0; padding-left: 1.125rem; color: var(--dim); font-size: 0.875rem; }
+      .history-items li { margin: 0.125rem 0; }
+      .history-clear { margin-top: 0.75rem; border: none; background: transparent; color: var(--tomato); font-weight: 700; cursor: pointer; padding: 0; font-size: 0.875rem; }
     </style>
   </head>
   <body>
@@ -658,6 +670,45 @@
           nextId = maxId + 1;
         }
         loadItems();
+
+        /* ---------- Histórico de compras: fica salvo quando a compra é finalizada ---------- */
+        var HISTORY_KEY = "nova-lista-historico-v1";
+        var history = [];
+        var openHistoryId = null;
+        var confirmingHistoryErase = false;
+        function loadHistory() {
+          var raw = null;
+          try { raw = localStorage.getItem(HISTORY_KEY); } catch (e) { return; }
+          if (!raw) return;
+          var parsed = null;
+          try { parsed = JSON.parse(raw); } catch (e) { return; }
+          if (!Array.isArray(parsed)) return;
+          history = parsed.filter(function (rec) {
+            return rec && typeof rec === "object" && Array.isArray(rec.items) && rec.items.length > 0 && isFinite(Number(rec.totalCents));
+          }).slice(0, 30);
+        }
+        function saveHistory() {
+          try { localStorage.setItem(HISTORY_KEY, JSON.stringify(history.slice(0, 30))); } catch (e) {}
+        }
+        function recordPurchase() {
+          if (!items.length) return;
+          var totalCents = items.reduce(function (s, i) { return i.priceCents != null ? s + Math.round(i.priceCents * i.quantity) : s; }, 0);
+          var now = new Date();
+          var rec = {
+            id: "h" + now.getTime() + "-" + Math.floor(Math.random() * 1000),
+            date: now.toLocaleDateString("pt-BR"),
+            time: now.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }),
+            totalCents: totalCents,
+            count: items.length,
+            items: items.map(function (it) {
+              return { name: it.name, quantity: it.quantity, unit: it.unit, priceCents: it.priceCents };
+            })
+          };
+          history.unshift(rec);
+          history = history.slice(0, 30);
+          saveHistory();
+        }
+        loadHistory();
 
         /* ---------- Paleta de cores: mudar a cor do aplicativo ---------- */
         var THEMES = [
@@ -1030,6 +1081,72 @@
           parent.appendChild(div);
         }
 
+        function renderHistory(parent) {
+          var section = document.createElement("section");
+          section.className = "history-panel";
+          section.setAttribute("aria-label", "Histórico de compras");
+          var title = document.createElement("p");
+          title.className = "history-title";
+          title.textContent = "Histórico de compras";
+          section.appendChild(title);
+          if (!history.length) {
+            var emptyHist = document.createElement("p");
+            emptyHist.className = "history-empty";
+            emptyHist.textContent = "Nenhuma compra finalizada ainda.";
+            section.appendChild(emptyHist);
+            parent.appendChild(section);
+            return;
+          }
+          history.forEach(function (rec) {
+            var wrap = document.createElement("div");
+            wrap.className = "history-item";
+            var head = document.createElement("div");
+            head.className = "history-head";
+            var date = document.createElement("span");
+            date.className = "history-date";
+            date.textContent = rec.date + " · " + rec.time;
+            var total = document.createElement("span");
+            total.className = "history-total";
+            total.textContent = formatCents(rec.totalCents);
+            head.appendChild(date); head.appendChild(total);
+            wrap.appendChild(head);
+            var count = document.createElement("p");
+            count.className = "history-count";
+            count.textContent = rec.items.length + (rec.items.length === 1 ? " item" : " itens");
+            wrap.appendChild(count);
+            var open = openHistoryId === rec.id;
+            var toggle = document.createElement("button");
+            toggle.type = "button"; toggle.className = "history-toggle";
+            toggle.textContent = open ? "Ocultar itens" : "Ver itens";
+            toggle.setAttribute("aria-expanded", open ? "true" : "false");
+            toggle.addEventListener("click", function () { openHistoryId = open ? null : rec.id; render(); });
+            wrap.appendChild(toggle);
+            if (open) {
+              var ul = document.createElement("ul");
+              ul.className = "history-items";
+              rec.items.forEach(function (it) {
+                var li = document.createElement("li");
+                li.textContent = qtyFmt.format(it.quantity) + " × " + it.unit + " " + it.name + (it.priceCents != null ? " — " + formatCents(Math.round(it.priceCents * it.quantity)) : "");
+                ul.appendChild(li);
+              });
+              wrap.appendChild(ul);
+            }
+            section.appendChild(wrap);
+          });
+          var clearHist = document.createElement("button");
+          clearHist.type = "button"; clearHist.className = "history-clear";
+          clearHist.textContent = confirmingHistoryErase ? "Apagar?" : "Apagar histórico";
+          clearHist.setAttribute("aria-label", confirmingHistoryErase ? "Confirmar: apagar todo o histórico de compras" : "Apagar histórico de compras");
+          clearHist.addEventListener("click", function () {
+            if (!confirmingHistoryErase) { confirmingHistoryErase = true; render(); return; }
+            history = []; openHistoryId = null; confirmingHistoryErase = false;
+            try { localStorage.removeItem(HISTORY_KEY); } catch (e) {}
+            render();
+          });
+          section.appendChild(clearHist);
+          parent.appendChild(section);
+        }
+
         function render() {
           var pending = items.filter(function (i) { return !i.checked; });
           var done = items.filter(function (i) { return i.checked; });
@@ -1078,6 +1195,7 @@
             empty.className = "empty-box";
             empty.innerHTML = '<p class="t font-display">Sua lista está vazia</p><p class="d">Adicione o primeiro item no campo acima — vale para mercado, farmácia, material de construção, qualquer compra.</p>';
             listSection.appendChild(empty);
+            renderHistory(listSection);
             return;
           }
 
@@ -1134,6 +1252,7 @@
             finishBtn.addEventListener("click", function () {
               if (purchaseFinalized) return;
               purchaseFinalized = true;
+              recordPurchase();
               items = [];
               editingId = null;
               confirmingId = null;
@@ -1174,6 +1293,7 @@
             }
             listSection.appendChild(checkout);
           }
+          renderHistory(listSection);
         }
 
         /* ---------- Formulário: adicionar ---------- */
