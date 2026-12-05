@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#06150d" />
+<title>Lista de Compras — Escolha a lista</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: #06150d; color: #eaf5ec;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    padding: 1.5rem 1rem;
+  }
+  main { width: 100%; max-width: 26rem; text-align: center; }
+  h1 { font-size: 1.75rem; line-height: 1.2; margin: 0 0 0.5rem; }
+  h1 span { color: #2fe07b; }
+  p.sub { margin: 0 0 1.5rem; color: #a9c6b0; font-size: 1rem; line-height: 1.4; }
+  a.card {
+    display: block; text-decoration: none; color: #eaf5ec;
+    background: #0e2a1a; border: 2px solid #1d5c33; border-radius: 16px;
+    padding: 1.25rem 1rem; margin: 0 0 0.875rem; min-height: 5.5rem;
+  }
+  a.card:active { background: #143a24; }
+  a.card b { display: block; font-size: 1.375rem; line-height: 1.25; margin-bottom: 0.25rem; }
+  a.card span { display: block; font-size: 0.9375rem; line-height: 1.4; color: #a9c6b0; }
+  a.card.nova { background: linear-gradient(180deg, #1d7a3f, #14632f); border-color: #2fe07b; }
+  a.card.nova span { color: #d8f5e2; }
+  p.rodape { margin: 1.25rem 0 0; color: #7fa08a; font-size: 0.8125rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Lista de <span>Compras</span></h1>
+  <p class="sub">Escolha qual lista voc&ecirc; quer abrir</p>
+  <a class="card nova" href="https://lista-de-compras-goveia.vercel.app/nova-lista/"><b>Nova Lista</b><span>Fale o produto, temas e lista salva</span></a>
+  <a class="card" href="https://lista-de-compras-goveia.vercel.app/"><b>Lista Antiga</b><span>Com estabelecimento, gastos e hist&oacute;rico</span></a>
+  <p class="rodape">Toque na lista que voc&ecirc; quer abrir.</p>
+</main>
+</body>
+</html>
