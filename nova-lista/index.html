@@ -548,7 +548,7 @@
               <li>Com internet, o comando de voz normal entende o que você fala. Sem internet, a voz funciona se a voz offline já estiver baixada (veja o item abaixo).</li>
               <li>Depois toque no microfone de novo e fale o produto, por exemplo: “2 quilos de frango por 25 reais”.</li>
               <li>Se mesmo assim não der: toque no campo <strong>Item</strong> do formulário e use o microfone do próprio teclado para ditar — ele não depende da permissão da página e funciona em qualquer aplicativo.</li>
-              <li><strong>Voz sem internet:</strong> com internet, toque em <button type="button" class="voice-offline-btn" id="voiceOfflineBtn">Baixar voz offline (só uma vez, ~30 MB)</button> — depois ela funciona com a internet desligada. Sem baixar antes, a voz não funciona offline; use o formulário abaixo para digitar.</li>
+              <li><strong>Voz sem internet:</strong> com internet, toque em <button type="button" class="voice-offline-btn" id="voiceOfflineBtn">Baixar voz offline (só uma vez, ~90 MB)</button> — depois ela funciona com a internet desligada. Sem baixar antes, a voz não funciona offline; use o formulário abaixo para digitar.</li>
             </ol>
           </details>
         </div>
@@ -1408,10 +1408,13 @@
           if ((norms[start] || "") === "e") start += 1;
           return start;
         }
-        var PRICE_TRIGGERS = { por: 1, a: 1, custa: 1, custam: 1, custou: 1, sai: 1, saiu: 1 };
+        var PRICE_TRIGGERS = { por: 1, a: 1, as: 1, custa: 1, custam: 1, custou: 1, sai: 1, saiu: 1 };
 
         function extractSpokenPrice(tokens) {
-          var norms = tokens.map(normalizeWord);
+          /* O Whisper costuma terminar a frase com ponto ("R$ 6,50.",
+             "25.") — tira a pontuação do fim de cada palavra para o
+             preço ser achado do mesmo jeito. */
+          var norms = tokens.map(function (w) { return normalizeWord(w).replace(/[.,;:!?]+$/, ""); });
           function removeRange(from, to) { return tokens.filter(function (_, i) { return i < from || i > to; }); }
           function withTrigger(from) { return from - 1 >= 0 && PRICE_TRIGGERS[norms[from - 1] || ""] ? from - 1 : from; }
 
@@ -1427,7 +1430,7 @@
               var phrase = parseNumberPhrase(norms, start);
               if (phrase && phrase.next <= reaisIdx) {
                 priceCents = phrase.value * 100;
-                if ((norms[reaisIdx + 1] || "") === "e") {
+                if ((norms[reaisIdx + 1] || "") === "e" || (norms[reaisIdx + 1] || "") === "de" || (norms[reaisIdx + 1] || "") === "com") {
                   if ((norms[reaisIdx + 2] || "") === "meia") { priceCents += 50; end = reaisIdx + 2; }
                   else {
                     var cents = parseNumberPhrase(norms, reaisIdx + 2);
@@ -1445,14 +1448,26 @@
             var s2 = numberStartBefore(norms, centIdx);
             var ph2 = parseNumberPhrase(norms, s2);
             if (ph2 && ph2.next <= centIdx && ph2.value > 0) {
+              /* "25 R$ 12 centavos": os centavos pertencem aos reais
+                 que vêm antes do "R$". */
+              var pre = s2 - 1;
+              if (norms[pre] === "r$" || norms[pre] === "$") {
+                var rs2 = numberStartBefore(norms, pre);
+                var phr = parseNumberPhrase(norms, rs2);
+                if (phr && phr.next <= pre) return { rest: removeRange(withTrigger(rs2), centIdx), priceCents: phr.value * 100 + ph2.value };
+              }
               return { rest: removeRange(withTrigger(s2), centIdx), priceCents: ph2.value };
             }
           }
 
+          for (var ri = 0; ri < norms.length; ri++) {
+            var rm = /^r\$(\d+)[.,](\d{1,2})$/.exec(norms[ri] || "");
+            if (rm) return { rest: removeRange(withTrigger(ri), ri), priceCents: Number(rm[1]) * 100 + Number((rm[2] || "0").padEnd(2, "0")) };
+          }
           var rsIdx = norms.indexOf("r$");
           if (rsIdx >= 0 && rsIdx + 1 < norms.length) {
             var dec3 = decimalTokenToCents(norms[rsIdx + 1] || "");
-            if (dec3 != null) return { rest: removeRange(rsIdx, rsIdx + 1), priceCents: dec3 };
+            if (dec3 != null) return { rest: removeRange(withTrigger(rsIdx), rsIdx + 1), priceCents: dec3 };
             var ph3 = parseNumberPhrase(norms, rsIdx + 1);
             if (ph3) {
               var c3 = ph3.value * 100, e3 = ph3.next - 1;
@@ -1460,7 +1475,7 @@
                 var cc = parseNumberPhrase(norms, ph3.next + 1);
                 if (cc && cc.value > 0 && cc.value < 100) { c3 += cc.value; e3 = cc.next - 1; }
               }
-              return { rest: removeRange(rsIdx, e3), priceCents: c3 };
+              return { rest: removeRange(withTrigger(rsIdx), e3), priceCents: c3 };
             }
           }
 
@@ -1674,106 +1689,89 @@
         }
 
 
-        /* ---------- Voz offline (Vosk, sem internet) ----------
+        /* ---------- Voz offline (Whisper, sem internet) ----------
            A voz normal usa o reconhecimento do Google no Chrome e
-           precisa de internet. A voz offline usa o Vosk
-           (vosk-browser 0.0.8, fixado no jsDelivr) com o modelo
-           pequeno em português vosk-model-small-pt-0.3 (~32 MB,
-           Hugging Face, cópia do modelo oficial da Alpha Cephei,
-           SHA-256 d7c0e5abc0a0f7457d511fd4e12bc8e9be1fc1e21893beb77189c28e5adcca4e).
+           precisa de internet. A voz offline usa o Whisper base
+           (Xenova/whisper-base, via Transformers.js 2.17.2, fixado
+           no jsDelivr) — o modelo pequeno do Vosk entendia as
+           palavras errado demais (ele errava "papel higiênico",
+           "arroz" e os preços por extenso), então foi trocado.
+           O Whisper base é bem mais preciso em português, mas é
+           maior (~90 MB no total, modelo quantizado ~77 MB +
+           tokenizador + wasm) e mais lento: grava o que você fala
+           e só depois entende, levando alguns segundos.
            O modelo baixa UMA vez com internet e fica guardado no
-           navegador (o próprio Vosk guarda no IndexedDB dele); a
-           biblioteca (vosk.js, ~5,8 MB) fica guardada no Cache
-           Storage da página. Depois disso a voz funciona com a
-           internet desligada. A voz offline é MENOS precisa que a
-           do Google, principalmente para preço por extenso — por
-           isso ela só entra quando está sem internet (ou quando a
-           voz normal falha por falta de rede). A voz normal, o
-           formulário manual, o QR, o histórico e o Finalizar não
-           mudam. */
-        var VOSK_SCRIPT_URL = "https://cdn.jsdelivr.net/npm/vosk-browser@0.0.8/dist/vosk.js";
-        var VOSK_MODEL_URL = "https://huggingface.co/Andesprit/vosk-small/resolve/main/vosk-model-small-pt-0.3.tar.gz";
-        var VOSK_CACHE = "nova-lista-voz-offline-v1";
-        var VOSK_READY_KEY = "nova-lista-voz-offline-pronta-v1";
-        var voskModel = null, voskLoading = null, voskScriptLoading = null;
-        var offlineListening = false, offlineStream = null, offlineCtx = null, offlineNode = null, offlineRecognizer = null, offlineFinalTimer = null, offlineGotResult = false;
+           navegador (Cache Storage do Transformers.js); depois a
+           voz funciona com a internet desligada. A voz offline
+           mostra o que entendeu: se vier com preço, adiciona
+           direto como a voz normal; se vier sem preço, só preenche
+           o formulário para você conferir e tocar em Adicionar —
+           nunca adiciona um preço errado em silêncio. A voz normal,
+           o formulário manual, o QR, o histórico e o Finalizar
+           não mudam. */
+        var WHISPER_SCRIPT_URL = "https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2/dist/transformers.min.js";
+        var WHISPER_MODEL_ID = "Xenova/whisper-base";
+        var WHISPER_READY_KEY = "nova-lista-voz-offline-pronta-v2";
+        var WHISPER_OLD_KEY = "nova-lista-voz-offline-pronta-v1";
+        /* A versão anterior (Vosk) tinha outra chave de "pronta" —
+           apaga ela para ninguém achar que o modelo antigo, que
+           entendia tudo errado, ainda está pronto. */
+        try { localStorage.removeItem(WHISPER_OLD_KEY); } catch (e) {}
+        var whisperTranscriber = null, whisperLoading = null, whisperLib = null;
+        var offlineListening = false, offlineStream = null, offlineCtx = null, offlineNode = null;
+        var offlineChunks = [], offlineSamples = 0, offlineMaxTimer = null, offlineLastLoud = 0, offlineSpeechSeen = false, offlineTranscribing = false;
         var voiceOfflineStatus = document.getElementById("voiceOfflineStatus");
         var voiceOfflineBtn = document.getElementById("voiceOfflineBtn");
         function isOnline() { return navigator.onLine !== false; }
-        function offlineReady() { try { return localStorage.getItem(VOSK_READY_KEY) === "sim"; } catch (e) { return false; } }
+        function offlineReady() { try { return localStorage.getItem(WHISPER_READY_KEY) === "sim"; } catch (e) { return false; } }
         function setOfflineStatus(msg) {
           if (!voiceOfflineStatus) return;
           if (!msg) { voiceOfflineStatus.style.display = "none"; voiceOfflineStatus.textContent = ""; }
           else { voiceOfflineStatus.textContent = msg; voiceOfflineStatus.style.display = "block"; }
         }
-        function loadVoskScript() {
-          if (window.Vosk) return Promise.resolve();
-          if (voskScriptLoading) return voskScriptLoading;
-          voskScriptLoading = (function () {
-            function injectFromBlob(blob) {
-              var url = URL.createObjectURL(blob);
-              return new Promise(function (resolve, reject) {
-                var sc = document.createElement("script");
-                sc.src = url;
-                sc.onload = function () { resolve(); };
-                sc.onerror = function () { reject(new Error("script")); };
-                document.head.appendChild(sc);
-              });
-            }
-            return Promise.resolve().then(function () {
-              if (!("caches" in window)) throw new Error("sem cache");
-              return caches.open(VOSK_CACHE).then(function (cache) {
-                return cache.match(VOSK_SCRIPT_URL).then(function (hit) {
-                  if (hit) return hit.blob();
-                  if (!isOnline()) throw new Error("sem internet e sem cópia guardada");
-                  return fetch(VOSK_SCRIPT_URL).then(function (res) {
-                    if (!res.ok) throw new Error("script " + res.status);
-                    cache.put(VOSK_SCRIPT_URL, res.clone());
-                    return res.blob();
-                  });
-                });
-              }).then(injectFromBlob);
-            }).catch(function (err) {
-              if (window.Vosk) return;
-              if (!isOnline()) throw err;
-              return new Promise(function (resolve, reject) {
-                var sc = document.createElement("script");
-                sc.src = VOSK_SCRIPT_URL;
-                sc.onload = function () { resolve(); };
-                sc.onerror = function () { reject(new Error("script")); };
-                document.head.appendChild(sc);
-              });
-            });
-          })();
-          voskScriptLoading.catch(function () { voskScriptLoading = null; });
-          return voskScriptLoading;
+        function loadWhisperLib() {
+          if (whisperLib) return Promise.resolve(whisperLib);
+          /* import() dinâmico de um módulo ESM: funciona num script
+             comum no Chrome e no Safari modernos. */
+          return import(WHISPER_SCRIPT_URL).then(function (mod) {
+            whisperLib = mod;
+            return mod;
+          });
         }
         function ensureOfflineModel() {
-          if (voskModel) return Promise.resolve(voskModel);
-          if (voskLoading) return voskLoading;
-          voskLoading = (function () {
+          if (whisperTranscriber) return Promise.resolve(whisperTranscriber);
+          if (whisperLoading) return whisperLoading;
+          whisperLoading = (function () {
             if (!isOnline() && !offlineReady()) return Promise.reject(new Error("offline-sem-modelo"));
-            setOfflineStatus("Baixando modelo de voz offline… (só uma vez, ~30 MB)");
+            setOfflineStatus("Baixando voz offline… (só uma vez, ~90 MB)");
             var started = Date.now();
             var timer = setInterval(function () {
               var sec = Math.round((Date.now() - started) / 1000);
-              setOfflineStatus("Baixando modelo de voz offline… (só uma vez, ~30 MB) — " + sec + "s");
+              setOfflineStatus("Baixando voz offline… (só uma vez, ~90 MB) — " + sec + "s");
             }, 1000);
-            return loadVoskScript().then(function () {
-              return window.Vosk.createModel(VOSK_MODEL_URL);
-            }).then(function (model) {
+            return loadWhisperLib().then(function (mod) {
+              return mod.pipeline("automatic-speech-recognition", WHISPER_MODEL_ID, {
+                progress_callback: function (p) {
+                  if (!p || !p.file) return;
+                  /* O progresso vem de 0 a 100. */
+                  var pct = (typeof p.progress === "number") ? Math.max(0, Math.min(100, Math.round(p.progress))) : null;
+                  if (p.status === "done") return;
+                  setOfflineStatus("Baixando voz offline… (só uma vez, ~90 MB) — " + p.file + (pct != null ? " " + pct + "%" : ""));
+                }
+              });
+            }).then(function (transcriber) {
               clearInterval(timer);
-              voskModel = model;
-              try { localStorage.setItem(VOSK_READY_KEY, "sim"); } catch (e) {}
+              whisperTranscriber = transcriber;
+              try { localStorage.setItem(WHISPER_READY_KEY, "sim"); } catch (e) {}
               setOfflineStatus("Voz offline pronta ✓ — agora funciona sem internet.");
-              return model;
+              return transcriber;
             }).catch(function (err) {
               clearInterval(timer);
               throw err;
             });
           })();
-          voskLoading.catch(function () { voskLoading = null; });
-          return voskLoading;
+          whisperLoading.catch(function () { whisperLoading = null; });
+          return whisperLoading;
         }
         function downsampleTo16k(input, inRate) {
           if (inRate === 16000) return input;
@@ -1783,11 +1781,67 @@
           for (var i = 0; i < len; i++) out[i] = input[Math.floor(i * ratio)];
           return out;
         }
+        function concatOfflineAudio() {
+          var out = new Float32Array(offlineSamples), pos = 0;
+          offlineChunks.forEach(function (c) { out.set(c, pos); pos += c.length; });
+          return out;
+        }
         function stopOfflineListening() {
+          /* Se estava gravando, termina a gravação e entende o áudio.
+             Se já estava entendendo, deixa terminar. */
+          if (offlineListening) finishOfflineRecording();
+          else setListeningUI(false);
+        }
+        function cancelOfflineRecording() {
           offlineListening = false;
-          if (offlineFinalTimer) { clearTimeout(offlineFinalTimer); offlineFinalTimer = null; }
-          try { if (offlineRecognizer) offlineRecognizer.remove(); } catch (e) {}
-          offlineRecognizer = null;
+          offlineTranscribing = false;
+          if (offlineMaxTimer) { clearTimeout(offlineMaxTimer); offlineMaxTimer = null; }
+          try { if (offlineNode) offlineNode.disconnect(); } catch (e) {}
+          offlineNode = null;
+          try { if (offlineCtx) offlineCtx.close(); } catch (e) {}
+          offlineCtx = null;
+          try { if (offlineStream) offlineStream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {}
+          offlineStream = null;
+          offlineChunks = []; offlineSamples = 0; offlineSpeechSeen = false;
+          setListeningUI(false);
+        }
+        function fillOfflineForm(parsed) {
+          document.getElementById("add-name").value = parsed.name;
+          document.getElementById("add-qty").value = String(parsed.quantity).replace(".", ",");
+          document.getElementById("add-unit").value = parsed.unit;
+          document.getElementById("add-category").value = parsed.category;
+          document.getElementById("add-price").value = centsToInput(parsed.priceCents);
+          document.getElementById("add-note").value = "";
+        }
+        function handleOfflineTranscript(text) {
+          var t = (text || "").trim();
+          if (!t) {
+            showVoiceError("Não entendi — fale de novo, perto do celular, ou digite no formulário abaixo.");
+            return;
+          }
+          voiceInterim.textContent = "“" + t + "”";
+          voiceInterim.style.display = "block";
+          var parsed = parseSpokenItem(t);
+          if (!parsed) {
+            document.getElementById("add-name").value = t;
+            showVoiceError("Entendi “" + t + "”, mas não consegui separar o produto. Confira o nome no formulário e toque em Adicionar.");
+            return;
+          }
+          if (parsed.priceCents == null) {
+            /* Sem preço não adiciona sozinho: preenche o formulário
+               para a pessoa conferir o preço e tocar em Adicionar. */
+            hideVoiceError();
+            fillOfflineForm(parsed);
+            voiceSuccess.textContent = "Entendi “" + t + "” — o preço não veio. Confira o nome e o preço no formulário e toque em Adicionar.";
+            voiceSuccess.style.display = "block";
+            return;
+          }
+          handleVoiceTranscript(t);
+        }
+        function finishOfflineRecording() {
+          if (!offlineListening) return;
+          offlineListening = false;
+          if (offlineMaxTimer) { clearTimeout(offlineMaxTimer); offlineMaxTimer = null; }
           try { if (offlineNode) offlineNode.disconnect(); } catch (e) {}
           offlineNode = null;
           try { if (offlineCtx) offlineCtx.close(); } catch (e) {}
@@ -1795,50 +1849,57 @@
           try { if (offlineStream) offlineStream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {}
           offlineStream = null;
           setListeningUI(false);
+          if (offlineSamples < 8000) {
+            offlineChunks = []; offlineSamples = 0;
+            showVoiceError("Não ouvi nada. Toque no microfone e fale o nome do produto.");
+            return;
+          }
+          var audio = concatOfflineAudio();
+          offlineChunks = []; offlineSamples = 0;
+          offlineTranscribing = true;
+          voiceTitle.textContent = "Entendendo offline… aguarde";
+          voiceDesc.textContent = "A voz offline demora alguns segundos para entender.";
+          var started = Date.now();
+          whisperTranscriber(audio, { language: "pt", task: "transcribe" }).then(function (out) {
+            offlineTranscribing = false;
+            try { console.log("Voz offline entendeu em " + Math.round((Date.now() - started) / 1000) + "s:", out && out.text); } catch (e) {}
+            handleOfflineTranscript(out && out.text ? out.text : "");
+          }).catch(function (err) {
+            offlineTranscribing = false;
+            try { console.error("Voz offline falhou ao entender:", err && err.name, err && err.message); } catch (e) {}
+            showVoiceError("Não consegui entender o áudio offline. Tente de novo ou digite no formulário abaixo.");
+          });
         }
         function startOfflineListening() {
           hideVoiceError();
           voiceSuccess.style.display = "none";
-          offlineGotResult = false;
           setListeningUI(true);
-          voiceTitle.textContent = "Ouvindo offline… fale agora";
-          voiceDesc.textContent = "Voz offline — fale o produto e o preço, sem internet.";
-          /* O modelo tem que ficar guardado nesta variável: o "model"
-             do .then() anterior não existe no .then() seguinte, e usar
-             ele lá dava "model is not defined" e a voz offline nunca
-             começava — mesmo com o modelo já baixado. */
-          var offlineModel = null;
-          ensureOfflineModel().then(function (model) {
-            offlineModel = model;
+          voiceTitle.textContent = "Gravando offline… fale e toque no microfone para parar";
+          voiceDesc.textContent = "Voz offline — fale o produto e o preço, depois toque no microfone para parar.";
+          ensureOfflineModel().then(function (transcriber) {
+            whisperTranscriber = transcriber;
             return navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, channelCount: 1 } });
           }).then(function (stream) {
             offlineStream = stream;
             var AudioCtx = window.AudioContext || window.webkitAudioContext;
             offlineCtx = new AudioCtx();
             if (offlineCtx.resume) offlineCtx.resume().catch(function () {});
-            offlineRecognizer = new offlineModel.KaldiRecognizer(16000);
-            offlineRecognizer.on("partialresult", function (msg) {
-              var p = msg && msg.result && msg.result.partial;
-              if (p) { voiceInterim.textContent = "“" + p + "”"; voiceInterim.style.display = "block"; }
-            });
-            offlineRecognizer.on("result", function (msg) {
-              var t = msg && msg.result && msg.result.text;
-              if (t && t.trim()) {
-                offlineGotResult = true;
-                var text = t.trim();
-                stopOfflineListening();
-                handleVoiceTranscript(text);
-              }
-            });
-            offlineRecognizer.on("error", function () {
-              if (offlineListening) { stopOfflineListening(); showVoiceError("A voz offline falhou. Tente de novo ou digite no formulário abaixo."); }
-            });
+            offlineChunks = []; offlineSamples = 0; offlineSpeechSeen = false; offlineLastLoud = Date.now();
             var source = offlineCtx.createMediaStreamSource(stream);
             offlineNode = offlineCtx.createScriptProcessor(4096, 1, 1);
             offlineNode.onaudioprocess = function (ev) {
               try {
                 var input = ev.inputBuffer.getChannelData(0);
-                offlineRecognizer.acceptWaveformFloat(downsampleTo16k(input, ev.inputBuffer.sampleRate), 16000);
+                var sum = 0;
+                for (var i = 0; i < input.length; i++) sum += input[i] * input[i];
+                var rms = Math.sqrt(sum / input.length);
+                if (rms > 0.02) { offlineSpeechSeen = true; offlineLastLoud = Date.now(); }
+                var down = downsampleTo16k(input, ev.inputBuffer.sampleRate);
+                offlineChunks.push(down);
+                offlineSamples += down.length;
+                /* Parou de falar por 2,5 s depois de já ter falado:
+                   termina sozinho e entende. */
+                if (offlineSpeechSeen && Date.now() - offlineLastLoud > 2500) finishOfflineRecording();
               } catch (e) {}
             };
             source.connect(offlineNode);
@@ -1847,19 +1908,13 @@
             offlineNode.connect(zero);
             zero.connect(offlineCtx.destination);
             offlineListening = true;
-            offlineFinalTimer = setTimeout(function () {
-              if (!offlineListening) return;
-              try { offlineRecognizer.retrieveFinalResult(); } catch (e) {}
-              setTimeout(function () {
-                if (offlineListening && !offlineGotResult) {
-                  stopOfflineListening();
-                  showVoiceError("Não entendi — fale de novo, perto do celular, ou digite no formulário abaixo.");
-                }
-              }, 1500);
+            /* No máximo 12 s de gravação. */
+            offlineMaxTimer = setTimeout(function () {
+              if (offlineListening) finishOfflineRecording();
             }, 12000);
           }).catch(function (err) {
             try { console.error("Voz offline falhou:", err && err.name, err && err.message); } catch (e) {}
-            stopOfflineListening();
+            cancelOfflineRecording();
             if (err && err.message === "offline-sem-modelo") {
               showVoiceError("Sem internet e a voz offline ainda não foi baixada. Ligue a internet uma vez, abra a lista e aguarde “Voz offline pronta” — depois ela funciona sem internet. Por enquanto, digite o produto no formulário abaixo.");
               openVoiceHelp();
@@ -1875,8 +1930,8 @@
            internet — é o que deixa ela pronta para depois, sem
            internet. Não atrapalha a voz normal. */
         function scheduleOfflineDownload() {
-          if (!isOnline() || offlineReady() || voskModel) return;
-          setOfflineStatus("Baixando modelo de voz offline… (só uma vez, ~30 MB)");
+          if (!isOnline() || offlineReady() || whisperTranscriber) return;
+          setOfflineStatus("Baixando voz offline… (só uma vez, ~90 MB)");
           ensureOfflineModel().catch(function (err) {
             try { console.error("Baixar voz offline falhou:", err && err.name, err && err.message); } catch (e) {}
             setOfflineStatus("Voz offline não baixou agora — a voz normal (com internet) continua funcionando. Toque em “Baixar voz offline” na ajuda quando tiver internet.");
@@ -1893,7 +1948,7 @@
             showVoiceError("Para baixar a voz offline precisa de internet uma vez. Ligue a internet, toque de novo em “Baixar voz offline” e aguarde “Voz offline pronta”.");
             return;
           }
-          setOfflineStatus("Baixando modelo de voz offline… (só uma vez, ~30 MB)");
+          setOfflineStatus("Baixando voz offline… (só uma vez, ~90 MB)");
           ensureOfflineModel().then(function () {
             setOfflineStatus("Voz offline pronta ✓ — agora funciona sem internet.");
           }).catch(function (err) {
@@ -2008,7 +2063,7 @@
               } else if (ev.error === "audio-capture") {
                 showVoiceError("Não encontrei um microfone neste aparelho.");
               } else if (ev.error === "network") {
-                if (!isOnline() && (offlineReady() || voskModel)) {
+                if (!isOnline() && (offlineReady() || whisperTranscriber)) {
                   hideVoiceError();
                   setOfflineStatus("Sem internet — usando a voz offline…");
                   startOfflineListening();
@@ -2050,11 +2105,11 @@
             // toque, a pergunta nunca aparecia e, no iPhone, a consulta
             // podia falhar e o botão não fazia nada. Se a permissão já
             // estiver negada, o erro "not-allowed" mostra como liberar.
-            // Sem internet, usa a voz offline (Vosk) em vez da voz do
+            // Sem internet, usa a voz offline (Whisper) em vez da voz do
             // Google — mas só se o modelo já estiver baixado; se não
             // estiver, avisa que precisa ligar a internet uma vez.
             if (!isOnline()) {
-              if (!offlineReady() && !voskModel) {
+              if (!offlineReady() && !whisperTranscriber) {
                 showVoiceError("Sem internet e a voz offline ainda não foi baixada. Ligue a internet uma vez, abra a lista e aguarde “Voz offline pronta” — depois ela funciona sem internet. Por enquanto, digite o produto no formulário abaixo.");
                 openVoiceHelp();
                 return;
