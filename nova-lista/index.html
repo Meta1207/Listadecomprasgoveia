@@ -1803,14 +1803,20 @@
           setListeningUI(true);
           voiceTitle.textContent = "Ouvindo offline… fale agora";
           voiceDesc.textContent = "Voz offline — fale o produto e o preço, sem internet.";
+          /* O modelo tem que ficar guardado nesta variável: o "model"
+             do .then() anterior não existe no .then() seguinte, e usar
+             ele lá dava "model is not defined" e a voz offline nunca
+             começava — mesmo com o modelo já baixado. */
+          var offlineModel = null;
           ensureOfflineModel().then(function (model) {
+            offlineModel = model;
             return navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, channelCount: 1 } });
           }).then(function (stream) {
             offlineStream = stream;
             var AudioCtx = window.AudioContext || window.webkitAudioContext;
             offlineCtx = new AudioCtx();
             if (offlineCtx.resume) offlineCtx.resume().catch(function () {});
-            offlineRecognizer = new model.KaldiRecognizer(16000);
+            offlineRecognizer = new offlineModel.KaldiRecognizer(16000);
             offlineRecognizer.on("partialresult", function (msg) {
               var p = msg && msg.result && msg.result.partial;
               if (p) { voiceInterim.textContent = "“" + p + "”"; voiceInterim.style.display = "block"; }
@@ -1852,6 +1858,7 @@
               }, 1500);
             }, 12000);
           }).catch(function (err) {
+            try { console.error("Voz offline falhou:", err && err.name, err && err.message); } catch (e) {}
             stopOfflineListening();
             if (err && err.message === "offline-sem-modelo") {
               showVoiceError("Sem internet e a voz offline ainda não foi baixada. Ligue a internet uma vez, abra a lista e aguarde “Voz offline pronta” — depois ela funciona sem internet. Por enquanto, digite o produto no formulário abaixo.");
@@ -1870,7 +1877,8 @@
         function scheduleOfflineDownload() {
           if (!isOnline() || offlineReady() || voskModel) return;
           setOfflineStatus("Baixando modelo de voz offline… (só uma vez, ~30 MB)");
-          ensureOfflineModel().catch(function () {
+          ensureOfflineModel().catch(function (err) {
+            try { console.error("Baixar voz offline falhou:", err && err.name, err && err.message); } catch (e) {}
             setOfflineStatus("Voz offline não baixou agora — a voz normal (com internet) continua funcionando. Toque em “Baixar voz offline” na ajuda quando tiver internet.");
           });
         }
@@ -1888,8 +1896,9 @@
           setOfflineStatus("Baixando modelo de voz offline… (só uma vez, ~30 MB)");
           ensureOfflineModel().then(function () {
             setOfflineStatus("Voz offline pronta ✓ — agora funciona sem internet.");
-          }).catch(function () {
-            showVoiceError("Não consegui baixar a voz offline agora. Confira a internet e tente de novo — a voz normal continua funcionando com internet.");
+          }).catch(function (err) {
+            try { console.error("Baixar voz offline falhou:", err && err.name, err && err.message); } catch (e) {}
+            showVoiceError("Não consegui baixar a voz offline agora (" + (err && err.message ? err.message : "erro") + "). Confira a internet e tente de novo — a voz normal continua funcionando com internet.");
           });
         });
         if (offlineReady()) setOfflineStatus("Voz offline pronta ✓ — funciona sem internet.");
