@@ -453,6 +453,14 @@
       .history-total { font-weight: 700; color: var(--accent); white-space: nowrap; }
       .history-count { margin: 0.125rem 0 0; color: var(--dim); font-size: 0.875rem; }
       .history-toggle { margin-top: 0.5rem; border: none; background: transparent; color: var(--accent); font-weight: 700; cursor: pointer; padding: 0; font-size: 0.875rem; }
+
+      .history-actions { display: flex; align-items: center; gap: 0.75rem; margin-top: 0.5rem; }
+
+      .history-actions .history-toggle { margin-top: 0; }
+
+      .history-share { display: inline-flex; align-items: center; gap: 0.375rem; border: 0; border-radius: 999px; background: #25d366; color: #083b1c; font-weight: 700; font-size: 0.8125rem; padding: 0.375rem 0.625rem; cursor: pointer; }
+
+      .history-share svg { width: 1rem; height: 1rem; }
       .history-items { margin: 0.5rem 0 0; padding-left: 1.125rem; color: var(--dim); font-size: 0.875rem; }
       .history-items li { margin: 0.125rem 0; }
       .history-clear { margin-top: 0.75rem; border: none; background: transparent; color: var(--tomato); font-weight: 700; cursor: pointer; padding: 0; font-size: 0.875rem; }
@@ -1081,6 +1089,18 @@
           parent.appendChild(div);
         }
 
+        function shareHistoryOnWhatsApp(rec) {
+          var lines = ["Lista de Compras — Compra de " + rec.date + " " + rec.time, ""];
+          rec.items.forEach(function (it) {
+            var line = "• " + qtyFmt.format(it.quantity) + " " + (it.unit || "un") + " " + it.name;
+            if (it.priceCents != null) line += " — " + formatCents(Math.round(it.priceCents * it.quantity));
+            lines.push(line);
+          });
+          lines.push("");
+          lines.push("Total: " + formatCents(rec.totalCents));
+          window.open("https://wa.me/?text=" + encodeURIComponent(lines.join("\n")), "_blank", "noopener,noreferrer");
+        }
+
         function renderHistory(parent) {
           var section = document.createElement("section");
           section.className = "history-panel";
@@ -1115,12 +1135,22 @@
             count.textContent = rec.items.length + (rec.items.length === 1 ? " item" : " itens");
             wrap.appendChild(count);
             var open = openHistoryId === rec.id;
+            var actions = document.createElement("div");
+            actions.className = "history-actions";
             var toggle = document.createElement("button");
             toggle.type = "button"; toggle.className = "history-toggle";
             toggle.textContent = open ? "Ocultar itens" : "Ver itens";
             toggle.setAttribute("aria-expanded", open ? "true" : "false");
             toggle.addEventListener("click", function () { openHistoryId = open ? null : rec.id; render(); });
-            wrap.appendChild(toggle);
+            actions.appendChild(toggle);
+            var share = document.createElement("button");
+            share.type = "button"; share.className = "history-share";
+            share.setAttribute("aria-label", "Compartilhar esta compra no WhatsApp");
+            share.title = "Compartilhar no WhatsApp";
+            share.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.4-6.1c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-2-1.2 7.5 7.5 0 0 1-1.4-1.7c-.1-.3 0-.4.1-.5l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.5-1.2-.7-1.7-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.5 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.4-.6 1.6-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.5-.3z"/></svg><span>WhatsApp</span>';
+            share.addEventListener("click", function () { shareHistoryOnWhatsApp(rec); });
+            actions.appendChild(share);
+            wrap.appendChild(actions);
             if (open) {
               var ul = document.createElement("ul");
               ul.className = "history-items";
