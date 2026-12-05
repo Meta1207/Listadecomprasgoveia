@@ -236,6 +236,8 @@
         border: 1px solid rgba(217,72,31,0.3);
       }
       .voice-note { margin: 0.75rem 0 0; font-size: 0.875rem; color: var(--dim); }
+      .voice-offline-status { margin: 0.5rem 0 0; font-size: 0.8125rem; line-height: 1.4; color: var(--dim); }
+      .voice-offline-btn { margin-top: 0.375rem; border: 1px solid var(--border); background: var(--surface); border-radius: var(--radius); padding: 0.5rem 0.75rem; font-size: 0.875rem; font-weight: 700; color: var(--accent); cursor: pointer; }
       .voice-help { margin: 0.75rem 0 0; font-size: 0.875rem; color: var(--dim); }
       .voice-help summary { cursor: pointer; font-weight: 600; color: var(--accent); min-height: 2rem; }
       .voice-help ol { margin: 0.25rem 0 0; padding-left: 1.25rem; }
@@ -523,6 +525,7 @@
               <p class="voice-interim" id="voiceInterim" aria-live="polite" style="display:none"></p>
             </div>
           </div>
+          <p class="voice-offline-status" id="voiceOfflineStatus" role="status" style="display:none"></p>
           <p class="voice-success" id="voiceSuccess" role="status" style="display:none"></p>
           <p class="voice-error" id="voiceError" role="alert" style="display:none"></p>
           <button type="button" class="voice-perm" id="voicePermBtn" style="display:none">Permitir o microfone</button>
@@ -542,9 +545,10 @@
               <li>Abra o link direto no <strong>Google Chrome</strong>. Dentro do aplicativo do Google, do WhatsApp ou do Facebook, o microfone costuma ficar bloqueado.</li>
               <li id="helpStandalone" style="display:none">Você abriu pelo <strong>ícone da tela inicial</strong> (modo aplicativo, sem barra de endereço) — nesse modo não aparece cadeado para tocar. Feche o aplicativo, abra o link uma vez no <strong>Google Chrome</strong>, toque no microfone e em <strong>Permitir</strong> por lá; depois volte ao ícone da tela inicial, que a permissão fica valendo para ele também.</li>
               <li>Quando o navegador perguntar, toque em <strong>Permitir</strong> o microfone. Se você já negou antes: toque no cadeado ao lado do endereço da página → Configurações do site → Microfone → Permitir.</li>
-              <li>Confira a internet — o comando de voz precisa dela para entender o que você fala.</li>
+              <li>Com internet, o comando de voz normal entende o que você fala. Sem internet, a voz funciona se a voz offline já estiver baixada (veja o item abaixo).</li>
               <li>Depois toque no microfone de novo e fale o produto, por exemplo: “2 quilos de frango por 25 reais”.</li>
               <li>Se mesmo assim não der: toque no campo <strong>Item</strong> do formulário e use o microfone do próprio teclado para ditar — ele não depende da permissão da página e funciona em qualquer aplicativo.</li>
+              <li><strong>Voz sem internet:</strong> com internet, toque em <button type="button" class="voice-offline-btn" id="voiceOfflineBtn">Baixar voz offline (só uma vez, ~30 MB)</button> — depois ela funciona com a internet desligada. Sem baixar antes, a voz não funciona offline; use o formulário abaixo para digitar.</li>
             </ol>
           </details>
         </div>
@@ -1669,6 +1673,227 @@
           if (!on) { voiceInterim.style.display = "none"; voiceInterim.textContent = ""; }
         }
 
+
+        /* ---------- Voz offline (Vosk, sem internet) ----------
+           A voz normal usa o reconhecimento do Google no Chrome e
+           precisa de internet. A voz offline usa o Vosk
+           (vosk-browser 0.0.8, fixado no jsDelivr) com o modelo
+           pequeno em português vosk-model-small-pt-0.3 (~32 MB,
+           Hugging Face, cópia do modelo oficial da Alpha Cephei,
+           SHA-256 d7c0e5abc0a0f7457d511fd4e12bc8e9be1fc1e21893beb77189c28e5adcca4e).
+           O modelo baixa UMA vez com internet e fica guardado no
+           navegador (o próprio Vosk guarda no IndexedDB dele); a
+           biblioteca (vosk.js, ~5,8 MB) fica guardada no Cache
+           Storage da página. Depois disso a voz funciona com a
+           internet desligada. A voz offline é MENOS precisa que a
+           do Google, principalmente para preço por extenso — por
+           isso ela só entra quando está sem internet (ou quando a
+           voz normal falha por falta de rede). A voz normal, o
+           formulário manual, o QR, o histórico e o Finalizar não
+           mudam. */
+        var VOSK_SCRIPT_URL = "https://cdn.jsdelivr.net/npm/vosk-browser@0.0.8/dist/vosk.js";
+        var VOSK_MODEL_URL = "https://huggingface.co/Andesprit/vosk-small/resolve/main/vosk-model-small-pt-0.3.tar.gz";
+        var VOSK_CACHE = "nova-lista-voz-offline-v1";
+        var VOSK_READY_KEY = "nova-lista-voz-offline-pronta-v1";
+        var voskModel = null, voskLoading = null, voskScriptLoading = null;
+        var offlineListening = false, offlineStream = null, offlineCtx = null, offlineNode = null, offlineRecognizer = null, offlineFinalTimer = null, offlineGotResult = false;
+        var voiceOfflineStatus = document.getElementById("voiceOfflineStatus");
+        var voiceOfflineBtn = document.getElementById("voiceOfflineBtn");
+        function isOnline() { return navigator.onLine !== false; }
+        function offlineReady() { try { return localStorage.getItem(VOSK_READY_KEY) === "sim"; } catch (e) { return false; } }
+        function setOfflineStatus(msg) {
+          if (!voiceOfflineStatus) return;
+          if (!msg) { voiceOfflineStatus.style.display = "none"; voiceOfflineStatus.textContent = ""; }
+          else { voiceOfflineStatus.textContent = msg; voiceOfflineStatus.style.display = "block"; }
+        }
+        function loadVoskScript() {
+          if (window.Vosk) return Promise.resolve();
+          if (voskScriptLoading) return voskScriptLoading;
+          voskScriptLoading = (function () {
+            function injectFromBlob(blob) {
+              var url = URL.createObjectURL(blob);
+              return new Promise(function (resolve, reject) {
+                var sc = document.createElement("script");
+                sc.src = url;
+                sc.onload = function () { resolve(); };
+                sc.onerror = function () { reject(new Error("script")); };
+                document.head.appendChild(sc);
+              });
+            }
+            return Promise.resolve().then(function () {
+              if (!("caches" in window)) throw new Error("sem cache");
+              return caches.open(VOSK_CACHE).then(function (cache) {
+                return cache.match(VOSK_SCRIPT_URL).then(function (hit) {
+                  if (hit) return hit.blob();
+                  if (!isOnline()) throw new Error("sem internet e sem cópia guardada");
+                  return fetch(VOSK_SCRIPT_URL).then(function (res) {
+                    if (!res.ok) throw new Error("script " + res.status);
+                    cache.put(VOSK_SCRIPT_URL, res.clone());
+                    return res.blob();
+                  });
+                });
+              }).then(injectFromBlob);
+            }).catch(function (err) {
+              if (window.Vosk) return;
+              if (!isOnline()) throw err;
+              return new Promise(function (resolve, reject) {
+                var sc = document.createElement("script");
+                sc.src = VOSK_SCRIPT_URL;
+                sc.onload = function () { resolve(); };
+                sc.onerror = function () { reject(new Error("script")); };
+                document.head.appendChild(sc);
+              });
+            });
+          })();
+          voskScriptLoading.catch(function () { voskScriptLoading = null; });
+          return voskScriptLoading;
+        }
+        function ensureOfflineModel() {
+          if (voskModel) return Promise.resolve(voskModel);
+          if (voskLoading) return voskLoading;
+          voskLoading = (function () {
+            if (!isOnline() && !offlineReady()) return Promise.reject(new Error("offline-sem-modelo"));
+            setOfflineStatus("Baixando modelo de voz offline… (só uma vez, ~30 MB)");
+            var started = Date.now();
+            var timer = setInterval(function () {
+              var sec = Math.round((Date.now() - started) / 1000);
+              setOfflineStatus("Baixando modelo de voz offline… (só uma vez, ~30 MB) — " + sec + "s");
+            }, 1000);
+            return loadVoskScript().then(function () {
+              return window.Vosk.createModel(VOSK_MODEL_URL);
+            }).then(function (model) {
+              clearInterval(timer);
+              voskModel = model;
+              try { localStorage.setItem(VOSK_READY_KEY, "sim"); } catch (e) {}
+              setOfflineStatus("Voz offline pronta ✓ — agora funciona sem internet.");
+              return model;
+            }).catch(function (err) {
+              clearInterval(timer);
+              throw err;
+            });
+          })();
+          voskLoading.catch(function () { voskLoading = null; });
+          return voskLoading;
+        }
+        function downsampleTo16k(input, inRate) {
+          if (inRate === 16000) return input;
+          var ratio = inRate / 16000;
+          var len = Math.floor(input.length / ratio);
+          var out = new Float32Array(len);
+          for (var i = 0; i < len; i++) out[i] = input[Math.floor(i * ratio)];
+          return out;
+        }
+        function stopOfflineListening() {
+          offlineListening = false;
+          if (offlineFinalTimer) { clearTimeout(offlineFinalTimer); offlineFinalTimer = null; }
+          try { if (offlineRecognizer) offlineRecognizer.remove(); } catch (e) {}
+          offlineRecognizer = null;
+          try { if (offlineNode) offlineNode.disconnect(); } catch (e) {}
+          offlineNode = null;
+          try { if (offlineCtx) offlineCtx.close(); } catch (e) {}
+          offlineCtx = null;
+          try { if (offlineStream) offlineStream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {}
+          offlineStream = null;
+          setListeningUI(false);
+        }
+        function startOfflineListening() {
+          hideVoiceError();
+          voiceSuccess.style.display = "none";
+          offlineGotResult = false;
+          setListeningUI(true);
+          voiceTitle.textContent = "Ouvindo offline… fale agora";
+          voiceDesc.textContent = "Voz offline — fale o produto e o preço, sem internet.";
+          ensureOfflineModel().then(function (model) {
+            return navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, channelCount: 1 } });
+          }).then(function (stream) {
+            offlineStream = stream;
+            var AudioCtx = window.AudioContext || window.webkitAudioContext;
+            offlineCtx = new AudioCtx();
+            if (offlineCtx.resume) offlineCtx.resume().catch(function () {});
+            offlineRecognizer = new model.KaldiRecognizer(16000);
+            offlineRecognizer.on("partialresult", function (msg) {
+              var p = msg && msg.result && msg.result.partial;
+              if (p) { voiceInterim.textContent = "“" + p + "”"; voiceInterim.style.display = "block"; }
+            });
+            offlineRecognizer.on("result", function (msg) {
+              var t = msg && msg.result && msg.result.text;
+              if (t && t.trim()) {
+                offlineGotResult = true;
+                var text = t.trim();
+                stopOfflineListening();
+                handleVoiceTranscript(text);
+              }
+            });
+            offlineRecognizer.on("error", function () {
+              if (offlineListening) { stopOfflineListening(); showVoiceError("A voz offline falhou. Tente de novo ou digite no formulário abaixo."); }
+            });
+            var source = offlineCtx.createMediaStreamSource(stream);
+            offlineNode = offlineCtx.createScriptProcessor(4096, 1, 1);
+            offlineNode.onaudioprocess = function (ev) {
+              try {
+                var input = ev.inputBuffer.getChannelData(0);
+                offlineRecognizer.acceptWaveformFloat(downsampleTo16k(input, ev.inputBuffer.sampleRate), 16000);
+              } catch (e) {}
+            };
+            source.connect(offlineNode);
+            var zero = offlineCtx.createGain();
+            zero.gain.value = 0;
+            offlineNode.connect(zero);
+            zero.connect(offlineCtx.destination);
+            offlineListening = true;
+            offlineFinalTimer = setTimeout(function () {
+              if (!offlineListening) return;
+              try { offlineRecognizer.retrieveFinalResult(); } catch (e) {}
+              setTimeout(function () {
+                if (offlineListening && !offlineGotResult) {
+                  stopOfflineListening();
+                  showVoiceError("Não entendi — fale de novo, perto do celular, ou digite no formulário abaixo.");
+                }
+              }, 1500);
+            }, 12000);
+          }).catch(function (err) {
+            stopOfflineListening();
+            if (err && err.message === "offline-sem-modelo") {
+              showVoiceError("Sem internet e a voz offline ainda não foi baixada. Ligue a internet uma vez, abra a lista e aguarde “Voz offline pronta” — depois ela funciona sem internet. Por enquanto, digite o produto no formulário abaixo.");
+              openVoiceHelp();
+            } else if (err && (err.name === "NotAllowedError" || err.name === "SecurityError")) {
+              showVoiceError("O microfone está bloqueado para esta página — toque no cadeado ao lado do endereço → Configurações do site → Microfone → Permitir, recarregue a página e toque no microfone de novo.");
+              openVoiceHelp();
+            } else {
+              showVoiceError("Não consegui ligar a voz offline. Tente de novo ou digite no formulário abaixo.");
+            }
+          });
+        }
+        /* Baixa a voz offline uma vez, em segundo plano, quando há
+           internet — é o que deixa ela pronta para depois, sem
+           internet. Não atrapalha a voz normal. */
+        function scheduleOfflineDownload() {
+          if (!isOnline() || offlineReady() || voskModel) return;
+          setOfflineStatus("Baixando modelo de voz offline… (só uma vez, ~30 MB)");
+          ensureOfflineModel().catch(function () {
+            setOfflineStatus("Voz offline não baixou agora — a voz normal (com internet) continua funcionando. Toque em “Baixar voz offline” na ajuda quando tiver internet.");
+          });
+        }
+        setTimeout(scheduleOfflineDownload, 4000);
+        window.addEventListener("online", scheduleOfflineDownload);
+        window.addEventListener("offline", function () {
+          if (!offlineReady()) setOfflineStatus("Sem internet — a voz offline ainda não foi baixada. Ligue a internet uma vez para baixar.");
+        });
+        if (voiceOfflineBtn) voiceOfflineBtn.addEventListener("click", function () {
+          hideVoiceError();
+          if (!isOnline() && !offlineReady()) {
+            showVoiceError("Para baixar a voz offline precisa de internet uma vez. Ligue a internet, toque de novo em “Baixar voz offline” e aguarde “Voz offline pronta”.");
+            return;
+          }
+          setOfflineStatus("Baixando modelo de voz offline… (só uma vez, ~30 MB)");
+          ensureOfflineModel().then(function () {
+            setOfflineStatus("Voz offline pronta ✓ — agora funciona sem internet.");
+          }).catch(function () {
+            showVoiceError("Não consegui baixar a voz offline agora. Confira a internet e tente de novo — a voz normal continua funcionando com internet.");
+          });
+        });
+        if (offlineReady()) setOfflineStatus("Voz offline pronta ✓ — funciona sem internet.");
+
         if (!SR) {
           voiceUnsupported.textContent = window.isSecureContext === false
             ? "Comando de voz precisa do link seguro (https). Abra o link da página direto no Google Chrome e toque no microfone."
@@ -1682,7 +1907,7 @@
             if (recognition) { try { recognition.stop(); } catch (e) {} }
             setListeningUI(false);
           }
-          voiceStop.addEventListener("click", stopListening);
+          voiceStop.addEventListener("click", function () { stopListening(); stopOfflineListening(); });
 
           function deniedMessage() {
             if (isStandalone) {
@@ -1774,7 +1999,13 @@
               } else if (ev.error === "audio-capture") {
                 showVoiceError("Não encontrei um microfone neste aparelho.");
               } else if (ev.error === "network") {
-                showVoiceError("Precisa de internet para o comando de voz funcionar.");
+                if (!isOnline() && (offlineReady() || voskModel)) {
+                  hideVoiceError();
+                  setOfflineStatus("Sem internet — usando a voz offline…");
+                  startOfflineListening();
+                } else {
+                  showVoiceError("Precisa de internet para o comando de voz funcionar. Sem internet, a voz offline funciona se já estiver baixada — veja “Baixar voz offline” na ajuda abaixo.");
+                }
               } else if (ev.error !== "aborted") {
                 showVoiceError("Não consegui ouvir. Tente de novo, falando perto do celular.");
               }
@@ -1789,6 +2020,7 @@
             }
           }
           micBtn.addEventListener("click", function () {
+            if (offlineListening) { stopOfflineListening(); return; }
             if (listening) { stopListening(); return; }
             hideVoiceError();
             voiceSuccess.style.display = "none";
@@ -1809,6 +2041,18 @@
             // toque, a pergunta nunca aparecia e, no iPhone, a consulta
             // podia falhar e o botão não fazia nada. Se a permissão já
             // estiver negada, o erro "not-allowed" mostra como liberar.
+            // Sem internet, usa a voz offline (Vosk) em vez da voz do
+            // Google — mas só se o modelo já estiver baixado; se não
+            // estiver, avisa que precisa ligar a internet uma vez.
+            if (!isOnline()) {
+              if (!offlineReady() && !voskModel) {
+                showVoiceError("Sem internet e a voz offline ainda não foi baixada. Ligue a internet uma vez, abra a lista e aguarde “Voz offline pronta” — depois ela funciona sem internet. Por enquanto, digite o produto no formulário abaixo.");
+                openVoiceHelp();
+                return;
+              }
+              startOfflineListening();
+              return;
+            }
             beginListening();
           });
         }
