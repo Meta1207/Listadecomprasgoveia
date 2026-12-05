@@ -1067,6 +1067,13 @@
 
           listSection.innerHTML = "";
           if (items.length === 0) {
+            if (purchaseFinalized) {
+              var doneMsg = document.createElement("p");
+              doneMsg.className = "checkout-success";
+              doneMsg.textContent = "Compra finalizada com sucesso!";
+              listSection.appendChild(doneMsg);
+              purchaseFinalized = false;
+            }
             var empty = document.createElement("div");
             empty.className = "empty-box";
             empty.innerHTML = '<p class="t font-display">Sua lista está vazia</p><p class="d">Adicione o primeiro item no campo acima — vale para mercado, farmácia, material de construção, qualquer compra.</p>';
@@ -1098,8 +1105,8 @@
             listSection.appendChild(m3);
           }
 
-          // Ações de fechamento aparecem no rodapé depois que houver itens comprados.
-          if (filter !== "faltam" && done.length > 0) {
+          // Ações de fechamento aparecem no rodapé quando há pelo menos 1 item na lista.
+          if (filter !== "faltam" && items.length > 0) {
             var checkout = document.createElement("section");
             checkout.className = "checkout-panel";
             checkout.setAttribute("aria-label", "Finalizar e compartilhar compra");
@@ -1112,7 +1119,7 @@
             var checkoutStatus = document.createElement("p");
             checkoutStatus.className = "checkout-status";
             checkoutStatus.textContent = pending.length > 0
-              ? "Você já marcou " + done.length + " de " + items.length + " produtos. Marque os que faltam para finalizar."
+              ? "Você tem " + items.length + " produto(s) na lista. Toque em Finalizar compra para fechar a compra."
               : "Todos os produtos foram marcados como comprados. Você já pode finalizar.";
             checkout.appendChild(checkoutStatus);
 
@@ -1123,10 +1130,15 @@
             finishBtn.type = "button";
             finishBtn.className = "checkout-btn checkout-finish";
             finishBtn.textContent = purchaseFinalized ? "✓ Compra finalizada" : "Finalizar compra";
-            finishBtn.disabled = pending.length > 0 || purchaseFinalized;
+            finishBtn.disabled = purchaseFinalized;
             finishBtn.addEventListener("click", function () {
-              if (pending.length > 0) return;
+              if (purchaseFinalized) return;
               purchaseFinalized = true;
+              items = [];
+              editingId = null;
+              confirmingId = null;
+              confirmingErase = false;
+              clearSavedItems();
               render();
             });
             actions.appendChild(finishBtn);
