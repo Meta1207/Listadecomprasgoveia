@@ -1026,7 +1026,7 @@ atualizarPower(false);
 try { document.activeElement && document.activeElement.blur(); } catch (e) {}
 }, true);
 $('msg').classList.remove('ok');
-msg((motivo ? motivo + ' ' : '') + 'Toque no 🎤 do teclado (comando de voz do Google) e fale: “arroz cinco e cinquenta, adiciona”.');
+msg((motivo ? motivo + ' ' : '') + 'Toque no 🎤 do teclado (comando de voz do Google) e fale o produto e o preço — ex: “papel higiênico vinte e cinco reais e doze centavos” — que já entra na lista.');
 try { const n = $('nome'); n.focus(); n.scrollIntoView({ block: 'center' }); } catch (e) {}
 }
 function desligarModoTeclado() {
@@ -1087,7 +1087,7 @@ $('preco').value = r.preco.toLocaleString('pt-BR', { minimumFractionDigits: 2, m
 $('nome').value = numerosFalados(t).replace(/(?<!\d),|,(?!\d)/g, ' ').replace(/\s+/g, ' ').trim() || t;
 }
 const temPreco = parsePreco($('preco').value) > 0;
-msg('Ouvi: “' + t + '”. ' + (temPreco ? 'Agora diga “adiciona”.' : 'Agora fale o preço e diga “adiciona”.'));
+msg('Ouvi: “' + t + '”. ' + (temPreco ? 'Adicionando…' : 'Agora fale o preço.'));
 return r;
 }
 function processarFala(texto) {
@@ -1107,7 +1107,7 @@ const r = preencher(resto);
 if (adicionou) return;
 const nome = $('nome').value.trim();
 const preco = parsePreco($('preco').value);
-if (nome && isFinite(preco) && preco > 0) falar('Ouvi ' + nome + ', ' + valorFalado(preco) + '. Diga adiciona.');
+if (nome && isFinite(preco) && preco > 0) { enviarCampos(); return; }
 else if (nome) falar('Ouvi ' + nome + '. Agora fale o preço.');
 else if (r) falar('Ouvi ' + valorFalado(r.preco) + '. Agora fale o produto.');
 }
@@ -1165,7 +1165,7 @@ ouvindo = true; vozLigada = true; semFala = 0; falhasRede = 0; recebeuAudio = fa
 escolherVoz();
 atualizarPower(true, '🎙️ Ligando o microfone…');
 $('msg').classList.remove('ok');
-msg('Diga o produto e o preço, depois “adiciona”. Ex: “arroz cinco e cinquenta, adiciona”.');
+msg('Fale o produto e o preço — ex: “papel higiênico vinte e cinco reais e doze centavos” — que já entra na lista.');
 iniciar();
 iniciarContagem(() => {
 desligar(); vozLigada = false;
