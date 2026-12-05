@@ -442,7 +442,8 @@
       }
       .checkout-btn:disabled { opacity: 0.45; cursor: not-allowed; }
       .checkout-finish { background: var(--accent); color: var(--accent-ink); }
-      .checkout-whatsapp { background: #25d366; color: #083b1c; }
+      .checkout-whatsapp { background: #25d366; color: #083b1c; width: 2.5rem; height: 2.5rem; min-height: 2.5rem; padding: 0; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; justify-self: center; }
+      .checkout-whatsapp svg { width: 1.375rem; height: 1.375rem; }
       .checkout-success { margin: 0.75rem 0 0; color: var(--accent); font-weight: 700; text-align: center; }
       .history-panel { margin-top: 1rem; padding: 1rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
       .history-title { margin: 0; font-size: 1rem; font-weight: 700; }
@@ -1295,7 +1296,9 @@
             var shareBtn = document.createElement("button");
             shareBtn.type = "button";
             shareBtn.className = "checkout-btn checkout-whatsapp";
-            shareBtn.textContent = "Compartilhar no WhatsApp";
+            shareBtn.setAttribute("aria-label", "Compartilhar no WhatsApp");
+            shareBtn.title = "Compartilhar no WhatsApp";
+            shareBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.4-6.1c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-2-1.2 7.5 7.5 0 0 1-1.4-1.7c-.1-.3 0-.4.1-.5l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.5-1.2-.7-1.7-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.5 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.4-.6 1.6-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.5-.3z"/></svg>';
             shareBtn.addEventListener("click", function () {
               var lines = ["🛒 *Minha compra*", ""];
               done.forEach(function (it) {
