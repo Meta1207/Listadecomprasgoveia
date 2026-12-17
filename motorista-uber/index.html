@@ -120,7 +120,7 @@
         box-shadow: var(--shadow); padding: 16px; margin-bottom: 14px;
       }
       .cartao h2 { font-size: 16.5px; margin: 0 0 12px; }
-      .cartao-grafico { background: linear-gradient(160deg, #ffffff, var(--purple-soft)); border-color: #dcc9ff; }
+      .cartao-grafico { background: linear-gradient(160deg, #ffffff, var(--green-soft)); border-color: #bfe9d2; }
       .cartao-km { background: linear-gradient(160deg, #ffffff, var(--blue-soft)); border-color: #bcd8ff; }
       .cartao-pneu { background: linear-gradient(160deg, #fffdf4, var(--amber-soft)); border: 2px solid #ffd97a; }
       .hero {
@@ -169,12 +169,13 @@
 
       /* ---------- gráfico ---------- */
       .grafico-info { font-size: 14px; color: var(--muted); min-height: 21px; margin-bottom: 8px; }
-      .grafico-info strong { color: var(--purple); }
-      .grafico { display: flex; align-items: flex-end; gap: 3px; height: 128px; border-bottom: 3px solid #dcc9ff; padding-top: 6px; }
+      .grafico-info strong { color: var(--green-dark); }
+      .grafico { display: flex; align-items: flex-end; gap: 3px; height: 128px; border-bottom: 3px solid #bfe9d2; padding-top: 6px; }
       .barra-col { flex: 1 1 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; background: none; border: 0; padding: 0; min-width: 0; }
-      .barra { width: 100%; max-width: 26px; border-radius: 6px 6px 0 0; background: var(--amber); min-height: 3px; }
-      .barra.negativa { background: var(--red); }
-      .barra-col.selecionada .barra { outline: 2.5px solid var(--purple); outline-offset: 1px; }
+      .barra { width: 100%; max-width: 26px; border-radius: 6px 6px 0 0; background: #8fd8ae; min-height: 3px; }
+      .barra.negativa { background: #f2a3ae; }
+      .barra-col.selecionada .barra { background: var(--green); outline: 2.5px solid var(--green-dark); outline-offset: 1px; }
+      .barra-col.selecionada .barra.negativa { background: var(--red); outline-color: #b42336; }
       .grafico-dias { display: flex; gap: 3px; margin-top: 5px; }
       .grafico-dias span { flex: 1 1 0; text-align: center; font-size: 10.5px; color: var(--muted); font-weight: 700; min-width: 0; }
 
@@ -792,7 +793,6 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
             return;
           }
           var lucros = dias.map(function (d) { return d.ganho - d.gasolina; });
-          var coresBarras = ['#17c46c', '#2470e0', '#f59e0b', '#ec4899', '#7c3aed', '#0d9488', '#f97316', '#e63b4e'];
           var maior = Math.max.apply(null, lucros.map(Math.abs).concat([1]));
           if (!diaGraficoSel || !dias.some(function (d) { return d.id === diaGraficoSel; })) {
             diaGraficoSel = dias[dias.length - 1].id;
@@ -803,7 +803,7 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
             col.className = 'barra-col' + (d.id === diaGraficoSel ? ' selecionada' : '');
             col.setAttribute('aria-label', 'Dia ' + dataCurta(d.data) + ', lucro de ' + real(lucro));
             var altura = Math.max(4, Math.round(Math.abs(lucro) / maior * 100));
-            col.innerHTML = '<div class="barra' + (lucro < 0 ? ' negativa' : '') + '" style="height:' + altura + '%;background:' + (lucro < 0 ? '#e63b4e' : coresBarras[i % coresBarras.length]) + '"></div>';
+            col.innerHTML = '<div class="barra' + (lucro < 0 ? ' negativa' : '') + '" style="height:' + altura + '%"></div>';
             col.addEventListener('click', function () { diaGraficoSel = d.id; desenharResumo(); });
             grafico.appendChild(col);
             var rot = document.createElement('span');
@@ -1229,7 +1229,7 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
         /* ---------------- QR Code ---------------- */
         var qrDesenhado = false;
         function enderecoApp() {
-          return window.location.href.split('#')[0];
+          return 'https://lista-de-compras-goveia.vercel.app/motorista-uber/';
         }
         $('btn-qr').addEventListener('click', function () {
           var endereco = enderecoApp();
