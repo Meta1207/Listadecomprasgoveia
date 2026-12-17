@@ -1,0 +1,1279 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>Motorista Uber</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #fdf6ec;
+        --card: #ffffff;
+        --card-2: #f4f6ff;
+        --ink: #26213d;
+        --muted: #6f6a8a;
+        --line: #e7e2f4;
+        --amber: #f59e0b;
+        --amber-strong: #c26d00;
+        --amber-soft: #fff1cf;
+        --green: #0e9f5a;
+        --green-dark: #0b7a44;
+        --green-soft: #d9f7e6;
+        --red: #e63b4e;
+        --red-soft: #ffe2e8;
+        --blue: #2470e0;
+        --blue-soft: #dfeeff;
+        --purple: #7c3aed;
+        --purple-soft: #eee4ff;
+        --orange: #f97316;
+        --orange-dark: #c2540a;
+        --orange-soft: #ffe9d2;
+        --pink: #ec4899;
+        --pink-dark: #c2185b;
+        --pink-soft: #ffe0ef;
+        --teal: #0d9488;
+        --teal-soft: #d2f4ee;
+        --indigo: #4f46e5;
+        --indigo-soft: #e2e4ff;
+        --shadow: 0 2px 6px rgba(96, 72, 180, .08), 0 10px 24px rgba(96, 72, 180, .09);
+        --radius: 18px;
+      }
+      * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+      [hidden] { display: none !important; }
+      html, body { margin: 0; padding: 0; }
+      body {
+        background: linear-gradient(180deg, #dff2ff 0%, #fdf3df 42%, #ffe9f3 100%);
+        background-attachment: fixed;
+        color: var(--ink);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        font-size: 16px;
+        line-height: 1.45;
+        min-height: 100dvh;
+      }
+      button, input, select { font: inherit; color: inherit; }
+      button { cursor: pointer; }
+      .num { font-variant-numeric: tabular-nums; }
+
+      .wrap { max-width: 560px; margin: 0 auto; padding: 0 16px calc(100px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+
+      /* ---------- topo ---------- */
+      header.topo {
+        display: flex; align-items: center; justify-content: space-between; gap: 12px;
+        padding: 18px 0 10px;
+      }
+      header.topo h1 {
+        font-size: 25px; margin: 0; letter-spacing: -.01em; font-weight: 900;
+        background: linear-gradient(90deg, #0e9f5a, #2470e0 55%, #7c3aed);
+        -webkit-background-clip: text; background-clip: text; color: transparent;
+      }
+      header.topo .hoje { color: var(--muted); font-size: 13.5px; margin-top: 1px; font-weight: 600; }
+      .btn-qr {
+        flex: 0 0 auto; width: 46px; height: 46px; border-radius: 50%;
+        border: 0; background: linear-gradient(135deg, #7c3aed, #ec4899);
+        box-shadow: 0 6px 16px rgba(190, 60, 180, .35);
+        display: grid; place-items: center; color: #fff;
+      }
+      .btn-qr svg { width: 23px; height: 23px; }
+      .btn-qr:active { transform: scale(.93); }
+
+      .mes-bar {
+        display: flex; align-items: center; justify-content: space-between;
+        background: var(--card); border: 2px solid var(--purple-soft); border-radius: 999px;
+        padding: 4px; box-shadow: var(--shadow); margin: 6px 0 16px;
+      }
+      .mes-bar.oculta { display: none; }
+      .mes-bar button {
+        width: 44px; height: 40px; border: 0; border-radius: 999px; background: var(--purple-soft);
+        font-size: 24px; font-weight: 800; line-height: 1; color: var(--purple); display: grid; place-items: center;
+      }
+      .mes-bar button:disabled { opacity: .3; }
+      .mes-bar .mes-nome { font-weight: 800; font-size: 16.5px; color: var(--purple); }
+
+      /* ---------- banner exemplo ---------- */
+      .banner-exemplo {
+        background: linear-gradient(135deg, #fff6d8, #ffe9c4); border: 2px solid var(--amber);
+        border-radius: var(--radius); padding: 14px 16px; margin-bottom: 16px; box-shadow: var(--shadow);
+      }
+      .banner-exemplo p { margin: 0 0 10px; font-size: 14.5px; }
+      .banner-exemplo .acoes { display: flex; gap: 10px; flex-wrap: wrap; }
+
+      /* ---------- botões ---------- */
+      .btn {
+        border: 0; border-radius: 14px; min-height: 48px; padding: 10px 18px;
+        font-weight: 800; font-size: 15.5px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        box-shadow: 0 4px 12px rgba(96, 72, 180, .18);
+      }
+      .btn-amarelo { background: linear-gradient(135deg, #ffb020, #ff7a18); color: #fff; }
+      .btn-verde { background: linear-gradient(135deg, #17c46c, #0d9488); color: #fff; }
+      .btn-rosa { background: linear-gradient(135deg, #f0527a, #ec4899); color: #fff; }
+      .btn-azul { background: linear-gradient(135deg, #3b82f6, #7c3aed); color: #fff; }
+      .btn-fantasma { background: #fff; border: 2px solid var(--purple-soft); color: var(--purple); box-shadow: none; }
+      .btn-perigo { background: var(--red-soft); color: var(--red); box-shadow: none; }
+      .btn-grande { width: 100%; min-height: 58px; font-size: 17.5px; border-radius: 16px; }
+      .btn:active { transform: scale(.98); }
+
+      /* ---------- cartões ---------- */
+      .cartao {
+        background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+        box-shadow: var(--shadow); padding: 16px; margin-bottom: 14px;
+      }
+      .cartao h2 { font-size: 16.5px; margin: 0 0 12px; }
+      .cartao-grafico { background: linear-gradient(160deg, #ffffff, var(--purple-soft)); border-color: #dcc9ff; }
+      .cartao-km { background: linear-gradient(160deg, #ffffff, var(--blue-soft)); border-color: #bcd8ff; }
+      .cartao-pneu { background: linear-gradient(160deg, #fffdf4, var(--amber-soft)); border: 2px solid #ffd97a; }
+      .hero {
+        background: linear-gradient(135deg, #0e9f5a 0%, #0d9488 52%, #2470e0 115%);
+        color: #ffffff; border: 0; padding: 20px 18px;
+        box-shadow: 0 12px 28px rgba(13, 148, 136, .35);
+      }
+      .hero .rotulo { font-size: 13.5px; color: #d8ffe9; font-weight: 700; letter-spacing: .02em; }
+      .hero .valor { font-size: 42px; font-weight: 900; letter-spacing: -.02em; color: #ffe45e; margin: 2px 0 4px; text-shadow: 0 2px 10px rgba(0,0,0,.18); }
+      .hero .valor.negativo { color: #ffb3c1; }
+      .hero .detalhe { font-size: 13.5px; color: #e6fff2; }
+
+      .grade { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+      .mini {
+        border-radius: var(--radius); box-shadow: var(--shadow); padding: 14px;
+        border: 1px solid rgba(255,255,255,.7);
+      }
+      .mini .rotulo { font-size: 12.5px; font-weight: 800; }
+      .mini .valor { font-size: 21px; font-weight: 900; letter-spacing: -.01em; margin-top: 2px; }
+      .mini-verde { background: linear-gradient(150deg, #eafff2, var(--green-soft)); }
+      .mini-verde .rotulo { color: var(--green-dark); } .mini-verde .valor { color: var(--green-dark); }
+      .mini-laranja { background: linear-gradient(150deg, #fff6ec, var(--orange-soft)); }
+      .mini-laranja .rotulo { color: var(--orange-dark); } .mini-laranja .valor { color: var(--orange-dark); }
+      .mini-rosa { background: linear-gradient(150deg, #fff0f6, var(--pink-soft)); }
+      .mini-rosa .rotulo { color: var(--pink-dark); } .mini-rosa .valor { color: var(--pink-dark); }
+      .mini-teal { background: linear-gradient(150deg, #ecfffc, var(--teal-soft)); }
+      .mini-teal .rotulo { color: #0a6e64; } .mini-teal .valor { color: #0a6e64; }
+      .mini-azul { background: linear-gradient(150deg, #eef6ff, var(--blue-soft)); }
+      .mini-azul .rotulo { color: #1859b8; } .mini-azul .valor { color: #1859b8; }
+      .mini-roxo { background: linear-gradient(150deg, #f6f0ff, var(--purple-soft)); }
+      .mini-roxo .rotulo { color: #5b21b6; } .mini-roxo .valor { color: #5b21b6; }
+      .mini-indigo { background: linear-gradient(150deg, #f0f1ff, var(--indigo-soft)); }
+      .mini-indigo .rotulo { color: #3730a3; } .mini-indigo .valor { color: #3730a3; }
+      .mini-magenta { background: linear-gradient(150deg, #fdf0ff, #f5d9ff); }
+      .mini-magenta .rotulo { color: #86198f; } .mini-magenta .valor { color: #86198f; }
+
+      .aviso {
+        display: flex; gap: 12px; align-items: flex-start; width: 100%; text-align: left;
+        border-radius: var(--radius); padding: 14px 16px; margin-bottom: 14px; border: 2px solid;
+        font-size: 14.5px; box-shadow: var(--shadow);
+      }
+      .aviso strong { display: block; font-size: 15.5px; }
+      .aviso-amarelo { background: linear-gradient(135deg, #fff6d8, #ffe9b8); border-color: var(--amber); color: var(--ink); }
+      .aviso-vermelho { background: linear-gradient(135deg, #ffe9ec, #ffd2da); border-color: var(--red); color: var(--ink); }
+      .aviso .icone { font-size: 22px; line-height: 1.2; }
+
+      /* ---------- gráfico ---------- */
+      .grafico-info { font-size: 14px; color: var(--muted); min-height: 21px; margin-bottom: 8px; }
+      .grafico-info strong { color: var(--purple); }
+      .grafico { display: flex; align-items: flex-end; gap: 3px; height: 128px; border-bottom: 3px solid #dcc9ff; padding-top: 6px; }
+      .barra-col { flex: 1 1 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; background: none; border: 0; padding: 0; min-width: 0; }
+      .barra { width: 100%; max-width: 26px; border-radius: 6px 6px 0 0; background: var(--amber); min-height: 3px; }
+      .barra.negativa { background: var(--red); }
+      .barra-col.selecionada .barra { outline: 2.5px solid var(--purple); outline-offset: 1px; }
+      .grafico-dias { display: flex; gap: 3px; margin-top: 5px; }
+      .grafico-dias span { flex: 1 1 0; text-align: center; font-size: 10.5px; color: var(--muted); font-weight: 700; min-width: 0; }
+
+      /* ---------- listas ---------- */
+      .item {
+        display: flex; align-items: center; gap: 12px; width: 100%; text-align: left;
+        background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+        box-shadow: var(--shadow); padding: 14px 16px; margin-bottom: 10px;
+      }
+      .item:active { background: var(--card-2); }
+      .item .principal { flex: 1; min-width: 0; }
+      .item .titulo { font-weight: 800; font-size: 15.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .item .sub { font-size: 13px; color: var(--muted); margin-top: 1px; }
+      .item .direita { text-align: right; flex: 0 0 auto; }
+      .item .valor-grande { font-weight: 900; font-size: 17px; padding: 3px 10px; border-radius: 999px; }
+      .item .valor-grande.verde { color: var(--green-dark); background: var(--green-soft); }
+      .item .valor-grande.vermelho { color: var(--red); background: var(--red-soft); }
+      .item .valor-rotulo { font-size: 11.5px; color: var(--muted); font-weight: 700; margin-bottom: 3px; }
+      .chip {
+        display: inline-block; font-size: 11.5px; font-weight: 800; padding: 2px 10px;
+        border-radius: 999px; background: var(--blue-soft); color: var(--blue); vertical-align: 1px;
+      }
+      .chip-manutencao { background: var(--blue-soft); color: #1859b8; }
+      .chip-pneu { background: var(--amber-soft); color: var(--amber-strong); }
+      .chip-lavagem { background: var(--teal-soft); color: #0a6e64; }
+      .chip-combustivel { background: var(--orange-soft); color: var(--orange-dark); }
+      .chip-outros { background: var(--purple-soft); color: #5b21b6; }
+
+      .vazio { text-align: center; color: var(--muted); padding: 34px 20px; font-size: 15px; }
+      .vazio .icone { font-size: 42px; display: block; margin-bottom: 8px; }
+      .dica { font-size: 13px; color: var(--muted); text-align: center; margin: 4px 0 14px; }
+
+      .totais-cat { background: linear-gradient(160deg, #ffffff, var(--pink-soft)); border-color: #ffc4dd; }
+      .totais-cat .linha-cat {
+        display: flex; justify-content: space-between; align-items: center;
+        padding: 9px 0; border-bottom: 1px solid #f3d7e6; font-size: 15px;
+      }
+      .totais-cat .linha-cat:last-child { border-bottom: 0; }
+      .totais-cat .linha-cat .valor { font-weight: 900; }
+
+      /* ---------- pneus ---------- */
+      .km-atual-linha { display: flex; gap: 10px; }
+      .km-atual-linha input { flex: 1; min-width: 0; }
+      .progresso { height: 18px; border-radius: 999px; background: #fff; border: 2px solid #ffd97a; overflow: hidden; margin: 10px 0 6px; }
+      .progresso > div { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #17c46c, #0d9488); transition: width .4s ease; }
+      .progresso > div.perto { background: linear-gradient(90deg, #ffc21c, #ff7a18); }
+      .progresso > div.vencido { background: linear-gradient(90deg, #f0527a, #e63b4e); }
+      .pneu-numeros { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-top: 14px; text-align: center; }
+      .pneu-numeros > div { background: #ffffff; border-radius: 14px; padding: 10px 4px; box-shadow: var(--shadow); }
+      .pneu-numeros .rotulo { font-size: 11.5px; color: var(--muted); font-weight: 800; }
+      .pneu-numeros .valor { font-size: 17px; font-weight: 900; color: var(--amber-strong); }
+      .pneu-status { font-weight: 800; font-size: 15.5px; }
+      .pneu-status.ok { color: var(--green-dark); }
+      .pneu-status.perto { color: var(--orange-dark); }
+      .pneu-status.vencido { color: var(--red); }
+
+      /* ---------- abas embaixo ---------- */
+      nav.abas {
+        position: fixed; left: 50%; transform: translateX(-50%); bottom: 0;
+        width: 100%; max-width: 560px; z-index: 30;
+        background: rgba(255,255,255,.96); border-top: 2px solid var(--purple-soft);
+        display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
+        padding: 6px 8px calc(6px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      }
+      nav.abas button {
+        background: none; border: 0; padding: 7px 0 5px; min-height: 58px; border-radius: 16px;
+        display: flex; flex-direction: column; align-items: center; gap: 2px;
+        font-size: 12.5px; font-weight: 700; color: var(--muted);
+      }
+      nav.abas button svg { width: 25px; height: 25px; }
+      nav.abas button:nth-child(1) { color: var(--green-dark); }
+      nav.abas button:nth-child(2) { color: #1859b8; }
+      nav.abas button:nth-child(3) { color: var(--pink-dark); }
+      nav.abas button:nth-child(4) { color: var(--amber-strong); }
+      nav.abas button.ativa { font-weight: 900; }
+      nav.abas button:nth-child(1).ativa { background: var(--green-soft); }
+      nav.abas button:nth-child(2).ativa { background: var(--blue-soft); }
+      nav.abas button:nth-child(3).ativa { background: var(--pink-soft); }
+      nav.abas button:nth-child(4).ativa { background: var(--amber-soft); }
+
+      section.aba { display: none; }
+      section.aba.ativa { display: block; }
+
+      /* ---------- folhas (modais) ---------- */
+      .fundo {
+        position: fixed; inset: 0; background: rgba(43, 30, 90, .5); z-index: 50;
+        display: none; align-items: flex-end; justify-content: center;
+      }
+      .fundo.aberta { display: flex; }
+      .folha {
+        background: linear-gradient(180deg, #ffffff, #faf7ff); width: 100%; max-width: 560px; max-height: 92dvh; overflow-y: auto;
+        border-radius: 24px 24px 0 0; padding: 20px 20px calc(20px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        animation: sobe .22s ease;
+      }
+      @keyframes sobe { from { transform: translateY(28px); } to { transform: none; } }
+      @media (prefers-reduced-motion: reduce) { .folha { animation: none; } .progresso > div { transition: none; } }
+      .folha h2 { margin: 0 0 4px; font-size: 20px; color: var(--purple); }
+      .folha .subtitulo { color: var(--muted); font-size: 14px; margin: 0 0 16px; }
+      .campo { margin-bottom: 14px; }
+      .campo label { display: block; font-weight: 800; font-size: 14px; margin-bottom: 6px; }
+      .campo .ajuda { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+      .campo input, .campo select, .km-atual-linha input {
+        width: 100%; min-height: 52px; border: 2px solid #ddd2fb; border-radius: 14px;
+        background: #faf8ff; padding: 10px 14px; font-size: 17px; font-weight: 600;
+      }
+      .campo input:focus, .campo select:focus, .km-atual-linha input:focus { outline: 2px solid var(--purple); border-color: var(--purple); background: #fff; }
+      .dois-campos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      .erro { display: none; background: var(--red-soft); color: var(--red); border-radius: 12px; padding: 11px 14px; font-size: 14px; font-weight: 700; margin-bottom: 14px; }
+      .erro.mostra { display: block; }
+      .folha .acoes { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; }
+      .folha .acoes-linha { display: flex; gap: 10px; }
+      .folha .acoes-linha .btn { flex: 1; }
+
+      .qr-caixa { display: grid; place-items: center; padding: 14px 0 6px; }
+      .qr-caixa .qr-moldura { background: #fff; padding: 14px; border-radius: 18px; border: 3px solid var(--purple-soft); line-height: 0; box-shadow: var(--shadow); }
+      .qr-link { word-break: break-all; text-align: center; font-size: 13.5px; color: var(--purple); font-weight: 600; margin: 12px 4px 4px; }
+
+      .toast {
+        position: fixed; left: 50%; transform: translateX(-50%) translateY(16px);
+        bottom: calc(88px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        background: linear-gradient(135deg, #7c3aed, #ec4899); color: #ffffff; font-weight: 800; font-size: 14.5px;
+        padding: 12px 20px; border-radius: 999px; z-index: 80; opacity: 0; pointer-events: none;
+        transition: opacity .25s ease, transform .25s ease; max-width: 92vw; text-align: center;
+        box-shadow: 0 10px 24px rgba(160, 60, 190, .4);
+      }
+      .toast.mostra { opacity: 1; transform: translateX(-50%); }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="topo">
+        <div>
+          <h1>Meu controle</h1>
+          <div class="hoje" id="hoje-texto"></div>
+        </div>
+        <button class="btn-qr" id="btn-qr" aria-label="Mostrar QR Code do aplicativo para compartilhar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/></svg>
+        </button>
+      </header>
+
+      <div class="mes-bar" id="mes-bar">
+        <button id="mes-anterior" aria-label="Mês anterior">‹</button>
+        <span class="mes-nome" id="mes-nome"></span>
+        <button id="mes-seguinte" aria-label="Mês seguinte">›</button>
+      </div>
+
+      <div class="banner-exemplo" id="banner-exemplo" hidden>
+        <p><strong>Estes são dados de exemplo</strong>, só para você ver como o aplicativo funciona. Quando quiser lançar os seus números de verdade, toque no botão abaixo.</p>
+        <div class="acoes">
+          <button class="btn btn-amarelo" id="btn-comecar-zero">Começar do zero</button>
+          <button class="btn btn-fantasma" id="btn-entendi">Entendi</button>
+        </div>
+      </div>
+
+      <!-- ============ RESUMO ============ -->
+      <section class="aba ativa" id="aba-resumo">
+        <div id="resumo-aviso-pneu"></div>
+        <div class="cartao hero">
+          <div class="rotulo">🌟 Lucro líquido do mês</div>
+          <div class="valor num" id="resumo-liquido">R$ 0,00</div>
+          <div class="detalhe" id="resumo-liquido-detalhe"></div>
+        </div>
+        <div class="grade">
+          <div class="mini mini-verde"><div class="rotulo">💰 Ganho total</div><div class="valor num verde" id="resumo-ganho">R$ 0</div></div>
+          <div class="mini mini-laranja"><div class="rotulo">⛽ Gasolina</div><div class="valor num vermelho" id="resumo-gasolina">R$ 0</div></div>
+          <div class="mini mini-rosa"><div class="rotulo">🔧 Gastos do carro</div><div class="valor num vermelho" id="resumo-gastos">R$ 0</div></div>
+          <div class="mini mini-teal"><div class="rotulo">📅 Dias trabalhados</div><div class="valor num" id="resumo-dias">0</div></div>
+          <div class="mini mini-azul"><div class="rotulo">🛣️ Quilômetros rodados</div><div class="valor num" id="resumo-km">0 km</div></div>
+          <div class="mini mini-roxo"><div class="rotulo">⏰ Horas online</div><div class="valor num" id="resumo-horas">0 h</div></div>
+          <div class="mini mini-indigo"><div class="rotulo">🎯 Lucro por km</div><div class="valor num" id="resumo-lucro-km">—</div></div>
+          <div class="mini mini-magenta"><div class="rotulo">⚡ Lucro por hora online</div><div class="valor num" id="resumo-lucro-hora">—</div></div>
+        </div>
+        <div class="cartao cartao-grafico">
+          <h2>📊 Lucro de cada dia</h2>
+          <div class="grafico-info" id="grafico-info"></div>
+          <div class="grafico" id="grafico"></div>
+          <div class="grafico-dias" id="grafico-dias"></div>
+        </div>
+        <button class="btn btn-verde btn-grande" id="btn-lancar-dia-resumo">+ Lançar o dia de hoje</button>
+      </section>
+
+      <!-- ============ DIAS ============ -->
+      <section class="aba" id="aba-dias">
+        <button class="btn btn-verde btn-grande" id="btn-novo-dia" style="margin-bottom:14px">+ Lançar dia</button>
+        <div id="lista-dias"></div>
+        <p class="dica" id="dica-dias">Toque em um dia para editar ou excluir.</p>
+      </section>
+
+      <!-- ============ CARRO ============ -->
+      <section class="aba" id="aba-carro">
+        <button class="btn btn-rosa btn-grande" id="btn-novo-gasto" style="margin-bottom:14px">+ Lançar gasto do carro</button>
+        <div class="cartao totais-cat" id="totais-categoria"></div>
+        <div id="lista-gastos"></div>
+        <p class="dica" id="dica-gastos">Toque em um gasto para editar ou excluir.</p>
+      </section>
+
+      <!-- ============ PNEUS ============ -->
+      <section class="aba" id="aba-pneus">
+        <div class="cartao cartao-km">
+          <h2>🚗 Quilometragem atual do carro</h2>
+          <div class="km-atual-linha">
+            <input id="input-km-atual" type="text" inputmode="numeric" placeholder="Ex.: 119700" aria-label="Quilometragem atual do carro" />
+            <button class="btn btn-azul" id="btn-salvar-km">Salvar</button>
+          </div>
+          <p class="dica" style="text-align:left;margin:8px 0 0">Olhe o painel do carro e lance aqui de vez em quando. É com esse número que o aplicativo sabe quantos km os pneus já rodaram.</p>
+        </div>
+        <div id="pneu-atual"></div>
+        <button class="btn btn-amarelo btn-grande" id="btn-nova-troca" style="margin-bottom:16px">+ Registrar troca de pneus</button>
+        <div id="historico-pneus"></div>
+      </section>
+    </div>
+
+    <!-- ============ ABAS ============ -->
+    <nav class="abas" aria-label="Abas do aplicativo">
+      <button data-aba="resumo" class="ativa">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>
+        Resumo
+      </button>
+      <button data-aba="dias">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+        Dias
+      </button>
+      <button data-aba="carro">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16 6.5 9.5A2 2 0 0 1 8.5 8h7a2 2 0 0 1 2 1.5L19 16"/><path d="M3 16h18v4h-2.5M3 20h2.5"/><circle cx="7.5" cy="20" r="1.6"/><circle cx="16.5" cy="20" r="1.6"/><path d="M9.1 20h5.8"/></svg>
+        Carro
+      </button>
+      <button data-aba="pneus">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.2"/><path d="M12 3v5.8M12 15.2V21M3 12h5.8M15.2 12H21M5.6 5.6l4.1 4.1M14.3 14.3l4.1 4.1M18.4 5.6l-4.1 4.1M9.7 14.3l-4.1 4.1"/></svg>
+        Pneus
+      </button>
+    </nav>
+
+    <!-- ============ FOLHA: DIA ============ -->
+    <div class="fundo" id="fundo-dia">
+      <div class="folha" role="dialog" aria-modal="true" aria-labelledby="titulo-dia">
+        <h2 id="titulo-dia">Lançar dia</h2>
+        <p class="subtitulo">O lucro do dia é o ganho menos a gasolina.</p>
+        <div class="erro" id="erro-dia"></div>
+        <form id="form-dia">
+          <div class="campo">
+            <label for="dia-data">Data</label>
+            <input id="dia-data" type="date" required />
+          </div>
+          <div class="dois-campos">
+            <div class="campo">
+              <label for="dia-ganho">Ganho do dia (R$)</label>
+              <input id="dia-ganho" type="text" inputmode="decimal" placeholder="Ex.: 350" />
+            </div>
+            <div class="campo">
+              <label for="dia-gasolina">Gasolina (R$)</label>
+              <input id="dia-gasolina" type="text" inputmode="decimal" placeholder="Ex.: 110" />
+            </div>
+          </div>
+          <div class="dois-campos">
+            <div class="campo">
+              <label for="dia-km">Km rodados</label>
+              <input id="dia-km" type="text" inputmode="decimal" placeholder="Ex.: 190" />
+            </div>
+            <div class="campo">
+              <label for="dia-horas">Horas online</label>
+              <input id="dia-horas" type="text" inputmode="decimal" placeholder="Ex.: 9,5" />
+              <div class="ajuda">9,5 quer dizer 9 horas e meia.</div>
+            </div>
+          </div>
+          <div class="acoes">
+            <button type="submit" class="btn btn-verde btn-grande">Salvar dia</button>
+            <div class="acoes-linha">
+              <button type="button" class="btn btn-fantasma" data-fechar="fundo-dia">Cancelar</button>
+              <button type="button" class="btn btn-perigo" id="btn-excluir-dia" hidden>Excluir dia</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ============ FOLHA: GASTO ============ -->
+    <div class="fundo" id="fundo-gasto">
+      <div class="folha" role="dialog" aria-modal="true" aria-labelledby="titulo-gasto">
+        <h2 id="titulo-gasto">Lançar gasto do carro</h2>
+        <p class="subtitulo">Manutenção, pneu, lavagem e tudo que o carro pede.</p>
+        <div class="erro" id="erro-gasto"></div>
+        <form id="form-gasto">
+          <div class="campo">
+            <label for="gasto-descricao">O que foi?</label>
+            <input id="gasto-descricao" type="text" placeholder="Ex.: Troca de óleo" />
+          </div>
+          <div class="dois-campos">
+            <div class="campo">
+              <label for="gasto-valor">Valor (R$)</label>
+              <input id="gasto-valor" type="text" inputmode="decimal" placeholder="Ex.: 280" />
+            </div>
+            <div class="campo">
+              <label for="gasto-data">Data</label>
+              <input id="gasto-data" type="date" required />
+            </div>
+          </div>
+          <div class="campo">
+            <label for="gasto-categoria">Categoria</label>
+            <select id="gasto-categoria">
+              <option>Manutenção</option>
+              <option>Pneu</option>
+              <option>Lavagem</option>
+              <option>Combustível</option>
+              <option>Outros</option>
+            </select>
+            <div class="ajuda" id="ajuda-combustivel" hidden>Se você já lançou a gasolina no dia, na aba Dias, não lance de novo aqui para não contar duas vezes.</div>
+          </div>
+          <div class="acoes">
+            <button type="submit" class="btn btn-rosa btn-grande">Salvar gasto</button>
+            <div class="acoes-linha">
+              <button type="button" class="btn btn-fantasma" data-fechar="fundo-gasto">Cancelar</button>
+              <button type="button" class="btn btn-perigo" id="btn-excluir-gasto" hidden>Excluir gasto</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ============ FOLHA: TROCA DE PNEUS ============ -->
+    <div class="fundo" id="fundo-troca">
+      <div class="folha" role="dialog" aria-modal="true" aria-labelledby="titulo-troca">
+        <h2 id="titulo-troca">Registrar troca de pneus</h2>
+        <p class="subtitulo">O valor também entra como gasto na aba Carro, na categoria Pneu.</p>
+        <div class="erro" id="erro-troca"></div>
+        <form id="form-troca">
+          <div class="campo">
+            <label for="troca-data">Data da troca</label>
+            <input id="troca-data" type="date" required />
+          </div>
+          <div class="campo">
+            <label for="troca-km">Quilometragem do carro na troca</label>
+            <input id="troca-km" type="text" inputmode="numeric" placeholder="Ex.: 84500" />
+            <div class="ajuda">O número que estava no painel no dia da troca.</div>
+          </div>
+          <div class="dois-campos">
+            <div class="campo">
+              <label for="troca-valor">Valor pago (R$)</label>
+              <input id="troca-valor" type="text" inputmode="decimal" placeholder="Ex.: 1400" />
+            </div>
+            <div class="campo">
+              <label for="troca-vida">Vida útil esperada (km)</label>
+              <input id="troca-vida" type="text" inputmode="numeric" placeholder="Ex.: 40000" />
+              <div class="ajuda">Quantos km esses pneus devem durar.</div>
+            </div>
+          </div>
+          <div class="acoes">
+            <button type="submit" class="btn btn-amarelo btn-grande">Salvar troca</button>
+            <div class="acoes-linha">
+              <button type="button" class="btn btn-fantasma" data-fechar="fundo-troca">Cancelar</button>
+              <button type="button" class="btn btn-perigo" id="btn-excluir-troca" hidden>Excluir troca</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ============ FOLHA: QR CODE ============ -->
+    <div class="fundo" id="fundo-qr">
+      <div class="folha" role="dialog" aria-modal="true" aria-labelledby="titulo-qr">
+        <h2 id="titulo-qr">Compartilhar o aplicativo</h2>
+        <p class="subtitulo">Mostre este QR Code para outro motorista apontar a câmera do celular, ou copie o link e mande no WhatsApp.</p>
+        <div class="qr-caixa"><div class="qr-moldura" id="qr-desenho"></div></div>
+        <p class="qr-link" id="qr-link"></p>
+        <div class="acoes">
+          <button class="btn btn-azul btn-grande" id="btn-copiar-link">Copiar link</button>
+          <button class="btn btn-fantasma" data-fechar="fundo-qr">Fechar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ FOLHA: CONFIRMAR ============ -->
+    <div class="fundo" id="fundo-confirmar">
+      <div class="folha" role="dialog" aria-modal="true" aria-labelledby="confirmar-titulo">
+        <h2 id="confirmar-titulo"></h2>
+        <p class="subtitulo" id="confirmar-texto"></p>
+        <div class="acoes">
+          <button class="btn btn-perigo btn-grande" id="btn-confirmar-sim"></button>
+          <button class="btn btn-fantasma" data-fechar="fundo-confirmar">Cancelar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+      /* Gerador de QR Code embutido (qrcodejs, licença MIT) - funciona offline */
+var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this.parsedData=[];for(var b=[],d=0,e=this.data.length;e>d;d++){var f=this.data.charCodeAt(d);f>65536?(b[0]=240|(1835008&f)>>>18,b[1]=128|(258048&f)>>>12,b[2]=128|(4032&f)>>>6,b[3]=128|63&f):f>2048?(b[0]=224|(61440&f)>>>12,b[1]=128|(4032&f)>>>6,b[2]=128|63&f):f>128?(b[0]=192|(1984&f)>>>6,b[1]=128|63&f):b[0]=f,this.parsedData=this.parsedData.concat(b)}this.parsedData.length!=this.data.length&&(this.parsedData.unshift(191),this.parsedData.unshift(187),this.parsedData.unshift(239))}function b(a,b){this.typeNumber=a,this.errorCorrectLevel=b,this.modules=null,this.moduleCount=0,this.dataCache=null,this.dataList=[]}function i(a,b){if(void 0==a.length)throw new Error(a.length+"/"+b);for(var c=0;c<a.length&&0==a[c];)c++;this.num=new Array(a.length-c+b);for(var d=0;d<a.length-c;d++)this.num[d]=a[d+c]}function j(a,b){this.totalCount=a,this.dataCount=b}function k(){this.buffer=[],this.length=0}function m(){return"undefined"!=typeof CanvasRenderingContext2D}function n(){var a=!1,b=navigator.userAgent;return/android/i.test(b)&&(a=!0,aMat=b.toString().match(/android ([0-9]\.[0-9])/i),aMat&&aMat[1]&&(a=parseFloat(aMat[1]))),a}function r(a,b){for(var c=1,e=s(a),f=0,g=l.length;g>=f;f++){var h=0;switch(b){case d.L:h=l[f][0];break;case d.M:h=l[f][1];break;case d.Q:h=l[f][2];break;case d.H:h=l[f][3]}if(h>=e)break;c++}if(c>l.length)throw new Error("Too long data");return c}function s(a){var b=encodeURI(a).toString().replace(/\%[0-9a-fA-F]{2}/g,"a");return b.length+(b.length!=a?3:0)}a.prototype={getLength:function(){return this.parsedData.length},write:function(a){for(var b=0,c=this.parsedData.length;c>b;b++)a.put(this.parsedData[b],8)}},b.prototype={addData:function(b){var c=new a(b);this.dataList.push(c),this.dataCache=null},isDark:function(a,b){if(0>a||this.moduleCount<=a||0>b||this.moduleCount<=b)throw new Error(a+","+b);return this.modules[a][b]},getModuleCount:function(){return this.moduleCount},make:function(){this.makeImpl(!1,this.getBestMaskPattern())},makeImpl:function(a,c){this.moduleCount=4*this.typeNumber+17,this.modules=new Array(this.moduleCount);for(var d=0;d<this.moduleCount;d++){this.modules[d]=new Array(this.moduleCount);for(var e=0;e<this.moduleCount;e++)this.modules[d][e]=null}this.setupPositionProbePattern(0,0),this.setupPositionProbePattern(this.moduleCount-7,0),this.setupPositionProbePattern(0,this.moduleCount-7),this.setupPositionAdjustPattern(),this.setupTimingPattern(),this.setupTypeInfo(a,c),this.typeNumber>=7&&this.setupTypeNumber(a),null==this.dataCache&&(this.dataCache=b.createData(this.typeNumber,this.errorCorrectLevel,this.dataList)),this.mapData(this.dataCache,c)},setupPositionProbePattern:function(a,b){for(var c=-1;7>=c;c++)if(!(-1>=a+c||this.moduleCount<=a+c))for(var d=-1;7>=d;d++)-1>=b+d||this.moduleCount<=b+d||(this.modules[a+c][b+d]=c>=0&&6>=c&&(0==d||6==d)||d>=0&&6>=d&&(0==c||6==c)||c>=2&&4>=c&&d>=2&&4>=d?!0:!1)},getBestMaskPattern:function(){for(var a=0,b=0,c=0;8>c;c++){this.makeImpl(!0,c);var d=f.getLostPoint(this);(0==c||a>d)&&(a=d,b=c)}return b},createMovieClip:function(a,b,c){var d=a.createEmptyMovieClip(b,c),e=1;this.make();for(var f=0;f<this.modules.length;f++)for(var g=f*e,h=0;h<this.modules[f].length;h++){var i=h*e,j=this.modules[f][h];j&&(d.beginFill(0,100),d.moveTo(i,g),d.lineTo(i+e,g),d.lineTo(i+e,g+e),d.lineTo(i,g+e),d.endFill())}return d},setupTimingPattern:function(){for(var a=8;a<this.moduleCount-8;a++)null==this.modules[a][6]&&(this.modules[a][6]=0==a%2);for(var b=8;b<this.moduleCount-8;b++)null==this.modules[6][b]&&(this.modules[6][b]=0==b%2)},setupPositionAdjustPattern:function(){for(var a=f.getPatternPosition(this.typeNumber),b=0;b<a.length;b++)for(var c=0;c<a.length;c++){var d=a[b],e=a[c];if(null==this.modules[d][e])for(var g=-2;2>=g;g++)for(var h=-2;2>=h;h++)this.modules[d+g][e+h]=-2==g||2==g||-2==h||2==h||0==g&&0==h?!0:!1}},setupTypeNumber:function(a){for(var b=f.getBCHTypeNumber(this.typeNumber),c=0;18>c;c++){var d=!a&&1==(1&b>>c);this.modules[Math.floor(c/3)][c%3+this.moduleCount-8-3]=d}for(var c=0;18>c;c++){var d=!a&&1==(1&b>>c);this.modules[c%3+this.moduleCount-8-3][Math.floor(c/3)]=d}},setupTypeInfo:function(a,b){for(var c=this.errorCorrectLevel<<3|b,d=f.getBCHTypeInfo(c),e=0;15>e;e++){var g=!a&&1==(1&d>>e);6>e?this.modules[e][8]=g:8>e?this.modules[e+1][8]=g:this.modules[this.moduleCount-15+e][8]=g}for(var e=0;15>e;e++){var g=!a&&1==(1&d>>e);8>e?this.modules[8][this.moduleCount-e-1]=g:9>e?this.modules[8][15-e-1+1]=g:this.modules[8][15-e-1]=g}this.modules[this.moduleCount-8][8]=!a},mapData:function(a,b){for(var c=-1,d=this.moduleCount-1,e=7,g=0,h=this.moduleCount-1;h>0;h-=2)for(6==h&&h--;;){for(var i=0;2>i;i++)if(null==this.modules[d][h-i]){var j=!1;g<a.length&&(j=1==(1&a[g]>>>e));var k=f.getMask(b,d,h-i);k&&(j=!j),this.modules[d][h-i]=j,e--,-1==e&&(g++,e=7)}if(d+=c,0>d||this.moduleCount<=d){d-=c,c=-c;break}}}},b.PAD0=236,b.PAD1=17,b.createData=function(a,c,d){for(var e=j.getRSBlocks(a,c),g=new k,h=0;h<d.length;h++){var i=d[h];g.put(i.mode,4),g.put(i.getLength(),f.getLengthInBits(i.mode,a)),i.write(g)}for(var l=0,h=0;h<e.length;h++)l+=e[h].dataCount;if(g.getLengthInBits()>8*l)throw new Error("code length overflow. ("+g.getLengthInBits()+">"+8*l+")");for(g.getLengthInBits()+4<=8*l&&g.put(0,4);0!=g.getLengthInBits()%8;)g.putBit(!1);for(;;){if(g.getLengthInBits()>=8*l)break;if(g.put(b.PAD0,8),g.getLengthInBits()>=8*l)break;g.put(b.PAD1,8)}return b.createBytes(g,e)},b.createBytes=function(a,b){for(var c=0,d=0,e=0,g=new Array(b.length),h=new Array(b.length),j=0;j<b.length;j++){var k=b[j].dataCount,l=b[j].totalCount-k;d=Math.max(d,k),e=Math.max(e,l),g[j]=new Array(k);for(var m=0;m<g[j].length;m++)g[j][m]=255&a.buffer[m+c];c+=k;var n=f.getErrorCorrectPolynomial(l),o=new i(g[j],n.getLength()-1),p=o.mod(n);h[j]=new Array(n.getLength()-1);for(var m=0;m<h[j].length;m++){var q=m+p.getLength()-h[j].length;h[j][m]=q>=0?p.get(q):0}}for(var r=0,m=0;m<b.length;m++)r+=b[m].totalCount;for(var s=new Array(r),t=0,m=0;d>m;m++)for(var j=0;j<b.length;j++)m<g[j].length&&(s[t++]=g[j][m]);for(var m=0;e>m;m++)for(var j=0;j<b.length;j++)m<h[j].length&&(s[t++]=h[j][m]);return s};for(var c={MODE_NUMBER:1,MODE_ALPHA_NUM:2,MODE_8BIT_BYTE:4,MODE_KANJI:8},d={L:1,M:0,Q:3,H:2},e={PATTERN000:0,PATTERN001:1,PATTERN010:2,PATTERN011:3,PATTERN100:4,PATTERN101:5,PATTERN110:6,PATTERN111:7},f={PATTERN_POSITION_TABLE:[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],G15:1335,G18:7973,G15_MASK:21522,getBCHTypeInfo:function(a){for(var b=a<<10;f.getBCHDigit(b)-f.getBCHDigit(f.G15)>=0;)b^=f.G15<<f.getBCHDigit(b)-f.getBCHDigit(f.G15);return(a<<10|b)^f.G15_MASK},getBCHTypeNumber:function(a){for(var b=a<<12;f.getBCHDigit(b)-f.getBCHDigit(f.G18)>=0;)b^=f.G18<<f.getBCHDigit(b)-f.getBCHDigit(f.G18);return a<<12|b},getBCHDigit:function(a){for(var b=0;0!=a;)b++,a>>>=1;return b},getPatternPosition:function(a){return f.PATTERN_POSITION_TABLE[a-1]},getMask:function(a,b,c){switch(a){case e.PATTERN000:return 0==(b+c)%2;case e.PATTERN001:return 0==b%2;case e.PATTERN010:return 0==c%3;case e.PATTERN011:return 0==(b+c)%3;case e.PATTERN100:return 0==(Math.floor(b/2)+Math.floor(c/3))%2;case e.PATTERN101:return 0==b*c%2+b*c%3;case e.PATTERN110:return 0==(b*c%2+b*c%3)%2;case e.PATTERN111:return 0==(b*c%3+(b+c)%2)%2;default:throw new Error("bad maskPattern:"+a)}},getErrorCorrectPolynomial:function(a){for(var b=new i([1],0),c=0;a>c;c++)b=b.multiply(new i([1,g.gexp(c)],0));return b},getLengthInBits:function(a,b){if(b>=1&&10>b)switch(a){case c.MODE_NUMBER:return 10;case c.MODE_ALPHA_NUM:return 9;case c.MODE_8BIT_BYTE:return 8;case c.MODE_KANJI:return 8;default:throw new Error("mode:"+a)}else if(27>b)switch(a){case c.MODE_NUMBER:return 12;case c.MODE_ALPHA_NUM:return 11;case c.MODE_8BIT_BYTE:return 16;case c.MODE_KANJI:return 10;default:throw new Error("mode:"+a)}else{if(!(41>b))throw new Error("type:"+b);switch(a){case c.MODE_NUMBER:return 14;case c.MODE_ALPHA_NUM:return 13;case c.MODE_8BIT_BYTE:return 16;case c.MODE_KANJI:return 12;default:throw new Error("mode:"+a)}}},getLostPoint:function(a){for(var b=a.getModuleCount(),c=0,d=0;b>d;d++)for(var e=0;b>e;e++){for(var f=0,g=a.isDark(d,e),h=-1;1>=h;h++)if(!(0>d+h||d+h>=b))for(var i=-1;1>=i;i++)0>e+i||e+i>=b||(0!=h||0!=i)&&g==a.isDark(d+h,e+i)&&f++;f>5&&(c+=3+f-5)}for(var d=0;b-1>d;d++)for(var e=0;b-1>e;e++){var j=0;a.isDark(d,e)&&j++,a.isDark(d+1,e)&&j++,a.isDark(d,e+1)&&j++,a.isDark(d+1,e+1)&&j++,(0==j||4==j)&&(c+=3)}for(var d=0;b>d;d++)for(var e=0;b-6>e;e++)a.isDark(d,e)&&!a.isDark(d,e+1)&&a.isDark(d,e+2)&&a.isDark(d,e+3)&&a.isDark(d,e+4)&&!a.isDark(d,e+5)&&a.isDark(d,e+6)&&(c+=40);for(var e=0;b>e;e++)for(var d=0;b-6>d;d++)a.isDark(d,e)&&!a.isDark(d+1,e)&&a.isDark(d+2,e)&&a.isDark(d+3,e)&&a.isDark(d+4,e)&&!a.isDark(d+5,e)&&a.isDark(d+6,e)&&(c+=40);for(var k=0,e=0;b>e;e++)for(var d=0;b>d;d++)a.isDark(d,e)&&k++;var l=Math.abs(100*k/b/b-50)/5;return c+=10*l}},g={glog:function(a){if(1>a)throw new Error("glog("+a+")");return g.LOG_TABLE[a]},gexp:function(a){for(;0>a;)a+=255;for(;a>=256;)a-=255;return g.EXP_TABLE[a]},EXP_TABLE:new Array(256),LOG_TABLE:new Array(256)},h=0;8>h;h++)g.EXP_TABLE[h]=1<<h;for(var h=8;256>h;h++)g.EXP_TABLE[h]=g.EXP_TABLE[h-4]^g.EXP_TABLE[h-5]^g.EXP_TABLE[h-6]^g.EXP_TABLE[h-8];for(var h=0;255>h;h++)g.LOG_TABLE[g.EXP_TABLE[h]]=h;i.prototype={get:function(a){return this.num[a]},getLength:function(){return this.num.length},multiply:function(a){for(var b=new Array(this.getLength()+a.getLength()-1),c=0;c<this.getLength();c++)for(var d=0;d<a.getLength();d++)b[c+d]^=g.gexp(g.glog(this.get(c))+g.glog(a.get(d)));return new i(b,0)},mod:function(a){if(this.getLength()-a.getLength()<0)return this;for(var b=g.glog(this.get(0))-g.glog(a.get(0)),c=new Array(this.getLength()),d=0;d<this.getLength();d++)c[d]=this.get(d);for(var d=0;d<a.getLength();d++)c[d]^=g.gexp(g.glog(a.get(d))+b);return new i(c,0).mod(a)}},j.RS_BLOCK_TABLE=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],j.getRSBlocks=function(a,b){var c=j.getRsBlockTable(a,b);if(void 0==c)throw new Error("bad rs block @ typeNumber:"+a+"/errorCorrectLevel:"+b);for(var d=c.length/3,e=[],f=0;d>f;f++)for(var g=c[3*f+0],h=c[3*f+1],i=c[3*f+2],k=0;g>k;k++)e.push(new j(h,i));return e},j.getRsBlockTable=function(a,b){switch(b){case d.L:return j.RS_BLOCK_TABLE[4*(a-1)+0];case d.M:return j.RS_BLOCK_TABLE[4*(a-1)+1];case d.Q:return j.RS_BLOCK_TABLE[4*(a-1)+2];case d.H:return j.RS_BLOCK_TABLE[4*(a-1)+3];default:return void 0}},k.prototype={get:function(a){var b=Math.floor(a/8);return 1==(1&this.buffer[b]>>>7-a%8)},put:function(a,b){for(var c=0;b>c;c++)this.putBit(1==(1&a>>>b-c-1))},getLengthInBits:function(){return this.length},putBit:function(a){var b=Math.floor(this.length/8);this.buffer.length<=b&&this.buffer.push(0),a&&(this.buffer[b]|=128>>>this.length%8),this.length++}};var l=[[17,14,11,7],[32,26,20,14],[53,42,32,24],[78,62,46,34],[106,84,60,44],[134,106,74,58],[154,122,86,64],[192,152,108,84],[230,180,130,98],[271,213,151,119],[321,251,177,137],[367,287,203,155],[425,331,241,177],[458,362,258,194],[520,412,292,220],[586,450,322,250],[644,504,364,280],[718,560,394,310],[792,624,442,338],[858,666,482,382],[929,711,509,403],[1003,779,565,439],[1091,857,611,461],[1171,911,661,511],[1273,997,715,535],[1367,1059,751,593],[1465,1125,805,625],[1528,1190,868,658],[1628,1264,908,698],[1732,1370,982,742],[1840,1452,1030,790],[1952,1538,1112,842],[2068,1628,1168,898],[2188,1722,1228,958],[2303,1809,1283,983],[2431,1911,1351,1051],[2563,1989,1423,1093],[2699,2099,1499,1139],[2809,2213,1579,1219],[2953,2331,1663,1273]],o=function(){var a=function(a,b){this._el=a,this._htOption=b};return a.prototype.draw=function(a){function g(a,b){var c=document.createElementNS("http://www.w3.org/2000/svg",a);for(var d in b)b.hasOwnProperty(d)&&c.setAttribute(d,b[d]);return c}var b=this._htOption,c=this._el,d=a.getModuleCount();Math.floor(b.width/d),Math.floor(b.height/d),this.clear();var h=g("svg",{viewBox:"0 0 "+String(d)+" "+String(d),width:"100%",height:"100%",fill:b.colorLight});h.setAttributeNS("http://www.w3.org/2000/xmlns/","xmlns:xlink","http://www.w3.org/1999/xlink"),c.appendChild(h),h.appendChild(g("rect",{fill:b.colorDark,width:"1",height:"1",id:"template"}));for(var i=0;d>i;i++)for(var j=0;d>j;j++)if(a.isDark(i,j)){var k=g("use",{x:String(i),y:String(j)});k.setAttributeNS("http://www.w3.org/1999/xlink","href","#template"),h.appendChild(k)}},a.prototype.clear=function(){for(;this._el.hasChildNodes();)this._el.removeChild(this._el.lastChild)},a}(),p="svg"===document.documentElement.tagName.toLowerCase(),q=p?o:m()?function(){function a(){this._elImage.src=this._elCanvas.toDataURL("image/png"),this._elImage.style.display="block",this._elCanvas.style.display="none"}function d(a,b){var c=this;if(c._fFail=b,c._fSuccess=a,null===c._bSupportDataURI){var d=document.createElement("img"),e=function(){c._bSupportDataURI=!1,c._fFail&&_fFail.call(c)},f=function(){c._bSupportDataURI=!0,c._fSuccess&&c._fSuccess.call(c)};return d.onabort=e,d.onerror=e,d.onload=f,d.src="data:image/gif;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAAFCAYAAACNbyblAAAAHElEQVQI12P4//8/w38GIAXDIBKE0DHxgljNBAAO9TXL0Y4OHwAAAABJRU5ErkJggg==",void 0}c._bSupportDataURI===!0&&c._fSuccess?c._fSuccess.call(c):c._bSupportDataURI===!1&&c._fFail&&c._fFail.call(c)}if(this._android&&this._android<=2.1){var b=1/window.devicePixelRatio,c=CanvasRenderingContext2D.prototype.drawImage;CanvasRenderingContext2D.prototype.drawImage=function(a,d,e,f,g,h,i,j){if("nodeName"in a&&/img/i.test(a.nodeName))for(var l=arguments.length-1;l>=1;l--)arguments[l]=arguments[l]*b;else"undefined"==typeof j&&(arguments[1]*=b,arguments[2]*=b,arguments[3]*=b,arguments[4]*=b);c.apply(this,arguments)}}var e=function(a,b){this._bIsPainted=!1,this._android=n(),this._htOption=b,this._elCanvas=document.createElement("canvas"),this._elCanvas.width=b.width,this._elCanvas.height=b.height,a.appendChild(this._elCanvas),this._el=a,this._oContext=this._elCanvas.getContext("2d"),this._bIsPainted=!1,this._elImage=document.createElement("img"),this._elImage.style.display="none",this._el.appendChild(this._elImage),this._bSupportDataURI=null};return e.prototype.draw=function(a){var b=this._elImage,c=this._oContext,d=this._htOption,e=a.getModuleCount(),f=d.width/e,g=d.height/e,h=Math.round(f),i=Math.round(g);b.style.display="none",this.clear();for(var j=0;e>j;j++)for(var k=0;e>k;k++){var l=a.isDark(j,k),m=k*f,n=j*g;c.strokeStyle=l?d.colorDark:d.colorLight,c.lineWidth=1,c.fillStyle=l?d.colorDark:d.colorLight,c.fillRect(m,n,f,g),c.strokeRect(Math.floor(m)+.5,Math.floor(n)+.5,h,i),c.strokeRect(Math.ceil(m)-.5,Math.ceil(n)-.5,h,i)}this._bIsPainted=!0},e.prototype.makeImage=function(){this._bIsPainted&&d.call(this,a)},e.prototype.isPainted=function(){return this._bIsPainted},e.prototype.clear=function(){this._oContext.clearRect(0,0,this._elCanvas.width,this._elCanvas.height),this._bIsPainted=!1},e.prototype.round=function(a){return a?Math.floor(1e3*a)/1e3:a},e}():function(){var a=function(a,b){this._el=a,this._htOption=b};return a.prototype.draw=function(a){for(var b=this._htOption,c=this._el,d=a.getModuleCount(),e=Math.floor(b.width/d),f=Math.floor(b.height/d),g=['<table style="border:0;border-collapse:collapse;">'],h=0;d>h;h++){g.push("<tr>");for(var i=0;d>i;i++)g.push('<td style="border:0;border-collapse:collapse;padding:0;margin:0;width:'+e+"px;height:"+f+"px;background-color:"+(a.isDark(h,i)?b.colorDark:b.colorLight)+';"></td>');g.push("</tr>")}g.push("</table>"),c.innerHTML=g.join("");var j=c.childNodes[0],k=(b.width-j.offsetWidth)/2,l=(b.height-j.offsetHeight)/2;k>0&&l>0&&(j.style.margin=l+"px "+k+"px")},a.prototype.clear=function(){this._el.innerHTML=""},a}();QRCode=function(a,b){if(this._htOption={width:256,height:256,typeNumber:4,colorDark:"#000000",colorLight:"#ffffff",correctLevel:d.H},"string"==typeof b&&(b={text:b}),b)for(var c in b)this._htOption[c]=b[c];"string"==typeof a&&(a=document.getElementById(a)),this._android=n(),this._el=a,this._oQRCode=null,this._oDrawing=new q(this._el,this._htOption),this._htOption.text&&this.makeCode(this._htOption.text)},QRCode.prototype.makeCode=function(a){this._oQRCode=new b(r(a,this._htOption.correctLevel),this._htOption.correctLevel),this._oQRCode.addData(a),this._oQRCode.make(),this._el.title=a,this._oDrawing.draw(this._oQRCode),this.makeImage()},QRCode.prototype.makeImage=function(){"function"==typeof this._oDrawing.makeImage&&(!this._android||this._android>=3)&&this._oDrawing.makeImage()},QRCode.prototype.clear=function(){this._oDrawing.clear()},QRCode.CorrectLevel=d}();
+    </script>
+    <script>
+      (function () {
+        'use strict';
+
+        var CHAVE = 'motorista-uber-v1';
+        var CATEGORIAS = ['Manutenção', 'Pneu', 'Lavagem', 'Combustível', 'Outros'];
+
+        /* ---------------- utilidades ---------------- */
+        function $(id) { return document.getElementById(id); }
+        function novoId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+        function parseNum(texto) {
+          if (texto === null || texto === undefined) return NaN;
+          var t = String(texto).trim().replace(/\s/g, '').replace(/^R\$/, '');
+          if (!t) return NaN;
+          if (t.indexOf(',') >= 0) t = t.replace(/\./g, '').replace(',', '.');
+          return parseFloat(t);
+        }
+        var fmtReal = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+        var fmtNum = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 0 });
+        function real(v) { return fmtReal.format(v || 0); }
+        function kmFmt(v) { return fmtNum.format(Math.round(v || 0)) + ' km'; }
+        function horasFmt(v) {
+          var h = Math.floor(v || 0), m = Math.round(((v || 0) - h) * 60);
+          if (m === 60) { h += 1; m = 0; }
+          return m ? h + 'h' + (m < 10 ? '0' : '') + m : h + ' h';
+        }
+        function hojeISO() {
+          var d = new Date();
+          return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+        }
+        function dataDeISO(iso) {
+          var p = iso.split('-');
+          return new Date(+p[0], +p[1] - 1, +p[2]);
+        }
+        function dataCurta(iso) {
+          return dataDeISO(iso).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+        }
+        function diaSemana(iso) {
+          return dataDeISO(iso).toLocaleDateString('pt-BR', { weekday: 'long' });
+        }
+        function escapar(t) {
+          return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+          });
+        }
+        var toastTimer = null;
+        function toast(msg) {
+          var el = $('toast');
+          el.textContent = msg;
+          el.classList.add('mostra');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () { el.classList.remove('mostra'); }, 2600);
+        }
+
+        /* ---------------- dados ---------------- */
+        function dadosExemplo() {
+          var hoje = new Date();
+          function isoDiasAtras(n) {
+            var d = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate() - n);
+            return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+          }
+          function isoMesesAtras(n, dia) {
+            var d = new Date(hoje.getFullYear(), hoje.getMonth() - n, dia);
+            return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+          }
+          var diasBase = [
+            { atras: 0, ganho: 385, gasolina: 118, km: 212, horas: 9.5 },
+            { atras: 1, ganho: 342, gasolina: 105, km: 188, horas: 9 },
+            { atras: 2, ganho: 418, gasolina: 132, km: 236, horas: 10.5 },
+            { atras: 4, ganho: 296, gasolina: 96, km: 164, horas: 8 },
+            { atras: 6, ganho: 364, gasolina: 112, km: 198, horas: 9.5 },
+            { atras: 8, ganho: 431, gasolina: 140, km: 248, horas: 11 },
+            { atras: 10, ganho: 318, gasolina: 101, km: 176, horas: 8.5 },
+            { atras: 12, ganho: 372, gasolina: 115, km: 205, horas: 9 }
+          ];
+          var dias = [];
+          diasBase.forEach(function (d) {
+            var iso = isoDiasAtras(d.atras);
+            if (iso.slice(0, 7) === hojeISO().slice(0, 7)) {
+              dias.push({ id: novoId(), data: iso, ganho: d.ganho, gasolina: d.gasolina, km: d.km, horas: d.horas });
+            }
+          });
+          if (!dias.length) {
+            dias.push({ id: novoId(), data: hojeISO(), ganho: 385, gasolina: 118, km: 212, horas: 9.5 });
+          }
+          var trocaId = novoId();
+          var dataTroca = isoMesesAtras(5, 12);
+          return {
+            exemplo: true,
+            dias: dias,
+            gastos: [
+              { id: novoId(), data: isoDiasAtras(3) >= hojeISO().slice(0, 7) + '-01' ? isoDiasAtras(3) : hojeISO(), descricao: 'Troca de óleo e filtro', valor: 280, categoria: 'Manutenção' },
+              { id: novoId(), data: isoDiasAtras(1) >= hojeISO().slice(0, 7) + '-01' ? isoDiasAtras(1) : hojeISO(), descricao: 'Lavagem completa', valor: 45, categoria: 'Lavagem' },
+              { id: novoId(), data: isoDiasAtras(7) >= hojeISO().slice(0, 7) + '-01' ? isoDiasAtras(7) : hojeISO(), descricao: 'Conserto de furo no pneu', valor: 40, categoria: 'Pneu' },
+              { id: novoId(), data: dataTroca, descricao: 'Troca de pneus (jogo)', valor: 1400, categoria: 'Pneu', trocaId: trocaId }
+            ],
+            trocas: [
+              { id: trocaId, data: dataTroca, kmTroca: 84500, valor: 1400, vidaUtil: 40000 }
+            ],
+            kmAtual: 119700
+          };
+        }
+
+        var estado;
+        try {
+          var salvo = localStorage.getItem(CHAVE);
+          estado = salvo ? JSON.parse(salvo) : null;
+        } catch (e) { estado = null; }
+        if (!estado || !Array.isArray(estado.dias)) {
+          estado = dadosExemplo();
+          salvar();
+        }
+        function salvar() {
+          try { localStorage.setItem(CHAVE, JSON.stringify(estado)); } catch (e) { /* aparelho sem espaço */ }
+        }
+
+        /* ---------------- mês selecionado ---------------- */
+        var agora = new Date();
+        var mesSel = { ano: agora.getFullYear(), mes: agora.getMonth() };
+        function prefixoMes() {
+          return mesSel.ano + '-' + String(mesSel.mes + 1).padStart(2, '0');
+        }
+        function diasDoMes() {
+          var p = prefixoMes();
+          return estado.dias.filter(function (d) { return d.data.slice(0, 7) === p; })
+            .sort(function (a, b) { return a.data < b.data ? -1 : 1; });
+        }
+        function gastosDoMes() {
+          var p = prefixoMes();
+          return estado.gastos.filter(function (g) { return g.data.slice(0, 7) === p; })
+            .sort(function (a, b) { return a.data < b.data ? 1 : -1; });
+        }
+
+        /* ---------------- pneus: situação ---------------- */
+        function trocaAtual() {
+          if (!estado.trocas.length) return null;
+          return estado.trocas.slice().sort(function (a, b) {
+            return a.kmTroca !== b.kmTroca ? b.kmTroca - a.kmTroca : (a.data < b.data ? 1 : -1);
+          })[0];
+        }
+        function situacaoPneu() {
+          var t = trocaAtual();
+          if (!t) return null;
+          var kmAtual = estado.kmAtual;
+          if (kmAtual === null || kmAtual === undefined || isNaN(kmAtual)) {
+            return { troca: t, semKm: true };
+          }
+          var rodados = kmAtual - t.kmTroca;
+          var faltam = t.vidaUtil - rodados;
+          var pct = t.vidaUtil > 0 ? (rodados / t.vidaUtil) * 100 : 0;
+          var nivel = 'ok';
+          if (faltam <= 0) nivel = 'vencido';
+          else if (faltam <= 5000 || pct >= 85) nivel = 'perto';
+          return { troca: t, kmAtual: kmAtual, rodados: rodados, faltam: faltam, pct: pct, nivel: nivel };
+        }
+
+        /* ---------------- desenho das telas ---------------- */
+        var abaAtual = 'resumo';
+        var diaGraficoSel = null;
+
+        function desenhar() {
+          $('banner-exemplo').hidden = !estado.exemplo;
+          desenharMesBar();
+          desenharResumo();
+          desenharDias();
+          desenharCarro();
+          desenharPneus();
+        }
+
+        function desenharMesBar() {
+          var nome = new Date(mesSel.ano, mesSel.mes, 1)
+            .toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
+          nome = nome.charAt(0).toUpperCase() + nome.slice(1);
+          $('mes-nome').textContent = nome;
+          var ehMesAtual = mesSel.ano === agora.getFullYear() && mesSel.mes === agora.getMonth();
+          $('mes-seguinte').disabled = ehMesAtual;
+          $('mes-bar').classList.toggle('oculta', abaAtual === 'pneus');
+        }
+
+        function desenharResumo() {
+          var dias = diasDoMes();
+          var gastos = gastosDoMes();
+          var ganho = 0, gasolina = 0, km = 0, horas = 0, gastosTotal = 0;
+          dias.forEach(function (d) { ganho += d.ganho; gasolina += d.gasolina; km += d.km; horas += d.horas; });
+          gastos.forEach(function (g) { gastosTotal += g.valor; });
+          var liquido = ganho - gasolina - gastosTotal;
+
+          var elLiq = $('resumo-liquido');
+          elLiq.textContent = real(liquido);
+          elLiq.classList.toggle('negativo', liquido < 0);
+          $('resumo-liquido-detalhe').textContent = dias.length
+            ? 'É o que sobrou depois da gasolina e dos gastos do carro.'
+            : 'Lance o primeiro dia do mês para começar a conta.';
+          $('resumo-ganho').textContent = real(ganho);
+          $('resumo-gasolina').textContent = real(gasolina);
+          $('resumo-gastos').textContent = real(gastosTotal);
+          $('resumo-dias').textContent = dias.length;
+          $('resumo-km').textContent = kmFmt(km);
+          $('resumo-horas').textContent = horasFmt(horas);
+          $('resumo-lucro-km').textContent = km > 0 ? real(liquido / km) : '—';
+          $('resumo-lucro-hora').textContent = horas > 0 ? real(liquido / horas) : '—';
+
+          /* aviso de pneu */
+          var sit = situacaoPneu();
+          var caixaAviso = $('resumo-aviso-pneu');
+          caixaAviso.innerHTML = '';
+          if (sit && !sit.semKm && sit.nivel !== 'ok') {
+            var btn = document.createElement('button');
+            btn.className = 'aviso ' + (sit.nivel === 'vencido' ? 'aviso-vermelho' : 'aviso-amarelo');
+            btn.innerHTML = '<span class="icone" aria-hidden="true">⚠️</span><span>' +
+              (sit.nivel === 'vencido'
+                ? '<strong>Pneus vencidos</strong>Já passaram ' + kmFmt(-sit.faltam) + ' da vida útil esperada. Toque para ver na aba Pneus.'
+                : '<strong>Pneus perto da troca</strong>Faltam só ' + kmFmt(sit.faltam) + ' para a próxima troca. Toque para ver na aba Pneus.') +
+              '</span>';
+            btn.addEventListener('click', function () { trocarAba('pneus'); });
+            caixaAviso.appendChild(btn);
+          }
+
+          /* gráfico do lucro por dia */
+          var grafico = $('grafico');
+          var graficoDias = $('grafico-dias');
+          grafico.innerHTML = '';
+          graficoDias.innerHTML = '';
+          if (!dias.length) {
+            $('grafico-info').textContent = 'Nenhum dia lançado neste mês ainda.';
+            grafico.innerHTML = '<div class="vazio" style="flex:1;padding:18px">📊</div>';
+            return;
+          }
+          var lucros = dias.map(function (d) { return d.ganho - d.gasolina; });
+          var coresBarras = ['#17c46c', '#2470e0', '#f59e0b', '#ec4899', '#7c3aed', '#0d9488', '#f97316', '#e63b4e'];
+          var maior = Math.max.apply(null, lucros.map(Math.abs).concat([1]));
+          if (!diaGraficoSel || !dias.some(function (d) { return d.id === diaGraficoSel; })) {
+            diaGraficoSel = dias[dias.length - 1].id;
+          }
+          dias.forEach(function (d, i) {
+            var lucro = lucros[i];
+            var col = document.createElement('button');
+            col.className = 'barra-col' + (d.id === diaGraficoSel ? ' selecionada' : '');
+            col.setAttribute('aria-label', 'Dia ' + dataCurta(d.data) + ', lucro de ' + real(lucro));
+            var altura = Math.max(4, Math.round(Math.abs(lucro) / maior * 100));
+            col.innerHTML = '<div class="barra' + (lucro < 0 ? ' negativa' : '') + '" style="height:' + altura + '%;background:' + (lucro < 0 ? '#e63b4e' : coresBarras[i % coresBarras.length]) + '"></div>';
+            col.addEventListener('click', function () { diaGraficoSel = d.id; desenharResumo(); });
+            grafico.appendChild(col);
+            var rot = document.createElement('span');
+            rot.textContent = +d.data.slice(8, 10);
+            graficoDias.appendChild(rot);
+            if (d.id === diaGraficoSel) {
+              $('grafico-info').innerHTML = 'Dia <strong>' + dataCurta(d.data) + '</strong> (' + diaSemana(d.data) + '): lucro de <strong>' + real(lucro) + '</strong>';
+            }
+          });
+        }
+
+        function desenharDias() {
+          var dias = diasDoMes().slice().reverse();
+          var lista = $('lista-dias');
+          lista.innerHTML = '';
+          $('dica-dias').hidden = !dias.length;
+          if (!dias.length) {
+            lista.innerHTML = '<div class="vazio"><span class="icone">🗓️</span>Nenhum dia lançado neste mês.<br>Toque em “+ Lançar dia” para começar.</div>';
+            return;
+          }
+          dias.forEach(function (d) {
+            var lucro = d.ganho - d.gasolina;
+            var btn = document.createElement('button');
+            btn.className = 'item';
+            btn.innerHTML =
+              '<div class="principal">' +
+                '<div class="titulo">' + dataCurta(d.data) + ' · ' + escapar(diaSemana(d.data)) + '</div>' +
+                '<div class="sub">Ganho ' + real(d.ganho) + ' · Gasolina ' + real(d.gasolina) + '<br>' + kmFmt(d.km) + ' · ' + horasFmt(d.horas) + ' online</div>' +
+              '</div>' +
+              '<div class="direita"><div class="valor-rotulo">LUCRO DO DIA</div>' +
+              '<div class="valor-grande ' + (lucro >= 0 ? 'verde' : 'vermelho') + ' num">' + real(lucro) + '</div></div>';
+            btn.addEventListener('click', function () { abrirDia(d); });
+            lista.appendChild(btn);
+          });
+        }
+
+        function classeChip(categoria) {
+          var mapa = { 'Manutenção': 'chip-manutencao', 'Pneu': 'chip-pneu', 'Lavagem': 'chip-lavagem', 'Combustível': 'chip-combustivel', 'Outros': 'chip-outros' };
+          return mapa[categoria] || 'chip-outros';
+        }
+
+        function desenharCarro() {
+          var gastos = gastosDoMes();
+          /* totais por categoria */
+          var totais = {};
+          CATEGORIAS.forEach(function (c) { totais[c] = 0; });
+          var totalGeral = 0;
+          gastos.forEach(function (g) { totais[g.categoria] = (totais[g.categoria] || 0) + g.valor; totalGeral += g.valor; });
+          var html = '<h2>🔧 Gastos do carro no mês: ' + real(totalGeral) + '</h2>';
+          CATEGORIAS.forEach(function (c) {
+            html += '<div class="linha-cat"><span><span class="chip ' + classeChip(c) + '">' + c + '</span></span><span class="valor num">' + real(totais[c]) + '</span></div>';
+          });
+          $('totais-categoria').innerHTML = html;
+
+          var lista = $('lista-gastos');
+          lista.innerHTML = '';
+          $('dica-gastos').hidden = !gastos.length;
+          if (!gastos.length) {
+            lista.innerHTML = '<div class="vazio"><span class="icone">🔧</span>Nenhum gasto do carro neste mês.<br>Quando gastar com manutenção, pneu ou lavagem, lance aqui.</div>';
+            return;
+          }
+          gastos.forEach(function (g) {
+            var btn = document.createElement('button');
+            btn.className = 'item';
+            btn.innerHTML =
+              '<div class="principal">' +
+                '<div class="titulo">' + escapar(g.descricao) + '</div>' +
+                '<div class="sub">' + dataCurta(g.data) + ' · <span class="chip ' + classeChip(g.categoria) + '">' + escapar(g.categoria) + '</span></div>' +
+              '</div>' +
+              '<div class="direita"><div class="valor-grande vermelho num">' + real(g.valor) + '</div></div>';
+            btn.addEventListener('click', function () { abrirGasto(g); });
+            lista.appendChild(btn);
+          });
+        }
+
+        function desenharPneus() {
+          var inputKm = $('input-km-atual');
+          if (document.activeElement !== inputKm) {
+            inputKm.value = (estado.kmAtual === null || estado.kmAtual === undefined) ? '' : fmtNum.format(estado.kmAtual);
+          }
+          var caixa = $('pneu-atual');
+          var sit = situacaoPneu();
+          if (!sit) {
+            caixa.innerHTML = '<div class="cartao cartao-pneu vazio"><span class="icone">🛞</span>Nenhuma troca de pneus registrada ainda.<br>Registre a última troca para o aplicativo acompanhar a vida útil e avisar quando estiver perto de trocar de novo.</div>';
+          } else if (sit.semKm) {
+            caixa.innerHTML = '<div class="cartao cartao-pneu"><h2>🛞 Pneus atuais</h2>' +
+              '<p style="margin:0">Trocados em <strong>' + dataCurta(sit.troca.data) + '</strong>, com o carro em <strong>' + kmFmt(sit.troca.kmTroca) + '</strong>.</p>' +
+              '<p style="margin:8px 0 0;color:var(--muted)">Lance a quilometragem atual do carro aqui em cima para ver quantos km esses pneus já rodaram.</p></div>';
+          } else if (sit.rodados < 0) {
+            caixa.innerHTML = '<div class="cartao cartao-pneu"><h2>🛞 Pneus atuais</h2>' +
+              '<p class="pneu-status vencido" style="margin:0">Confira os números</p>' +
+              '<p style="margin:8px 0 0">A quilometragem atual (' + kmFmt(sit.kmAtual) + ') está menor que a da troca (' + kmFmt(sit.troca.kmTroca) + '). Algum dos dois foi lançado errado.</p></div>';
+          } else {
+            var pct = Math.min(100, Math.max(0, sit.pct));
+            var textoStatus, classeStatus;
+            if (sit.nivel === 'vencido') {
+              textoStatus = '⚠️ Pneus vencidos — já passaram ' + kmFmt(-sit.faltam) + ' da vida útil';
+              classeStatus = 'vencido';
+            } else if (sit.nivel === 'perto') {
+              textoStatus = '⚠️ Perto da troca — faltam só ' + kmFmt(sit.faltam);
+              classeStatus = 'perto';
+            } else {
+              textoStatus = 'Pneus bons — faltam ' + kmFmt(sit.faltam) + ' para a próxima troca';
+              classeStatus = 'ok';
+            }
+            caixa.innerHTML = '<div class="cartao cartao-pneu">' +
+              '<h2>🛞 Pneus atuais</h2>' +
+              '<p class="pneu-status ' + classeStatus + '" style="margin:0">' + textoStatus + '</p>' +
+              '<div class="progresso" role="progressbar" aria-valuenow="' + Math.round(pct) + '" aria-valuemin="0" aria-valuemax="100" aria-label="Vida útil dos pneus usada"><div class="' + (sit.nivel === 'ok' ? '' : sit.nivel) + '" style="width:' + pct + '%"></div></div>' +
+              '<div style="font-size:13px;color:var(--muted)">' + Math.round(sit.pct) + '% da vida útil usada</div>' +
+              '<div class="pneu-numeros">' +
+                '<div><div class="rotulo">JÁ RODARAM</div><div class="valor num">' + kmFmt(sit.rodados) + '</div></div>' +
+                '<div><div class="rotulo">VIDA ÚTIL</div><div class="valor num">' + kmFmt(sit.troca.vidaUtil) + '</div></div>' +
+                '<div><div class="rotulo">TROCAR EM</div><div class="valor num">' + kmFmt(sit.troca.kmTroca + sit.troca.vidaUtil) + '</div></div>' +
+              '</div>' +
+              '<p style="margin:14px 0 0;color:var(--muted);font-size:14px">Trocados em ' + dataCurta(sit.troca.data) + ', com o carro em ' + kmFmt(sit.troca.kmTroca) + ' · custaram ' + real(sit.troca.valor) + '.</p>' +
+              '</div>';
+          }
+
+          /* histórico */
+          var hist = $('historico-pneus');
+          hist.innerHTML = '';
+          if (estado.trocas.length) {
+            var titulo = document.createElement('h2');
+            titulo.textContent = '📋 Histórico de trocas';
+            titulo.style.cssText = 'font-size:16px;margin:4px 0 12px';
+            hist.appendChild(titulo);
+            var ordenadas = estado.trocas.slice().sort(function (a, b) { return b.kmTroca - a.kmTroca; });
+            ordenadas.forEach(function (t) {
+              var btn = document.createElement('button');
+              btn.className = 'item';
+              btn.innerHTML =
+                '<div class="principal">' +
+                  '<div class="titulo">Troca em ' + dataCurta(t.data) + '</div>' +
+                  '<div class="sub">Carro com ' + kmFmt(t.kmTroca) + ' · vida útil de ' + kmFmt(t.vidaUtil) + '</div>' +
+                '</div>' +
+                '<div class="direita"><div class="valor-grande num">' + real(t.valor) + '</div></div>';
+              btn.addEventListener('click', function () { abrirTroca(t); });
+              hist.appendChild(btn);
+            });
+            var dica = document.createElement('p');
+            dica.className = 'dica';
+            dica.textContent = 'Toque em uma troca para editar ou excluir.';
+            hist.appendChild(dica);
+          }
+        }
+
+        /* ---------------- abas ---------------- */
+        function trocarAba(nome) {
+          abaAtual = nome;
+          ['resumo', 'dias', 'carro', 'pneus'].forEach(function (a) {
+            $('aba-' + a).classList.toggle('ativa', a === nome);
+          });
+          document.querySelectorAll('nav.abas button').forEach(function (b) {
+            b.classList.toggle('ativa', b.getAttribute('data-aba') === nome);
+          });
+          desenharMesBar();
+          window.scrollTo(0, 0);
+        }
+        document.querySelectorAll('nav.abas button').forEach(function (b) {
+          b.addEventListener('click', function () { trocarAba(b.getAttribute('data-aba')); });
+        });
+
+        $('mes-anterior').addEventListener('click', function () {
+          mesSel.mes -= 1;
+          if (mesSel.mes < 0) { mesSel.mes = 11; mesSel.ano -= 1; }
+          diaGraficoSel = null;
+          desenhar();
+        });
+        $('mes-seguinte').addEventListener('click', function () {
+          mesSel.mes += 1;
+          if (mesSel.mes > 11) { mesSel.mes = 0; mesSel.ano += 1; }
+          diaGraficoSel = null;
+          desenhar();
+        });
+
+        /* ---------------- folhas ---------------- */
+        function abrirFolha(id) { $(id).classList.add('aberta'); }
+        function fecharFolha(id) { $(id).classList.remove('aberta'); }
+        document.querySelectorAll('.fundo').forEach(function (fundo) {
+          fundo.addEventListener('click', function (ev) {
+            if (ev.target === fundo) fundo.classList.remove('aberta');
+          });
+        });
+        document.querySelectorAll('[data-fechar]').forEach(function (b) {
+          b.addEventListener('click', function () { fecharFolha(b.getAttribute('data-fechar')); });
+        });
+
+        var confirmarAcao = null;
+        function pedirConfirmacao(titulo, texto, rotuloBotao, acao) {
+          $('confirmar-titulo').textContent = titulo;
+          $('confirmar-texto').textContent = texto;
+          $('btn-confirmar-sim').textContent = rotuloBotao;
+          confirmarAcao = acao;
+          abrirFolha('fundo-confirmar');
+        }
+        $('btn-confirmar-sim').addEventListener('click', function () {
+          fecharFolha('fundo-confirmar');
+          if (confirmarAcao) confirmarAcao();
+          confirmarAcao = null;
+        });
+
+        function mostrarErro(id, msg) {
+          var el = $(id);
+          el.textContent = msg || '';
+          el.classList.toggle('mostra', !!msg);
+        }
+
+        /* ---------------- dia: abrir / salvar / excluir ---------------- */
+        var editandoDiaId = null;
+        function abrirDia(dia) {
+          editandoDiaId = dia ? dia.id : null;
+          $('titulo-dia').textContent = dia ? 'Editar dia' : 'Lançar dia';
+          mostrarErro('erro-dia', '');
+          $('dia-data').value = dia ? dia.data : hojeISO();
+          $('dia-ganho').value = dia ? String(dia.ganho).replace('.', ',') : '';
+          $('dia-gasolina').value = dia ? String(dia.gasolina).replace('.', ',') : '';
+          $('dia-km').value = dia ? String(dia.km).replace('.', ',') : '';
+          $('dia-horas').value = dia ? String(dia.horas).replace('.', ',') : '';
+          $('btn-excluir-dia').hidden = !dia;
+          abrirFolha('fundo-dia');
+        }
+        $('btn-novo-dia').addEventListener('click', function () { abrirDia(null); });
+        $('btn-lancar-dia-resumo').addEventListener('click', function () {
+          var hoje = estado.dias.filter(function (d) { return d.data === hojeISO(); })[0];
+          abrirDia(hoje || null);
+        });
+        $('form-dia').addEventListener('submit', function (ev) {
+          ev.preventDefault();
+          var data = $('dia-data').value;
+          var ganho = parseNum($('dia-ganho').value);
+          var gasolina = parseNum($('dia-gasolina').value);
+          var km = parseNum($('dia-km').value);
+          var horas = parseNum($('dia-horas').value);
+          if (!data) return mostrarErro('erro-dia', 'Escolha a data do dia.');
+          if (isNaN(ganho) || ganho < 0) return mostrarErro('erro-dia', 'Lance o ganho do dia em reais. Ex.: 350');
+          if (isNaN(gasolina)) gasolina = 0;
+          if (isNaN(km)) km = 0;
+          if (isNaN(horas)) horas = 0;
+          if (gasolina < 0 || km < 0 || horas < 0) return mostrarErro('erro-dia', 'Gasolina, km e horas não podem ser negativos.');
+          if (editandoDiaId) {
+            estado.dias.forEach(function (d) {
+              if (d.id === editandoDiaId) { d.data = data; d.ganho = ganho; d.gasolina = gasolina; d.km = km; d.horas = horas; }
+            });
+            toast('Dia atualizado ✔');
+          } else {
+            estado.dias.push({ id: novoId(), data: data, ganho: ganho, gasolina: gasolina, km: km, horas: horas });
+            toast('Dia lançado ✔ Lucro de ' + real(ganho - gasolina));
+          }
+          /* pula para o mês do lançamento para ele ver o resultado */
+          var p = data.split('-');
+          mesSel = { ano: +p[0], mes: +p[1] - 1 };
+          salvar();
+          fecharFolha('fundo-dia');
+          desenhar();
+        });
+        $('btn-excluir-dia').addEventListener('click', function () {
+          var id = editandoDiaId;
+          pedirConfirmacao('Excluir este dia?', 'O lançamento some do resumo e do gráfico. Não dá para desfazer.', 'Sim, excluir', function () {
+            estado.dias = estado.dias.filter(function (d) { return d.id !== id; });
+            salvar();
+            fecharFolha('fundo-dia');
+            desenhar();
+            toast('Dia excluído');
+          });
+        });
+
+        /* ---------------- gasto: abrir / salvar / excluir ---------------- */
+        var editandoGastoId = null;
+        function abrirGasto(gasto) {
+          editandoGastoId = gasto ? gasto.id : null;
+          $('titulo-gasto').textContent = gasto ? 'Editar gasto' : 'Lançar gasto do carro';
+          mostrarErro('erro-gasto', '');
+          $('gasto-descricao').value = gasto ? gasto.descricao : '';
+          $('gasto-valor').value = gasto ? String(gasto.valor).replace('.', ',') : '';
+          $('gasto-data').value = gasto ? gasto.data : hojeISO();
+          $('gasto-categoria').value = gasto ? gasto.categoria : 'Manutenção';
+          atualizarAjudaCombustivel();
+          $('btn-excluir-gasto').hidden = !gasto;
+          abrirFolha('fundo-gasto');
+        }
+        function atualizarAjudaCombustivel() {
+          $('ajuda-combustivel').hidden = $('gasto-categoria').value !== 'Combustível';
+        }
+        $('gasto-categoria').addEventListener('change', atualizarAjudaCombustivel);
+        $('btn-novo-gasto').addEventListener('click', function () { abrirGasto(null); });
+        $('form-gasto').addEventListener('submit', function (ev) {
+          ev.preventDefault();
+          var descricao = $('gasto-descricao').value.trim();
+          var valor = parseNum($('gasto-valor').value);
+          var data = $('gasto-data').value;
+          var categoria = $('gasto-categoria').value;
+          if (!descricao) return mostrarErro('erro-gasto', 'Escreva o que foi o gasto. Ex.: Troca de óleo');
+          if (isNaN(valor) || valor <= 0) return mostrarErro('erro-gasto', 'Lance o valor do gasto em reais. Ex.: 280');
+          if (!data) return mostrarErro('erro-gasto', 'Escolha a data do gasto.');
+          if (editandoGastoId) {
+            estado.gastos.forEach(function (g) {
+              if (g.id === editandoGastoId) { g.descricao = descricao; g.valor = valor; g.data = data; g.categoria = categoria; }
+            });
+            toast('Gasto atualizado ✔');
+          } else {
+            estado.gastos.push({ id: novoId(), data: data, descricao: descricao, valor: valor, categoria: categoria });
+            toast('Gasto lançado ✔');
+          }
+          var p = data.split('-');
+          mesSel = { ano: +p[0], mes: +p[1] - 1 };
+          salvar();
+          fecharFolha('fundo-gasto');
+          desenhar();
+        });
+        $('btn-excluir-gasto').addEventListener('click', function () {
+          var id = editandoGastoId;
+          pedirConfirmacao('Excluir este gasto?', 'Ele sai dos gastos do carro e do lucro do mês. Não dá para desfazer.', 'Sim, excluir', function () {
+            estado.gastos = estado.gastos.filter(function (g) { return g.id !== id; });
+            salvar();
+            fecharFolha('fundo-gasto');
+            desenhar();
+            toast('Gasto excluído');
+          });
+        });
+
+        /* ---------------- troca de pneus ---------------- */
+        var editandoTrocaId = null;
+        function abrirTroca(troca) {
+          editandoTrocaId = troca ? troca.id : null;
+          $('titulo-troca').textContent = troca ? 'Editar troca de pneus' : 'Registrar troca de pneus';
+          mostrarErro('erro-troca', '');
+          $('troca-data').value = troca ? troca.data : hojeISO();
+          $('troca-km').value = troca ? fmtNum.format(troca.kmTroca) : (estado.kmAtual ? fmtNum.format(estado.kmAtual) : '');
+          $('troca-valor').value = troca ? String(troca.valor).replace('.', ',') : '';
+          $('troca-vida').value = troca ? fmtNum.format(troca.vidaUtil) : '40.000';
+          $('btn-excluir-troca').hidden = !troca;
+          abrirFolha('fundo-troca');
+        }
+        $('btn-nova-troca').addEventListener('click', function () { abrirTroca(null); });
+        $('form-troca').addEventListener('submit', function (ev) {
+          ev.preventDefault();
+          var data = $('troca-data').value;
+          var kmTroca = parseNum($('troca-km').value);
+          var valor = parseNum($('troca-valor').value);
+          var vidaUtil = parseNum($('troca-vida').value);
+          if (!data) return mostrarErro('erro-troca', 'Escolha a data da troca.');
+          if (isNaN(kmTroca) || kmTroca < 0) return mostrarErro('erro-troca', 'Lance a quilometragem do carro na troca. Ex.: 84500');
+          if (isNaN(valor) || valor < 0) return mostrarErro('erro-troca', 'Lance o valor pago nos pneus. Ex.: 1400');
+          if (isNaN(vidaUtil) || vidaUtil <= 0) return mostrarErro('erro-troca', 'Lance a vida útil esperada em km. Ex.: 40000');
+          var id;
+          if (editandoTrocaId) {
+            id = editandoTrocaId;
+            estado.trocas.forEach(function (t) {
+              if (t.id === id) { t.data = data; t.kmTroca = kmTroca; t.valor = valor; t.vidaUtil = vidaUtil; }
+            });
+            /* mantém o gasto ligado em sincronia */
+            var achou = false;
+            estado.gastos.forEach(function (g) {
+              if (g.trocaId === id) { g.data = data; g.valor = valor; g.categoria = 'Pneu'; achou = true; }
+            });
+            if (!achou && valor > 0) {
+              estado.gastos.push({ id: novoId(), data: data, descricao: 'Troca de pneus (jogo)', valor: valor, categoria: 'Pneu', trocaId: id });
+            }
+            toast('Troca atualizada ✔');
+          } else {
+            id = novoId();
+            estado.trocas.push({ id: id, data: data, kmTroca: kmTroca, valor: valor, vidaUtil: vidaUtil });
+            if (valor > 0) {
+              estado.gastos.push({ id: novoId(), data: data, descricao: 'Troca de pneus (jogo)', valor: valor, categoria: 'Pneu', trocaId: id });
+            }
+            if (estado.kmAtual === null || estado.kmAtual === undefined || estado.kmAtual < kmTroca) {
+              estado.kmAtual = kmTroca;
+            }
+            toast('Troca de pneus registrada ✔');
+          }
+          salvar();
+          fecharFolha('fundo-troca');
+          desenhar();
+        });
+        $('btn-excluir-troca').addEventListener('click', function () {
+          var id = editandoTrocaId;
+          pedirConfirmacao('Excluir esta troca?', 'Ela sai do histórico de pneus e o gasto ligado a ela sai da aba Carro. Não dá para desfazer.', 'Sim, excluir', function () {
+            estado.trocas = estado.trocas.filter(function (t) { return t.id !== id; });
+            estado.gastos = estado.gastos.filter(function (g) { return g.trocaId !== id; });
+            salvar();
+            fecharFolha('fundo-troca');
+            desenhar();
+            toast('Troca excluída');
+          });
+        });
+
+        $('btn-salvar-km').addEventListener('click', function () {
+          var v = parseNum($('input-km-atual').value);
+          if (isNaN(v) || v < 0) { toast('Lance a quilometragem do painel. Ex.: 119700'); return; }
+          estado.kmAtual = v;
+          salvar();
+          desenhar();
+          var sit = situacaoPneu();
+          if (sit && !sit.semKm && sit.rodados >= 0) {
+            toast('Salvo ✔ Pneus já rodaram ' + kmFmt(sit.rodados));
+          } else {
+            toast('Quilometragem salva ✔');
+          }
+        });
+
+        /* ---------------- começar do zero ---------------- */
+        $('btn-comecar-zero').addEventListener('click', function () {
+          pedirConfirmacao(
+            'Começar do zero?',
+            'Todos os dados de exemplo serão apagados: dias, gastos do carro, troca de pneus e quilometragem. Aí você lança só os seus números de verdade.',
+            'Sim, apagar tudo',
+            function () {
+              estado = { exemplo: false, dias: [], gastos: [], trocas: [], kmAtual: null };
+              diaGraficoSel = null;
+              salvar();
+              desenhar();
+              toast('Pronto! Agora é só lançar o seu primeiro dia ✔');
+            }
+          );
+        });
+        $('btn-entendi').addEventListener('click', function () {
+          estado.exemplo = false;
+          salvar();
+          desenhar();
+        });
+
+        /* ---------------- QR Code ---------------- */
+        var qrDesenhado = false;
+        function enderecoApp() {
+          return window.location.href.split('#')[0];
+        }
+        $('btn-qr').addEventListener('click', function () {
+          var endereco = enderecoApp();
+          $('qr-link').textContent = endereco;
+          if (!qrDesenhado && typeof QRCode !== 'undefined') {
+            $('qr-desenho').innerHTML = '';
+            new QRCode($('qr-desenho'), {
+              text: endereco,
+              width: 220,
+              height: 220,
+              correctLevel: QRCode.CorrectLevel.M
+            });
+            qrDesenhado = true;
+          }
+          abrirFolha('fundo-qr');
+        });
+        $('btn-copiar-link').addEventListener('click', function () {
+          var endereco = enderecoApp();
+          function pronto() { toast('Link copiado ✔ É só colar no WhatsApp'); }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(endereco).then(pronto, function () { copiarManual(endereco, pronto); });
+          } else {
+            copiarManual(endereco, pronto);
+          }
+        });
+        function copiarManual(texto, pronto) {
+          var ta = document.createElement('textarea');
+          ta.value = texto;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); pronto(); }
+          catch (e) { toast('Segure o dedo no link para copiar'); }
+          document.body.removeChild(ta);
+        }
+
+        /* ---------------- início ---------------- */
+        var hojeTexto = new Date().toLocaleDateString('pt-BR', {
+          weekday: 'long', day: 'numeric', month: 'long'
+        });
+        $('hoje-texto').textContent = hojeTexto.charAt(0).toUpperCase() + hojeTexto.slice(1);
+        desenhar();
+      })();
+    </script>
+  </body>
+</html>
