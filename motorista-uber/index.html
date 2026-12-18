@@ -434,6 +434,27 @@
       }
       .busca-postos input:focus { outline: 2px solid var(--amber); border-color: var(--amber); background: #fff; }
       .postos-contagem { font-size: 13.5px; font-weight: 800; color: var(--purple); text-align: center; margin: 0 0 12px; }
+      .atualizacao-diaria {
+        position: relative; overflow: hidden; color: #f2f7f4; padding: 18px;
+        background: radial-gradient(130% 150% at 12% 0%, #1e3d35 0%, #12202b 48%, #0a111d 100%);
+        border: 1px solid rgba(255,255,255,.09);
+        box-shadow: 0 18px 38px rgba(8, 22, 30, .38), inset 0 1px 0 rgba(255,255,255,.09);
+      }
+      .atualizacao-diaria .rotulo { font-size: 13.5px; color: #a7f3d0; font-weight: 800; letter-spacing: .02em; }
+      .atualizacao-diaria .hoje-grande {
+        font-size: 34px; font-weight: 900; letter-spacing: -.02em; line-height: 1.15; margin: 4px 0 2px;
+        background: linear-gradient(180deg, #5eead4 0%, #14c38e 55%, #0a9d6e 100%);
+        -webkit-background-clip: text; background-clip: text; color: transparent;
+        filter: drop-shadow(0 2px 10px rgba(20, 195, 142, .35));
+      }
+      .atualizacao-diaria .dia-semana { font-size: 15px; font-weight: 700; color: #fcd34d; text-transform: capitalize; }
+      .atualizacao-diaria .ultima-anp {
+        margin-top: 14px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.09);
+        border-radius: 14px; padding: 10px 14px; font-size: 14.5px; font-weight: 700; color: #e7f0ec;
+      }
+      .atualizacao-diaria .ultima-anp strong { color: #fcd34d; }
+      .atualizacao-diaria .aviso-diario { margin: 12px 0 0; font-size: 14px; color: #b9c8cf; }
+      .atualizacao-diaria .aviso-diario strong { color: #a7f3d0; }
 
       /* ---------- folhas (modais) ---------- */
       .fundo {
@@ -571,6 +592,13 @@
 
       <!-- ============ POSTOS ============ -->
       <section class="aba" id="aba-postos">
+        <div class="cartao atualizacao-diaria">
+          <div class="rotulo">🔄 Atualização diária dos postos</div>
+          <div class="hoje-grande num" id="postos-hoje">Hoje é —</div>
+          <div class="dia-semana" id="postos-hoje-semana"></div>
+          <div class="ultima-anp" id="postos-ultima-anp"></div>
+          <p class="aviso-diario">✅ Esta lista é <strong>conferida todo dia</strong>. Quando a ANP publicar uma pesquisa nova, os preços são trocados aqui no mesmo dia. Amanhã, a data acima já muda sozinha.</p>
+        </div>
         <div class="cartao guia-cartao">
           <h2>✏️ Como atualizar o preço todo dia</h2>
           <ol class="guia-passos">
@@ -1497,7 +1525,23 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
             container.appendChild(el);
           });
         }
+        function desenharAtualizacaoDiaria() {
+          /* data de hoje pelo relógio do aparelho: 18/12 hoje, 19/12 amanhã */
+          var hoje = new Date();
+          $('postos-hoje').textContent = 'Hoje é ' + hoje.toLocaleDateString('pt-BR', {
+            day: '2-digit', month: '2-digit', year: 'numeric'
+          });
+          $('postos-hoje-semana').textContent = hoje.toLocaleDateString('pt-BR', { weekday: 'long' });
+          var ultimaColeta = null;
+          POSTOS_ANP.forEach(function (p) {
+            if (p.atualizado && (!ultimaColeta || p.atualizado > ultimaColeta)) ultimaColeta = p.atualizado;
+          });
+          $('postos-ultima-anp').innerHTML = ultimaColeta
+            ? '🏛️ Última pesquisa da ANP nesta lista: coleta mais recente em <strong class="num">' + dataCurta(ultimaColeta) + '</strong>'
+            : '🏛️ Última pesquisa da ANP nesta lista: ainda sem coleta com preço.';
+        }
         function desenharPostos() {
+          desenharAtualizacaoDiaria();
           $('ordenar-gasolina').className = ordenarPor === 'gasolina' ? 'ativa-gasolina' : '';
           $('ordenar-alcool').className = ordenarPor === 'alcool' ? 'ativa-alcool' : '';
 
@@ -1564,6 +1608,7 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
             b.classList.toggle('ativa', b.getAttribute('data-aba') === nome);
           });
           desenharMesBar();
+          if (nome === 'postos') desenharAtualizacaoDiaria();
           window.scrollTo(0, 0);
         }
         document.querySelectorAll('nav.abas button').forEach(function (b) {
@@ -1948,11 +1993,23 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
         }
 
         /* ---------------- início ---------------- */
-        var hojeTexto = new Date().toLocaleDateString('pt-BR', {
-          weekday: 'long', day: 'numeric', month: 'long'
-        });
-        $('hoje-texto').textContent = hojeTexto.charAt(0).toUpperCase() + hojeTexto.slice(1);
+        function atualizarDataTopo() {
+          var hojeTexto = new Date().toLocaleDateString('pt-BR', {
+            weekday: 'long', day: 'numeric', month: 'long'
+          });
+          $('hoje-texto').textContent = hojeTexto.charAt(0).toUpperCase() + hojeTexto.slice(1);
+        }
+        atualizarDataTopo();
         desenhar();
+        /* se o aplicativo ficar aberto virando o dia, a data troca sozinha */
+        var diaMostrado = hojeISO();
+        setInterval(function () {
+          if (hojeISO() !== diaMostrado) {
+            diaMostrado = hojeISO();
+            atualizarDataTopo();
+            desenharPostos();
+          }
+        }, 60000);
       })();
     </script>
   </body>
