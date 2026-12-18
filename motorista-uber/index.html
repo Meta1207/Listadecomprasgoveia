@@ -1689,11 +1689,17 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
            em português. Não repete para a mesma região sem mudança. O som só
            é liberado depois de um toque do motorista (botão de localização ou
            o liga/desliga), como o celular exige. Com o aplicativo totalmente
-           fechado a página não acompanha o GPS nem toca: o aviso funciona com
-           o aplicativo aberto, mesmo em outra aba dele. */
+           fechado a página não acompanha o GPS nem toca. Se ele ficar aberto
+           atrás do Uber, o navegador pausa o GPS e o som da página escondida:
+           um aviso que surgir escondido fica pendente e, ao voltar para cá
+           (visibilitychange), a localização é relida na hora e o aviso toca
+           se a região ou o posto mais barato tiver mudado. Em tela dividida,
+           com Uber e Motorista lado a lado, a página continua visível e o
+           aviso toca sem sair do Uber. */
         var avisoSonoro = estado.avisoSonoro !== false;
         var audioCtx = null;
         var ultimoAvisoChave = null;
+        var avisoPendenteChave = null;
         var locAlertaTimer = null;
         function desbloquearAudio() {
           try {
@@ -1743,6 +1749,8 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
           if (!avisoSonoro || !regiao || !posto) return;
           var chave = regiao.id + '|' + posto.nome + '|' + posto.gasolina + '|' + posto.alcool;
           if (!forcar && chave === ultimoAvisoChave) return;
+          if (document.hidden) { avisoPendenteChave = chave; return; }
+          avisoPendenteChave = null;
           ultimoAvisoChave = chave;
           var caixa = $('localizacao-cartao');
           if (caixa) {
@@ -1778,7 +1786,7 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
         function botaoSomHTML() {
           return '<div class="loc-som">' +
             '<p>' + (avisoSonoro
-              ? '🔔 <strong>Aviso sonoro ligado:</strong> ao entrar numa região nova, o celular toca, vibra e fala o posto mais barato e o preço. Funciona com o aplicativo aberto (pode ficar em outra aba dele); com o aplicativo totalmente fechado, o celular não deixa a página acompanhar o GPS.'
+              ? '🔔 <strong>Aviso sonoro ligado:</strong> ao entrar numa região nova, o celular toca, vibra e fala o posto mais barato e o preço. Se você estiver no Uber por cima, ao voltar para cá ele confere onde você está e avisa na hora se a região ou o mais barato mudou; em tela dividida (Uber e Motorista lado a lado), o aviso toca sem sair do Uber.'
               : '🔕 <strong>Aviso sonoro desligado.</strong> Ligue para o celular tocar, vibrar e falar o posto mais barato ao entrar numa região nova.') + '</p>' +
             '<button class="btn ' + (avisoSonoro ? 'btn-fantasma' : 'btn-verde') + '" id="btn-aviso-som" aria-pressed="' + avisoSonoro + '">' +
               (avisoSonoro ? '🔕 Desligar aviso sonoro' : '🔔 Ligar aviso sonoro') + '</button>' +
@@ -1871,7 +1879,14 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
             locPosto.nome !== resultado.posto.nome ||
             locPosto.gasolina !== resultado.posto.gasolina ||
             locPosto.alcool !== resultado.posto.alcool);
-          if (jaDetectado && !mudou && !postoMudou && !locForcarFiltro) return;
+          if (jaDetectado && !mudou && !postoMudou && !locForcarFiltro) {
+            /* a mudança já tinha sido detectada com a página escondida
+               atrás do Uber: o aviso ficou pendente e toca agora */
+            if (avisoPendenteChave && avisoPendenteChave !== ultimoAvisoChave) {
+              anunciarPosto(regiao, resultado.posto, true);
+            }
+            return;
+          }
           locRegiao = regiao;
           locPosto = resultado.posto;
           locUsouCidade = resultado.usouCidade;
@@ -1894,7 +1909,14 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
           locForcarFiltro = false;
         }
         function aoErrarLocalizacao(erro) {
-          if (locEstado === 'detectado') return; /* já sabe onde está: mantém o cartão */
+          if (locEstado === 'detectado') {
+            /* já sabe onde está: mantém o cartão, mas um aviso que ficou
+               pendente atrás do Uber ainda toca ao voltar */
+            if (avisoPendenteChave && avisoPendenteChave !== ultimoAvisoChave && locRegiao && locPosto) {
+              anunciarPosto(locRegiao, locPosto, true);
+            }
+            return;
+          }
           if (locWatchId !== null && navigator.geolocation) {
             navigator.geolocation.clearWatch(locWatchId);
             locWatchId = null;
@@ -1910,7 +1932,7 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
           }
           desenharLocalizacao();
         }
-        function iniciarLocalizacao(forcar) {
+        function iniciarLocalizacao(forcar, fresco) {
           if (!navigator.geolocation) {
             locEstado = 'erro';
             locErroMsg = 'Este navegador não tem localização.';
@@ -1926,9 +1948,20 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
           locWatchId = navigator.geolocation.watchPosition(aoLocalizar, aoErrarLocalizacao, {
             enableHighAccuracy: false,
             timeout: 15000,
-            maximumAge: 60000
+            maximumAge: fresco ? 0 : 60000
           });
         }
+        /* Voltou do Uber para o Motorista: o navegador pausou o GPS e o som
+           enquanto a página estava escondida, então força uma leitura nova
+           da localização (maximumAge 0, sem usar posição velha). Se a região
+           ou o posto mais barato mudou nesse tempo, aoLocalizar dispara o
+           aviso sonoro e falado na hora; se nada mudou, não repete. */
+        document.addEventListener('visibilitychange', function () {
+          if (document.visibilityState !== 'visible') return;
+          if (locWatchId === null && locEstado !== 'detectado') return;
+          desbloquearAudio();
+          iniciarLocalizacao(false, true);
+        });
         desenharLocalizacao();
 
         /* ---------------- abas ---------------- */
