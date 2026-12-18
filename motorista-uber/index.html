@@ -323,27 +323,74 @@
         position: fixed; left: 50%; transform: translateX(-50%); bottom: 0;
         width: 100%; max-width: 560px; z-index: 30;
         background: rgba(255,255,255,.96); border-top: 2px solid var(--purple-soft);
-        display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
+        display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px;
         padding: 6px 8px calc(6px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
       }
       nav.abas button {
         background: none; border: 0; padding: 7px 0 5px; min-height: 58px; border-radius: 16px;
         display: flex; flex-direction: column; align-items: center; gap: 2px;
-        font-size: 12.5px; font-weight: 700; color: var(--muted);
+        font-size: 12px; font-weight: 700; color: var(--muted);
       }
       nav.abas button svg { width: 25px; height: 25px; }
       nav.abas button:nth-child(1) { color: var(--green-dark); }
       nav.abas button:nth-child(2) { color: #1859b8; }
       nav.abas button:nth-child(3) { color: var(--pink-dark); }
       nav.abas button:nth-child(4) { color: var(--amber-strong); }
+      nav.abas button:nth-child(5) { color: var(--orange-dark); }
       nav.abas button.ativa { font-weight: 900; }
       nav.abas button:nth-child(1).ativa { background: var(--green-soft); }
       nav.abas button:nth-child(2).ativa { background: var(--blue-soft); }
       nav.abas button:nth-child(3).ativa { background: var(--pink-soft); }
       nav.abas button:nth-child(4).ativa { background: var(--amber-soft); }
+      nav.abas button:nth-child(5).ativa { background: var(--orange-soft); }
 
       section.aba { display: none; }
       section.aba.ativa { display: block; }
+
+      /* ---------- postos ---------- */
+      .ordenar-postos {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
+        background: var(--card); border: 2px solid var(--orange-soft); border-radius: 999px;
+        padding: 4px; box-shadow: var(--shadow); margin-bottom: 14px;
+      }
+      .ordenar-postos button {
+        border: 0; border-radius: 999px; background: none; min-height: 46px;
+        font-weight: 800; font-size: 15px; color: var(--muted);
+      }
+      .ordenar-postos button.ativa-gasolina { background: linear-gradient(135deg, #ffb020, #ff7a18); color: #fff; box-shadow: 0 4px 12px rgba(249, 115, 22, .35); }
+      .ordenar-postos button.ativa-alcool { background: linear-gradient(135deg, #17c46c, #0d9488); color: #fff; box-shadow: 0 4px 12px rgba(13, 148, 136, .35); }
+      .postos-resumo { margin-bottom: 14px; }
+      .postos-veredito {
+        background: linear-gradient(135deg, #eafff2, var(--green-soft)); border: 2px solid #8fe3b6;
+        border-radius: var(--radius); padding: 12px 16px; font-size: 14.5px; font-weight: 700;
+        color: var(--green-dark); box-shadow: var(--shadow); margin-bottom: 14px; text-align: center;
+      }
+      .posto-item { align-items: stretch; }
+      .posto-item .titulo { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.35; }
+      .posto-item.mais-barato {
+        border: 2px solid var(--green);
+        background: linear-gradient(160deg, #ffffff, var(--green-soft));
+      }
+      .posto-posicao {
+        flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%; align-self: center;
+        display: grid; place-items: center; font-weight: 900; font-size: 14px;
+        background: var(--purple-soft); color: var(--purple);
+      }
+      .posto-item.mais-barato .posto-posicao { background: linear-gradient(135deg, #17c46c, #0d9488); color: #fff; }
+      .selo-barato {
+        display: inline-block; font-size: 11px; font-weight: 900; padding: 2px 9px; margin-left: 6px;
+        border-radius: 999px; background: linear-gradient(135deg, #17c46c, #0d9488); color: #fff; vertical-align: 2px;
+        white-space: nowrap;
+      }
+      .posto-precos { flex: 0 0 auto; display: flex; flex-direction: column; gap: 6px; justify-content: center; }
+      .preco-pilula {
+        font-size: 13px; font-weight: 800; padding: 5px 11px; border-radius: 999px;
+        text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums;
+      }
+      .preco-gasolina { background: var(--orange-soft); color: var(--orange-dark); }
+      .preco-alcool { background: var(--teal-soft); color: #0a6e64; }
+      .preco-pilula.sem-preco { background: var(--card-2); color: var(--muted); font-weight: 600; }
+      .preco-pilula.destaque { outline: 2px solid currentColor; font-size: 14.5px; }
 
       /* ---------- folhas (modais) ---------- */
       .fundo {
@@ -478,6 +525,18 @@
         <button class="btn btn-amarelo btn-grande" id="btn-nova-troca" style="margin-bottom:16px">+ Registrar troca de pneus</button>
         <div id="historico-pneus"></div>
       </section>
+
+      <!-- ============ POSTOS ============ -->
+      <section class="aba" id="aba-postos">
+        <button class="btn btn-amarelo btn-grande" id="btn-novo-posto" style="margin-bottom:14px">+ Adicionar posto</button>
+        <div class="ordenar-postos" role="group" aria-label="Ordenar postos pelo preço">
+          <button id="ordenar-gasolina" class="ativa-gasolina">⛽ Gasolina</button>
+          <button id="ordenar-alcool">🌽 Álcool</button>
+        </div>
+        <div id="postos-resumo"></div>
+        <div id="lista-postos"></div>
+        <p class="dica" id="dica-postos">Do mais barato para o mais caro. Toque em um posto para atualizar os preços.</p>
+      </section>
     </div>
 
     <!-- ============ ABAS ============ -->
@@ -497,6 +556,10 @@
       <button data-aba="pneus">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.2"/><path d="M12 3v5.8M12 15.2V21M3 12h5.8M15.2 12H21M5.6 5.6l4.1 4.1M14.3 14.3l4.1 4.1M18.4 5.6l-4.1 4.1M9.7 14.3l-4.1 4.1"/></svg>
         Pneus
+      </button>
+      <button data-aba="postos">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v15"/><path d="M3 21h14"/><path d="M15 9h2a2 2 0 0 1 2 2v5a2 2 0 0 0 4 0V9.8a2 2 0 0 0-.6-1.4L20 6"/><rect x="8" y="7" width="4" height="4" rx=".8"/></svg>
+        Postos
       </button>
     </nav>
 
@@ -624,6 +687,47 @@
       </div>
     </div>
 
+    <!-- ============ FOLHA: POSTO ============ -->
+    <div class="fundo" id="fundo-posto">
+      <div class="folha" role="dialog" aria-modal="true" aria-labelledby="titulo-posto">
+        <h2 id="titulo-posto">Adicionar posto</h2>
+        <p class="subtitulo">Lance o preço do litro que está na placa do posto. Pode deixar um dos dois em branco.</p>
+        <div class="erro" id="erro-posto"></div>
+        <form id="form-posto">
+          <div class="campo">
+            <label for="posto-nome">Nome do posto</label>
+            <input id="posto-nome" type="text" placeholder="Ex.: Posto do Centro" />
+          </div>
+          <div class="campo">
+            <label for="posto-local">Bairro / onde fica</label>
+            <input id="posto-local" type="text" placeholder="Ex.: Eldorado — perto da praça" />
+          </div>
+          <div class="dois-campos">
+            <div class="campo">
+              <label for="posto-gasolina">⛽ Gasolina (R$/litro)</label>
+              <input id="posto-gasolina" type="text" inputmode="decimal" placeholder="Ex.: 5,89" />
+            </div>
+            <div class="campo">
+              <label for="posto-alcool">🌽 Álcool (R$/litro)</label>
+              <input id="posto-alcool" type="text" inputmode="decimal" placeholder="Ex.: 3,99" />
+            </div>
+          </div>
+          <div class="campo">
+            <label for="posto-data">Preço visto em</label>
+            <input id="posto-data" type="date" required />
+            <div class="ajuda">Assim você sabe se o preço ainda está fresquinho ou já venceu.</div>
+          </div>
+          <div class="acoes">
+            <button type="submit" class="btn btn-amarelo btn-grande">Salvar posto</button>
+            <div class="acoes-linha">
+              <button type="button" class="btn btn-fantasma" data-fechar="fundo-posto">Cancelar</button>
+              <button type="button" class="btn btn-perigo" id="btn-excluir-posto" hidden>Excluir posto</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
     <!-- ============ FOLHA: QR CODE ============ -->
     <div class="fundo" id="fundo-qr">
       <div class="folha" role="dialog" aria-modal="true" aria-labelledby="titulo-qr">
@@ -711,6 +815,13 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
         }
 
         /* ---------------- dados ---------------- */
+        function postosExemplo() {
+          return [
+            { id: novoId(), nome: 'Posto Exemplo 1', local: 'Centro', gasolina: 5.89, alcool: 4.19, atualizado: hojeISO() },
+            { id: novoId(), nome: 'Posto Exemplo 2', local: 'Avenida principal', gasolina: 5.79, alcool: 4.09, atualizado: hojeISO() },
+            { id: novoId(), nome: 'Posto Exemplo 3', local: 'Saída da cidade', gasolina: 5.99, alcool: 3.89, atualizado: hojeISO() }
+          ];
+        }
         function dadosExemplo() {
           var hoje = new Date();
           function isoDiasAtras(n) {
@@ -755,7 +866,8 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
             trocas: [
               { id: trocaId, data: dataTroca, kmTroca: 84500, valor: 1400, vidaUtil: 40000 }
             ],
-            kmAtual: 119700
+            kmAtual: 119700,
+            postos: postosExemplo()
           };
         }
 
@@ -766,6 +878,10 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
         } catch (e) { estado = null; }
         if (!estado || !Array.isArray(estado.dias)) {
           estado = dadosExemplo();
+          salvar();
+        }
+        if (!Array.isArray(estado.postos)) {
+          estado.postos = estado.exemplo ? postosExemplo() : [];
           salvar();
         }
         function salvar() {
@@ -823,6 +939,7 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
           desenharDias();
           desenharCarro();
           desenharPneus();
+          desenharPostos();
         }
 
         function desenharMesBar() {
@@ -832,7 +949,7 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
           $('mes-nome').textContent = nome;
           var ehMesAtual = mesSel.ano === agora.getFullYear() && mesSel.mes === agora.getMonth();
           $('mes-seguinte').disabled = ehMesAtual;
-          $('mes-bar').classList.toggle('oculta', abaAtual === 'pneus');
+          $('mes-bar').classList.toggle('oculta', abaAtual === 'pneus' || abaAtual === 'postos');
         }
 
         function desenharResumo() {
@@ -1079,10 +1196,88 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
           }
         }
 
+        /* ---------------- postos ---------------- */
+        var ordenarPor = 'gasolina';
+        function precoFmt(v) {
+          return 'R$ ' + v.toFixed(3).replace('.', ',');
+        }
+        function maisBarato(campo) {
+          var melhor = null;
+          estado.postos.forEach(function (p) {
+            if (p[campo] > 0 && (!melhor || p[campo] < melhor[campo])) melhor = p;
+          });
+          return melhor;
+        }
+        function desenharPostos() {
+          $('ordenar-gasolina').className = ordenarPor === 'gasolina' ? 'ativa-gasolina' : '';
+          $('ordenar-alcool').className = ordenarPor === 'alcool' ? 'ativa-alcool' : '';
+
+          var resumo = $('postos-resumo');
+          var lista = $('lista-postos');
+          lista.innerHTML = '';
+          $('dica-postos').hidden = !estado.postos.length;
+
+          if (!estado.postos.length) {
+            resumo.innerHTML = '';
+            lista.innerHTML = '<div class="vazio"><span class="icone">⛽</span>Nenhum posto cadastrado ainda.<br>Cadastre os postos da sua cidade com o preço da gasolina e do álcool, e o aplicativo mostra qual está mais barato.</div>';
+            return;
+          }
+
+          var baratoGas = maisBarato('gasolina');
+          var baratoAlc = maisBarato('alcool');
+          var htmlResumo = '<div class="grade postos-resumo">' +
+            '<div class="mini mini-laranja"><div class="rotulo">⛽ Gasolina mais barata</div><div class="valor num">' +
+              (baratoGas ? precoFmt(baratoGas.gasolina) : '—') + '</div>' +
+              (baratoGas ? '<div style="font-size:13px;font-weight:700;color:var(--orange-dark)">' + escapar(baratoGas.nome) + '</div>' : '') + '</div>' +
+            '<div class="mini mini-teal"><div class="rotulo">🌽 Álcool mais barato</div><div class="valor num">' +
+              (baratoAlc ? precoFmt(baratoAlc.alcool) : '—') + '</div>' +
+              (baratoAlc ? '<div style="font-size:13px;font-weight:700;color:#0a6e64">' + escapar(baratoAlc.nome) + '</div>' : '') + '</div>' +
+            '</div>';
+          if (baratoGas && baratoAlc) {
+            var pct = Math.round(baratoAlc.alcool / baratoGas.gasolina * 100);
+            htmlResumo += '<div class="postos-veredito">' + (pct <= 70
+              ? '🌽 O álcool compensa: está a ' + pct + '% do preço da gasolina (vale a pena até 70%).'
+              : '⛽ A gasolina compensa: o álcool está a ' + pct + '% do preço dela (só vale a pena até 70%).') + '</div>';
+          }
+          resumo.innerHTML = htmlResumo;
+
+          var campo = ordenarPor;
+          var ordenados = estado.postos.slice().sort(function (a, b) {
+            var pa = a[campo] > 0 ? a[campo] : Infinity;
+            var pb = b[campo] > 0 ? b[campo] : Infinity;
+            if (pa !== pb) return pa - pb;
+            return a.nome < b.nome ? -1 : 1;
+          });
+          var menorPreco = ordenados.length && ordenados[0][campo] > 0 ? ordenados[0][campo] : null;
+          ordenados.forEach(function (posto, i) {
+            var ehBarato = menorPreco !== null && posto[campo] === menorPreco;
+            var btn = document.createElement('button');
+            btn.className = 'item posto-item' + (ehBarato ? ' mais-barato' : '');
+            function pilula(rotulo, valor, classe, campoPilula) {
+              if (!(valor > 0)) return '<span class="preco-pilula sem-preco">' + rotulo + ' —</span>';
+              return '<span class="preco-pilula ' + classe + (campo === campoPilula ? ' destaque' : '') + '">' + rotulo + ' ' + precoFmt(valor) + '</span>';
+            }
+            btn.innerHTML =
+              '<span class="posto-posicao num">' + (i + 1) + 'º</span>' +
+              '<div class="principal">' +
+                '<div class="titulo">' + escapar(posto.nome) + (ehBarato ? '<span class="selo-barato">★ MAIS BARATO</span>' : '') + '</div>' +
+                '<div class="sub">' + (posto.local ? escapar(posto.local) + '<br>' : '') + 'Preço visto em ' + dataCurta(posto.atualizado) + '</div>' +
+              '</div>' +
+              '<div class="posto-precos">' +
+                pilula('⛽', posto.gasolina, 'preco-gasolina', 'gasolina') +
+                pilula('🌽', posto.alcool, 'preco-alcool', 'alcool') +
+              '</div>';
+            btn.addEventListener('click', function () { abrirPosto(posto); });
+            lista.appendChild(btn);
+          });
+        }
+        $('ordenar-gasolina').addEventListener('click', function () { ordenarPor = 'gasolina'; desenharPostos(); });
+        $('ordenar-alcool').addEventListener('click', function () { ordenarPor = 'alcool'; desenharPostos(); });
+
         /* ---------------- abas ---------------- */
         function trocarAba(nome) {
           abaAtual = nome;
-          ['resumo', 'dias', 'carro', 'pneus'].forEach(function (a) {
+          ['resumo', 'dias', 'carro', 'pneus', 'postos'].forEach(function (a) {
             $('aba-' + a).classList.toggle('ativa', a === nome);
           });
           document.querySelectorAll('nav.abas button').forEach(function (b) {
@@ -1337,10 +1532,10 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
         $('btn-comecar-zero').addEventListener('click', function () {
           pedirConfirmacao(
             'Começar do zero?',
-            'Todos os dados de exemplo serão apagados: dias, gastos do carro, troca de pneus e quilometragem. Aí você lança só os seus números de verdade.',
+            'Todos os dados de exemplo serão apagados: dias, gastos do carro, troca de pneus, quilometragem e postos. Aí você lança só os seus números de verdade.',
             'Sim, apagar tudo',
             function () {
-              estado = { exemplo: false, dias: [], gastos: [], trocas: [], kmAtual: null };
+              estado = { exemplo: false, dias: [], gastos: [], trocas: [], kmAtual: null, postos: [] };
               diaGraficoSel = null;
               salvar();
               desenhar();
@@ -1352,6 +1547,60 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
           estado.exemplo = false;
           salvar();
           desenhar();
+        });
+
+        /* ---------------- posto: abrir / salvar / excluir ---------------- */
+        var editandoPostoId = null;
+        function abrirPosto(posto) {
+          editandoPostoId = posto ? posto.id : null;
+          $('titulo-posto').textContent = posto ? 'Editar posto' : 'Adicionar posto';
+          mostrarErro('erro-posto', '');
+          $('posto-nome').value = posto ? posto.nome : '';
+          $('posto-local').value = posto ? (posto.local || '') : '';
+          $('posto-gasolina').value = posto && posto.gasolina > 0 ? posto.gasolina.toFixed(3).replace('.', ',') : '';
+          $('posto-alcool').value = posto && posto.alcool > 0 ? posto.alcool.toFixed(3).replace('.', ',') : '';
+          $('posto-data').value = posto ? posto.atualizado : hojeISO();
+          $('btn-excluir-posto').hidden = !posto;
+          abrirFolha('fundo-posto');
+        }
+        $('btn-novo-posto').addEventListener('click', function () { abrirPosto(null); });
+        $('form-posto').addEventListener('submit', function (ev) {
+          ev.preventDefault();
+          var nome = $('posto-nome').value.trim();
+          var local = $('posto-local').value.trim();
+          var gasolina = parseNum($('posto-gasolina').value);
+          var alcool = parseNum($('posto-alcool').value);
+          var data = $('posto-data').value;
+          if (!nome) return mostrarErro('erro-posto', 'Escreva o nome do posto. Ex.: Posto do Centro');
+          if (isNaN(gasolina)) gasolina = null;
+          if (isNaN(alcool)) alcool = null;
+          if (gasolina === null && alcool === null) return mostrarErro('erro-posto', 'Lance pelo menos um preço: o da gasolina ou o do álcool. Ex.: 5,89');
+          if ((gasolina !== null && (gasolina <= 0 || gasolina > 30)) || (alcool !== null && (alcool <= 0 || alcool > 30))) {
+            return mostrarErro('erro-posto', 'Confira o preço: é o valor de 1 litro, como está na placa. Ex.: 5,89');
+          }
+          if (!data) return mostrarErro('erro-posto', 'Escolha o dia em que você viu esse preço.');
+          if (editandoPostoId) {
+            estado.postos.forEach(function (p) {
+              if (p.id === editandoPostoId) { p.nome = nome; p.local = local; p.gasolina = gasolina; p.alcool = alcool; p.atualizado = data; }
+            });
+            toast('Posto atualizado ✔');
+          } else {
+            estado.postos.push({ id: novoId(), nome: nome, local: local, gasolina: gasolina, alcool: alcool, atualizado: data });
+            toast('Posto adicionado ✔');
+          }
+          salvar();
+          fecharFolha('fundo-posto');
+          desenhar();
+        });
+        $('btn-excluir-posto').addEventListener('click', function () {
+          var id = editandoPostoId;
+          pedirConfirmacao('Excluir este posto?', 'Ele sai da lista de postos. Não dá para desfazer.', 'Sim, excluir', function () {
+            estado.postos = estado.postos.filter(function (p) { return p.id !== id; });
+            salvar();
+            fecharFolha('fundo-posto');
+            desenhar();
+            toast('Posto excluído');
+          });
         });
 
         /* ---------------- QR Code ---------------- */
