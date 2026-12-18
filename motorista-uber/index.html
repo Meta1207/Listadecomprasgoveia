@@ -474,6 +474,15 @@
       .loc-nota { font-size: 13.5px; color: var(--muted); margin: 0 0 14px; }
       .loc-acoes { display: flex; gap: 10px; flex-wrap: wrap; }
       .loc-acoes .btn { flex: 1 1 180px; }
+      .loc-som { margin-top: 14px; background: rgba(255,255,255,.72); border: 2px solid #8fe3b6; border-radius: 14px; padding: 12px 14px; }
+      .loc-som p { margin: 0 0 10px; font-size: 13.5px; }
+      .loc-som .btn { width: 100%; }
+      .localizacao-cartao.loc-alerta { animation: loc-pulsa 1.2s ease 2; }
+      @keyframes loc-pulsa {
+        0%, 100% { box-shadow: var(--shadow); }
+        50% { box-shadow: 0 0 0 6px rgba(23, 196, 108, .45), 0 10px 28px rgba(14, 159, 90, .4); }
+      }
+      @media (prefers-reduced-motion: reduce) { .localizacao-cartao.loc-alerta { animation: none; } }
 
       /* ---------- folhas (modais) ---------- */
       .fundo {
@@ -1674,6 +1683,107 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
           var daCidade = POSTOS_ANP.filter(function (p) { return idsCidade.indexOf(p.regiao) >= 0; });
           return { posto: maisBaratoEm(daCidade, 'gasolina'), usouCidade: true };
         }
+        /* ---------------- aviso sonoro do posto mais barato ----------------
+           Quando o GPS detecta uma região nova (ou o posto mais barato da
+           região atual muda), toca um alerta, vibra e fala o posto e o preço
+           em português. Não repete para a mesma região sem mudança. O som só
+           é liberado depois de um toque do motorista (botão de localização ou
+           o liga/desliga), como o celular exige. Com o aplicativo totalmente
+           fechado a página não acompanha o GPS nem toca: o aviso funciona com
+           o aplicativo aberto, mesmo em outra aba dele. */
+        var avisoSonoro = estado.avisoSonoro !== false;
+        var audioCtx = null;
+        var ultimoAvisoChave = null;
+        var locAlertaTimer = null;
+        function desbloquearAudio() {
+          try {
+            var AC = window.AudioContext || window.webkitAudioContext;
+            if (AC) {
+              if (!audioCtx) audioCtx = new AC();
+              if (audioCtx.state === 'suspended') audioCtx.resume();
+            }
+          } catch (e) { /* sem áudio neste aparelho */ }
+        }
+        function tocarAlerta() {
+          desbloquearAudio();
+          if (!audioCtx) return;
+          try {
+            var agoraCtx = audioCtx.currentTime;
+            [[880, 0], [1174.66, 0.18]].forEach(function (nota) {
+              var osc = audioCtx.createOscillator();
+              var ganho = audioCtx.createGain();
+              osc.type = 'sine';
+              osc.frequency.value = nota[0];
+              ganho.gain.setValueAtTime(0.0001, agoraCtx + nota[1]);
+              ganho.gain.exponentialRampToValueAtTime(0.35, agoraCtx + nota[1] + 0.03);
+              ganho.gain.exponentialRampToValueAtTime(0.0001, agoraCtx + nota[1] + 0.32);
+              osc.connect(ganho);
+              ganho.connect(audioCtx.destination);
+              osc.start(agoraCtx + nota[1]);
+              osc.stop(agoraCtx + nota[1] + 0.36);
+            });
+          } catch (e) { /* sem áudio neste aparelho */ }
+        }
+        function numeroPorExtenso(n) {
+          var unidades = ['zero', 'um', 'dois', 'três', 'quatro', 'cinco', 'seis', 'sete', 'oito', 'nove',
+            'dez', 'onze', 'doze', 'treze', 'catorze', 'quinze', 'dezesseis', 'dezessete', 'dezoito', 'dezenove'];
+          var dezenas = ['', '', 'vinte', 'trinta', 'quarenta', 'cinquenta', 'sessenta', 'setenta', 'oitenta', 'noventa'];
+          if (n < 20) return unidades[n];
+          var d = Math.floor(n / 10), u = n % 10;
+          return dezenas[d] + (u ? ' e ' + unidades[u] : '');
+        }
+        function precoPorExtenso(v) {
+          var centavosTotal = Math.round(v * 100);
+          var reais = Math.floor(centavosTotal / 100);
+          var centavos = centavosTotal % 100;
+          if (!centavos) return numeroPorExtenso(reais) + (reais === 1 ? ' real' : ' reais');
+          return numeroPorExtenso(reais) + ' e ' + numeroPorExtenso(centavos);
+        }
+        function anunciarPosto(regiao, posto, forcar) {
+          if (!avisoSonoro || !regiao || !posto) return;
+          var chave = regiao.id + '|' + posto.nome + '|' + posto.gasolina + '|' + posto.alcool;
+          if (!forcar && chave === ultimoAvisoChave) return;
+          ultimoAvisoChave = chave;
+          var caixa = $('localizacao-cartao');
+          if (caixa) {
+            caixa.classList.remove('loc-alerta');
+            void caixa.offsetWidth;
+            caixa.classList.add('loc-alerta');
+            clearTimeout(locAlertaTimer);
+            locAlertaTimer = setTimeout(function () { caixa.classList.remove('loc-alerta'); }, 2600);
+          }
+          try { if (navigator.vibrate) navigator.vibrate([200, 100, 200]); } catch (e) { /* sem vibração */ }
+          tocarAlerta();
+          var frase = 'Você está ' + regiao.onde + '. Posto mais barato: ' + posto.nome;
+          if (posto.gasolina > 0) frase += ', gasolina ' + precoPorExtenso(posto.gasolina);
+          if (posto.alcool > 0) frase += ', álcool ' + precoPorExtenso(posto.alcool);
+          frase += '.';
+          try {
+            if ('speechSynthesis' in window) {
+              window.speechSynthesis.cancel();
+              var fala = new SpeechSynthesisUtterance(frase);
+              fala.lang = 'pt-BR';
+              fala.rate = 0.95;
+              var vozes = window.speechSynthesis.getVoices() || [];
+              for (var i = 0; i < vozes.length; i++) {
+                if (/^pt[-_]BR/i.test(vozes[i].lang)) { fala.voice = vozes[i]; break; }
+              }
+              /* espera o alerta tocar antes de falar */
+              setTimeout(function () {
+                try { window.speechSynthesis.speak(fala); } catch (e) { /* sem voz neste aparelho */ }
+              }, 480);
+            }
+          } catch (e) { /* sem voz neste aparelho */ }
+        }
+        function botaoSomHTML() {
+          return '<div class="loc-som">' +
+            '<p>' + (avisoSonoro
+              ? '🔔 <strong>Aviso sonoro ligado:</strong> ao entrar numa região nova, o celular toca, vibra e fala o posto mais barato e o preço. Funciona com o aplicativo aberto (pode ficar em outra aba dele); com o aplicativo totalmente fechado, o celular não deixa a página acompanhar o GPS.'
+              : '🔕 <strong>Aviso sonoro desligado.</strong> Ligue para o celular tocar, vibrar e falar o posto mais barato ao entrar numa região nova.') + '</p>' +
+            '<button class="btn ' + (avisoSonoro ? 'btn-fantasma' : 'btn-verde') + '" id="btn-aviso-som" aria-pressed="' + avisoSonoro + '">' +
+              (avisoSonoro ? '🔕 Desligar aviso sonoro' : '🔔 Ligar aviso sonoro') + '</button>' +
+            '</div>';
+        }
         function desenharLocalizacao() {
           var caixa = $('localizacao-cartao');
           if (locEstado === 'detectado' && locRegiao && locPosto) {
@@ -1702,7 +1812,7 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
               '<div class="loc-acoes">' +
                 '<button class="btn btn-verde" id="btn-loc-lista">Ver os postos daí na lista</button>' +
                 '<button class="btn btn-fantasma" id="btn-localizacao">📍 Verificar de novo</button>' +
-              '</div>';
+              '</div>' + botaoSomHTML();
             $('btn-loc-lista').addEventListener('click', function () {
               $('lista-anp').scrollIntoView({ behavior: 'smooth', block: 'start' });
             });
@@ -1710,21 +1820,46 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
             caixa.innerHTML =
               '<h2>📍 Posto mais barato onde você está</h2>' +
               '<p>Procurando a sua localização… Se o celular pedir permissão, toque em <strong>Permitir</strong>.</p>' +
-              '<button class="btn btn-azul btn-grande" id="btn-localizacao" disabled>Procurando…</button>';
+              '<button class="btn btn-azul btn-grande" id="btn-localizacao" disabled>Procurando…</button>' + botaoSomHTML();
           } else if (locEstado === 'erro') {
             caixa.innerHTML =
               '<h2>📍 Não consegui ver onde você está</h2>' +
               '<p>' + escapar(locErroMsg) + ' A lista de postos continua normal aqui embaixo: é só escolher a região nos botões (Contagem, Betim, Belo Horizonte…).</p>' +
-              '<button class="btn btn-azul btn-grande" id="btn-localizacao">📍 Tentar de novo</button>';
+              '<button class="btn btn-azul btn-grande" id="btn-localizacao">📍 Tentar de novo</button>' + botaoSomHTML();
           } else {
             caixa.innerHTML =
               '<h2>📍 Posto mais barato onde você está</h2>' +
               '<p>Toque no botão e autorize a localização: o aplicativo reconhece se você está em <strong>Contagem, no Eldorado, no Barreiro, em Betim ou em Belo Horizonte</strong> e mostra aqui o posto com a gasolina mais barata daí, já com a lista filtrada naquela região. Mudou de cidade, o cartão troca sozinho.</p>' +
-              '<button class="btn btn-azul btn-grande" id="btn-localizacao">📍 Usar minha localização</button>';
+              '<button class="btn btn-azul btn-grande" id="btn-localizacao">📍 Usar minha localização</button>' + botaoSomHTML();
           }
           var btn = $('btn-localizacao');
           if (btn && !btn.disabled) {
-            btn.addEventListener('click', function () { iniciarLocalizacao(true); });
+            btn.addEventListener('click', function () {
+              desbloquearAudio(); /* o toque libera o som e a voz */
+              iniciarLocalizacao(true);
+            });
+          }
+          var btnSom = $('btn-aviso-som');
+          if (btnSom) {
+            btnSom.addEventListener('click', function () {
+              avisoSonoro = !avisoSonoro;
+              estado.avisoSonoro = avisoSonoro;
+              salvar();
+              if (avisoSonoro) {
+                desbloquearAudio();
+                desenharLocalizacao();
+                if (locEstado === 'detectado' && locRegiao && locPosto) {
+                  anunciarPosto(locRegiao, locPosto, true);
+                } else {
+                  tocarAlerta();
+                  toast('🔔 Aviso sonoro ligado');
+                }
+              } else {
+                try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) { /* sem voz */ }
+                desenharLocalizacao();
+                toast('🔕 Aviso sonoro desligado');
+              }
+            });
           }
         }
         function aoLocalizar(pos) {
@@ -1732,7 +1867,11 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
           var resultado = postoMaisBaratoDaRegiao(regiao);
           var jaDetectado = locEstado === 'detectado';
           var mudou = !locRegiao || locRegiao.id !== regiao.id;
-          if (jaDetectado && !mudou && !locForcarFiltro) return;
+          var postoMudou = !!resultado.posto && (!locPosto ||
+            locPosto.nome !== resultado.posto.nome ||
+            locPosto.gasolina !== resultado.posto.gasolina ||
+            locPosto.alcool !== resultado.posto.alcool);
+          if (jaDetectado && !mudou && !postoMudou && !locForcarFiltro) return;
           locRegiao = regiao;
           locPosto = resultado.posto;
           locUsouCidade = resultado.usouCidade;
@@ -1746,6 +1885,11 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
             if (mudou && jaDetectado) {
               toast('📍 Você está ' + regiao.onde + ' — lista atualizada');
             }
+          }
+          /* avisa só na primeira detecção, em região nova ou se o mais
+             barato mudar; "Verificar de novo" na mesma região não repete */
+          if (!jaDetectado || mudou || postoMudou) {
+            anunciarPosto(regiao, resultado.posto, false);
           }
           locForcarFiltro = false;
         }
