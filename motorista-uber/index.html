@@ -455,6 +455,25 @@
       .atualizacao-diaria .ultima-anp strong { color: #fcd34d; }
       .atualizacao-diaria .aviso-diario { margin: 12px 0 0; font-size: 14px; color: #b9c8cf; }
       .atualizacao-diaria .aviso-diario strong { color: #a7f3d0; }
+      .localizacao-cartao {
+        background: linear-gradient(160deg, #eafff2, #d9f7e6 55%, #dfeeff);
+        border: 2px solid var(--green);
+      }
+      .localizacao-cartao h2 { color: var(--green-dark); font-size: 18px; margin-bottom: 6px; }
+      .localizacao-cartao p { margin: 0 0 14px; font-size: 14.5px; }
+      .localizacao-cartao .btn:disabled { opacity: .65; }
+      .loc-onde { font-size: 15px; font-weight: 900; color: var(--green-dark); }
+      .loc-posto-nome { font-size: 22px; font-weight: 900; line-height: 1.25; margin: 4px 0 2px; }
+      .loc-posto-local { font-size: 14px; color: var(--muted); font-weight: 600; margin-bottom: 12px; }
+      .loc-precos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+      .loc-preco { background: #ffffff; border-radius: 14px; padding: 12px 14px; box-shadow: var(--shadow); }
+      .loc-preco .rotulo { font-size: 12.5px; font-weight: 800; }
+      .loc-preco .valor { font-size: 26px; font-weight: 900; letter-spacing: -.01em; }
+      .loc-preco-gasolina .rotulo, .loc-preco-gasolina .valor { color: var(--orange-dark); }
+      .loc-preco-alcool .rotulo, .loc-preco-alcool .valor { color: #0a6e64; }
+      .loc-nota { font-size: 13.5px; color: var(--muted); margin: 0 0 14px; }
+      .loc-acoes { display: flex; gap: 10px; flex-wrap: wrap; }
+      .loc-acoes .btn { flex: 1 1 180px; }
 
       /* ---------- folhas (modais) ---------- */
       .fundo {
@@ -592,6 +611,7 @@
 
       <!-- ============ POSTOS ============ -->
       <section class="aba" id="aba-postos">
+        <div class="cartao localizacao-cartao" id="localizacao-cartao" aria-live="polite"></div>
         <div class="cartao atualizacao-diaria">
           <div class="rotulo">🔄 Atualização diária dos postos</div>
           <div class="hoje-grande num" id="postos-hoje">Hoje é —</div>
@@ -1597,6 +1617,175 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
           desenharPostos();
           $('lista-anp').scrollIntoView({ behavior: 'smooth', block: 'start' });
         });
+
+        /* ---------------- localização: posto mais barato onde ele está ----------------
+           Com a localização do celular (o motorista autoriza no botão), o
+           aplicativo descobre a região mais próxima entre Contagem, Eldorado,
+           Barreiro, Betim e Belo Horizonte pelas coordenadas de referência de
+           cada uma (sem serviço externo), mostra o posto com a gasolina mais
+           barata daquela região e já deixa a lista filtrada nela. A posição é
+           acompanhada (watchPosition): se ele sair de Contagem e entrar em
+           Betim, o cartão e a lista trocam sozinhos. Se a região não tiver
+           posto com preço na pesquisa, entra o mais barato da cidade dela
+           (Eldorado → Contagem; Barreiro → Belo Horizonte). */
+        var REGIOES_GPS = [
+          { id: 'contagem', onde: 'em Contagem', nome: 'Contagem', cidade: 'contagem', lat: -19.9317, lon: -44.0539 },
+          { id: 'eldorado', onde: 'no Eldorado, em Contagem', nome: 'Eldorado', cidade: 'contagem', lat: -19.9383, lon: -44.0288 },
+          { id: 'barreiro', onde: 'no Barreiro, em Belo Horizonte', nome: 'Barreiro', cidade: 'bh', lat: -19.9771, lon: -44.0188 },
+          { id: 'betim', onde: 'em Betim', nome: 'Betim', cidade: 'betim', lat: -19.9705, lon: -44.1952 },
+          { id: 'bh', onde: 'em Belo Horizonte', nome: 'Belo Horizonte', cidade: 'bh', lat: -19.9202, lon: -43.9406 }
+        ];
+        var CIDADE_REGIOES = {
+          contagem: ['contagem', 'eldorado'],
+          bh: ['bh', 'barreiro'],
+          betim: ['betim']
+        };
+        var CIDADE_NOME = { contagem: 'Contagem', bh: 'Belo Horizonte', betim: 'Betim' };
+        var locEstado = 'inicial'; /* inicial | buscando | detectado | erro */
+        var locRegiao = null;
+        var locPosto = null;
+        var locUsouCidade = false;
+        var locErroMsg = '';
+        var locWatchId = null;
+        var locForcarFiltro = false;
+
+        function distanciaKm(lat1, lon1, lat2, lon2) {
+          var rad = Math.PI / 180;
+          var dLat = (lat2 - lat1) * rad;
+          var dLon = (lon2 - lon1) * rad;
+          var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+            Math.cos(lat1 * rad) * Math.cos(lat2 * rad) *
+            Math.sin(dLon / 2) * Math.sin(dLon / 2);
+          return 6371 * 2 * Math.asin(Math.sqrt(a));
+        }
+        function regiaoMaisProxima(lat, lon) {
+          var melhor = null, menorDist = Infinity;
+          REGIOES_GPS.forEach(function (r) {
+            var d = distanciaKm(lat, lon, r.lat, r.lon);
+            if (d < menorDist) { menorDist = d; melhor = r; }
+          });
+          return melhor;
+        }
+        function postoMaisBaratoDaRegiao(regiao) {
+          var daRegiao = POSTOS_ANP.filter(function (p) { return p.regiao === regiao.id; });
+          var barato = maisBaratoEm(daRegiao, 'gasolina');
+          if (barato) return { posto: barato, usouCidade: false };
+          var idsCidade = CIDADE_REGIOES[regiao.cidade] || [regiao.id];
+          var daCidade = POSTOS_ANP.filter(function (p) { return idsCidade.indexOf(p.regiao) >= 0; });
+          return { posto: maisBaratoEm(daCidade, 'gasolina'), usouCidade: true };
+        }
+        function desenharLocalizacao() {
+          var caixa = $('localizacao-cartao');
+          if (locEstado === 'detectado' && locRegiao && locPosto) {
+            var idade = locPosto.atualizado ? idadePreco(locPosto.atualizado) : '';
+            caixa.innerHTML =
+              '<div class="loc-onde">📍 Você está ' + escapar(locRegiao.onde) + '</div>' +
+              '<div class="loc-posto-nome">★ Posto mais barato aí: ' + escapar(locPosto.nome) + '</div>' +
+              '<div class="loc-posto-local">' + escapar(locPosto.local || '') + '</div>' +
+              '<div class="loc-precos">' +
+                '<div class="loc-preco loc-preco-gasolina"><div class="rotulo">⛽ GASOLINA</div>' +
+                  '<div class="valor num">' + (locPosto.gasolina > 0 ? precoFmt(locPosto.gasolina) : '—') + '</div></div>' +
+                '<div class="loc-preco loc-preco-alcool"><div class="rotulo">🌽 ÁLCOOL</div>' +
+                  '<div class="valor num">' + (locPosto.alcool > 0 ? precoFmt(locPosto.alcool) : '—') + '</div></div>' +
+              '</div>' +
+              '<p class="loc-nota">' +
+                (locUsouCidade
+                  ? 'A ANP ainda não pesquisou preço de posto ' + (locRegiao.id === 'eldorado' ? 'no Eldorado' : 'no Barreiro') +
+                    ' nas últimas semanas, então este é o mais barato de ' + CIDADE_NOME[locRegiao.cidade] + '. '
+                  : '') +
+                (locPosto.atualizado
+                  ? 'Preço coletado pela ANP em ' + dataCurta(locPosto.atualizado) + idade +
+                    (idade.indexOf('confira') >= 0 ? '. ' : '. Confira na placa. ')
+                  : '') +
+                'A lista aqui embaixo já está filtrada para ' + escapar(locRegiao.nome) +
+                ', do mais barato para o mais caro. Se você mudar de cidade, este cartão troca sozinho.</p>' +
+              '<div class="loc-acoes">' +
+                '<button class="btn btn-verde" id="btn-loc-lista">Ver os postos daí na lista</button>' +
+                '<button class="btn btn-fantasma" id="btn-localizacao">📍 Verificar de novo</button>' +
+              '</div>';
+            $('btn-loc-lista').addEventListener('click', function () {
+              $('lista-anp').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+          } else if (locEstado === 'buscando') {
+            caixa.innerHTML =
+              '<h2>📍 Posto mais barato onde você está</h2>' +
+              '<p>Procurando a sua localização… Se o celular pedir permissão, toque em <strong>Permitir</strong>.</p>' +
+              '<button class="btn btn-azul btn-grande" id="btn-localizacao" disabled>Procurando…</button>';
+          } else if (locEstado === 'erro') {
+            caixa.innerHTML =
+              '<h2>📍 Não consegui ver onde você está</h2>' +
+              '<p>' + escapar(locErroMsg) + ' A lista de postos continua normal aqui embaixo: é só escolher a região nos botões (Contagem, Betim, Belo Horizonte…).</p>' +
+              '<button class="btn btn-azul btn-grande" id="btn-localizacao">📍 Tentar de novo</button>';
+          } else {
+            caixa.innerHTML =
+              '<h2>📍 Posto mais barato onde você está</h2>' +
+              '<p>Toque no botão e autorize a localização: o aplicativo reconhece se você está em <strong>Contagem, no Eldorado, no Barreiro, em Betim ou em Belo Horizonte</strong> e mostra aqui o posto com a gasolina mais barata daí, já com a lista filtrada naquela região. Mudou de cidade, o cartão troca sozinho.</p>' +
+              '<button class="btn btn-azul btn-grande" id="btn-localizacao">📍 Usar minha localização</button>';
+          }
+          var btn = $('btn-localizacao');
+          if (btn && !btn.disabled) {
+            btn.addEventListener('click', function () { iniciarLocalizacao(true); });
+          }
+        }
+        function aoLocalizar(pos) {
+          var regiao = regiaoMaisProxima(pos.coords.latitude, pos.coords.longitude);
+          var resultado = postoMaisBaratoDaRegiao(regiao);
+          var jaDetectado = locEstado === 'detectado';
+          var mudou = !locRegiao || locRegiao.id !== regiao.id;
+          if (jaDetectado && !mudou && !locForcarFiltro) return;
+          locRegiao = regiao;
+          locPosto = resultado.posto;
+          locUsouCidade = resultado.usouCidade;
+          locEstado = 'detectado';
+          desenharLocalizacao();
+          if (mudou || locForcarFiltro) {
+            regiaoPostos = regiao.id;
+            ordenarPor = 'gasolina';
+            $('busca-postos').value = '';
+            desenharPostos();
+            if (mudou && jaDetectado) {
+              toast('📍 Você está ' + regiao.onde + ' — lista atualizada');
+            }
+          }
+          locForcarFiltro = false;
+        }
+        function aoErrarLocalizacao(erro) {
+          if (locEstado === 'detectado') return; /* já sabe onde está: mantém o cartão */
+          if (locWatchId !== null && navigator.geolocation) {
+            navigator.geolocation.clearWatch(locWatchId);
+            locWatchId = null;
+          }
+          locForcarFiltro = false;
+          locEstado = 'erro';
+          if (erro && erro.code === 1) {
+            locErroMsg = 'A localização não foi autorizada. Toque em “Tentar de novo” e, quando o celular perguntar, toque em Permitir.';
+          } else if (erro && erro.code === 3) {
+            locErroMsg = 'Demorou demais para achar a sua localização. Veja se o GPS do celular está ligado e tente de novo.';
+          } else {
+            locErroMsg = 'O celular não conseguiu informar a localização agora. Veja se o GPS está ligado e tente de novo.';
+          }
+          desenharLocalizacao();
+        }
+        function iniciarLocalizacao(forcar) {
+          if (!navigator.geolocation) {
+            locEstado = 'erro';
+            locErroMsg = 'Este navegador não tem localização.';
+            desenharLocalizacao();
+            return;
+          }
+          locForcarFiltro = !!forcar;
+          if (locEstado !== 'detectado') {
+            locEstado = 'buscando';
+            desenharLocalizacao();
+          }
+          if (locWatchId !== null) navigator.geolocation.clearWatch(locWatchId);
+          locWatchId = navigator.geolocation.watchPosition(aoLocalizar, aoErrarLocalizacao, {
+            enableHighAccuracy: false,
+            timeout: 15000,
+            maximumAge: 60000
+          });
+        }
+        desenharLocalizacao();
 
         /* ---------------- abas ---------------- */
         function trocarAba(nome) {
