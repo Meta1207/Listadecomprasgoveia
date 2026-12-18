@@ -421,6 +421,19 @@
       }
       .regioes-postos button.ativa { background: linear-gradient(135deg, #7c3aed, #ec4899); border-color: transparent; color: #fff; }
       .posto-item .sem-preco-aviso { color: var(--purple); font-weight: 800; }
+      .guia-cartao { background: linear-gradient(160deg, #fffdf4, var(--amber-soft)); border: 2px solid #ffd97a; }
+      .guia-cartao h2 { color: var(--amber-strong); font-size: 18px; }
+      .guia-passos { margin: 0; padding-left: 26px; font-size: 15px; }
+      .guia-passos li { margin-bottom: 10px; }
+      .guia-passos li::marker { font-weight: 900; color: var(--orange-dark); font-size: 17px; }
+      .guia-nota { font-size: 13.5px; color: var(--muted); margin: 12px 0; }
+      .busca-postos { margin-bottom: 12px; }
+      .busca-postos input {
+        width: 100%; min-height: 52px; border: 2px solid #ffd97a; border-radius: 14px;
+        background: #fffdf4; padding: 10px 14px; font-size: 16px; font-weight: 600;
+      }
+      .busca-postos input:focus { outline: 2px solid var(--amber); border-color: var(--amber); background: #fff; }
+      .postos-contagem { font-size: 13.5px; font-weight: 800; color: var(--purple); text-align: center; margin: 0 0 12px; }
 
       /* ---------- folhas (modais) ---------- */
       .fundo {
@@ -558,30 +571,46 @@
 
       <!-- ============ POSTOS ============ -->
       <section class="aba" id="aba-postos">
+        <div class="cartao guia-cartao">
+          <h2>✏️ Como atualizar o preço todo dia</h2>
+          <ol class="guia-passos">
+            <li>Toque em <strong>Contagem</strong> aqui embaixo. O posto mais barato aparece em primeiro: hoje é o <strong>Metro Comércio de Derivados de Petróleo</strong>, na Via Expressa, 223 — Água Branca, gasolina <strong>R$ 6,09</strong> e álcool <strong>R$ 4,08</strong>. Esse preço foi coletado pela ANP em 03/12, então confira na placa: pode ter mudado.</li>
+            <li><strong>Toque no posto</strong>, apague o preço antigo e digite o preço de hoje que está na placa (ex.: 6,09). A data já vem preenchida com o dia de hoje.</li>
+            <li>Toque em <strong>Salvar posto</strong>. Ele entra em <strong>“Meus postos cadastrados”</strong>, no fim desta tela, já com o preço de hoje.</li>
+            <li>No dia seguinte, <strong>não cadastre de novo</strong>: desça até “Meus postos cadastrados”, toque no posto, troque só os preços e toque em Salvar. Pronto: preço atualizado do dia. ✔</li>
+          </ol>
+          <p class="guia-nota">A ANP não pesquisa preço todo dia: a pesquisa dela é <strong>uma vez por semana</strong>, numa amostra de postos. Por isso a lista abaixo junta as <strong>últimas 4 semanas</strong> da ANP, com o preço mais recente de cada posto e a data da coleta do lado. O preço de hoje, da placa, é você quem lança em 10 segundos seguindo os passos acima — vale para qualquer posto da lista, de BH, de Contagem, do Eldorado, do Barreiro ou de Betim.</p>
+          <button class="btn btn-amarelo btn-grande" id="btn-guia-contagem">Ver o mais barato de Contagem</button>
+        </div>
         <div class="cartao anp-cartao">
-          <h2>🏛️ Postos do Eldorado, do Barreiro e de Betim</h2>
-          <p class="anp-semana">Preços da pesquisa da ANP da semana de 13 a 19/12/2026 · médias por cidade</p>
+          <h2>🏛️ Todos os postos de BH e de Contagem</h2>
+          <p class="anp-semana">Pesquisa da ANP · semana de 13 a 19/12/2026, juntando as últimas 4 semanas · médias da semana por cidade</p>
           <div class="anp-cidades">
-            <div class="anp-cidade"><span class="nome">Eldorado · Contagem</span><span class="precos"><span class="preco-pilula preco-gasolina num">⛽ R$ 6,310</span><span class="preco-pilula preco-alcool num">🌽 R$ 4,250</span></span></div>
-            <div class="anp-cidade"><span class="nome">Barreiro · Belo Horizonte</span><span class="precos"><span class="preco-pilula preco-gasolina num">⛽ R$ 6,490</span><span class="preco-pilula preco-alcool num">🌽 R$ 4,480</span></span></div>
+            <div class="anp-cidade"><span class="nome">Belo Horizonte</span><span class="precos"><span class="preco-pilula preco-gasolina num">⛽ R$ 6,490</span><span class="preco-pilula preco-alcool num">🌽 R$ 4,480</span></span></div>
+            <div class="anp-cidade"><span class="nome">Contagem</span><span class="precos"><span class="preco-pilula preco-gasolina num">⛽ R$ 6,310</span><span class="preco-pilula preco-alcool num">🌽 R$ 4,250</span></span></div>
             <div class="anp-cidade"><span class="nome">Betim</span><span class="precos"><span class="preco-pilula preco-gasolina num">⛽ R$ 6,260</span><span class="preco-pilula preco-alcool num">🌽 R$ 4,410</span></span></div>
           </div>
-          <p class="anp-nota">🌽 <strong>O álcool compensa em Contagem e em Belo Horizonte nesta semana</strong> (67% e 69% do preço da gasolina; vale a pena até 70%). Em Betim ficou no limite, a 70%. A ANP pesquisa uma amostra de postos toda semana: nesta semana caíram 9 postos de Contagem e 10 de Betim, mas nenhum do Eldorado nem do Barreiro — por isso os postos dessas duas regiões estão na lista pelo cadastro da ANP, alguns com o preço da última vez que foram pesquisados (a data vai do lado). <strong>Posto sem preço: toque nele e lance o preço da placa</strong>, que ele entra nos seus postos. Confira sempre o preço na placa, porque o posto pode ter mudado depois da coleta. Fonte: <a href="https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/levantamento-de-precos-de-combustiveis-ultimas-semanas-pesquisadas" target="_blank" rel="noopener">Levantamento de Preços da ANP</a>.</p>
+          <p class="anp-nota">Entraram <strong>todos os postos com preço na ANP</strong>: <strong>54 de Belo Horizonte</strong> (o mais barato é R$ 6,15, no Posto Dom Bosco e no Posto WAP, coleta de 14/12) e <strong>34 de Contagem</strong> (o mais barato é o Metro, na Água Branca, a R$ 6,09, coleta de 03/12). 🌽 <strong>O álcool compensa em Contagem e em Belo Horizonte nesta semana</strong> (67% e 69% do preço da gasolina; vale a pena até 70%). Os postos do Eldorado e do Barreiro que a ANP não pesquisou entraram pelo cadastro oficial, sem preço: <strong>toque neles e lance o preço da placa</strong>. Confira sempre o preço na placa, porque o posto pode ter mudado depois da coleta. Fonte: <a href="https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/levantamento-de-precos-de-combustiveis-ultimas-semanas-pesquisadas" target="_blank" rel="noopener">Levantamento de Preços da ANP</a>.</p>
         </div>
         <div class="regioes-postos" role="group" aria-label="Escolher a região dos postos">
-          <button data-regiao="todos" class="ativa">Todos</button>
-          <button data-regiao="eldorado">Eldorado</button>
-          <button data-regiao="barreiro">Barreiro</button>
-          <button data-regiao="betim">Betim</button>
-          <button data-regiao="contagem">Contagem</button>
+          <button data-regiao="todos" class="ativa">Todos (123)</button>
+          <button data-regiao="eldorado">Eldorado (8)</button>
+          <button data-regiao="barreiro">Barreiro (20)</button>
+          <button data-regiao="bh">Belo Horizonte (73)</button>
+          <button data-regiao="betim">Betim (10)</button>
+          <button data-regiao="contagem">Contagem (40)</button>
+        </div>
+        <div class="busca-postos">
+          <input id="busca-postos" type="search" placeholder="🔍 Buscar posto ou bairro. Ex.: Água Branca" aria-label="Buscar posto ou bairro" />
         </div>
         <div class="ordenar-postos" role="group" aria-label="Ordenar postos pelo preço">
           <button id="ordenar-gasolina" class="ativa-gasolina">⛽ Gasolina</button>
           <button id="ordenar-alcool">🌽 Álcool</button>
         </div>
+        <p class="postos-contagem" id="postos-contagem"></p>
         <div id="anp-resumo"></div>
         <div id="lista-anp"></div>
-        <p class="dica">Do mais barato para o mais caro. Posto sem preço: toque para lançar o preço da placa.</p>
+        <p class="dica">Do mais barato para o mais caro. Toque em qualquer posto para atualizar com o preço de hoje da placa.</p>
 
         <h2 class="secao-titulo">⛽ Meus postos cadastrados</h2>
         <button class="btn btn-amarelo btn-grande" id="btn-novo-posto" style="margin-bottom:14px">+ Adicionar posto</button>
@@ -743,7 +772,7 @@
     <div class="fundo" id="fundo-posto">
       <div class="folha" role="dialog" aria-modal="true" aria-labelledby="titulo-posto">
         <h2 id="titulo-posto">Adicionar posto</h2>
-        <p class="subtitulo">Lance o preço do litro que está na placa do posto. Pode deixar um dos dois em branco.</p>
+        <p class="subtitulo" id="subtitulo-posto">Lance o preço do litro que está na placa do posto. Pode deixar um dos dois em branco.</p>
         <div class="erro" id="erro-posto"></div>
         <form id="form-posto">
           <div class="campo">
@@ -1251,63 +1280,142 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
         }
 
         /* ---------------- postos ---------------- */
-        /* Postos do Eldorado (Contagem), do Barreiro (BH), de Betim e de Contagem.
-           Preços: Levantamento de Preços de Combustíveis da ANP, semana de
-           13 a 19/12/2026 (Contagem coletado em 15/12, Betim em 17/12).
-           Nesta semana a amostra da ANP não teve posto do Eldorado nem do
-           Barreiro: esses entram pelo cadastro de revendedores da ANP, com o
-           preço da última pesquisa quando houve, ou sem preço (toque para
-           lançar o preço da placa). Médias da semana: Contagem gasolina
-           R$ 6,31 e etanol R$ 4,25 (9 postos); Betim R$ 6,26 e R$ 4,41
-           (10 postos); Belo Horizonte R$ 6,49 e R$ 4,48 (41/39 postos).
-           Esta lista é trocada a cada semana pela pesquisa nova da ANP. */
+        /* Todos os postos com preço no Levantamento de Preços da ANP,
+           juntando as últimas 4 semanas de pesquisa (a mais recente é a de
+           13 a 19/12/2026) e mantendo o preço mais recente de cada posto,
+           com a data da coleta: 54 de Belo Horizonte (53 + 1 do Barreiro/
+           Betânia), 34 de Contagem (incl. o Metro, Via Expressa 223, Água
+           Branca, gasolina R$ 6,09 e álcool R$ 4,08, coleta de 03/12/2026)
+           e 10 de Betim. Postos do Eldorado e do Barreiro sem pesquisa
+           recente entram pelo cadastro de revendedores da ANP, sem preço
+           (toque para lançar o preço da placa). Médias da semana: BH
+           gasolina R$ 6,49 e etanol R$ 4,48; Contagem R$ 6,31 e R$ 4,25;
+           Betim R$ 6,26 e R$ 4,41. A ANP pesquisa uma vez por semana; o
+           preço do dia é lançado pelo motorista tocando no posto. */
         var POSTOS_ANP = [
           { nome: 'Auto Posto Monte Carmo', local: 'Sem bandeira · Av. Juiz Marco Túlio Isaac, 1119 — Ingá Alto, Betim', regiao: 'betim', gasolina: 5.95, alcool: 4.19, atualizado: '2026-12-17' },
           { nome: 'Petro Point', local: 'Nexta · Rua Santo Onofre, 100 — Brasileia, Betim', regiao: 'betim', gasolina: 5.99, alcool: 4.37, atualizado: '2026-12-17' },
           { nome: 'Posto Urano', local: 'Vibra · Rodovia BR-381 Fernão Dias, s/n — Santa Cruz, Betim', regiao: 'betim', gasolina: 6.17, alcool: 4.27, atualizado: '2026-12-17' },
           { nome: 'Posto Panamera', local: 'Vibra · Av. Bandeirantes, 1155 — Chácara, Betim', regiao: 'betim', gasolina: 6.19, alcool: 4.29, atualizado: '2026-12-17' },
           { nome: 'Valle Petro', local: 'Nexta · Av. Juvêncio Gomes de Azevedo, 41 — Paulo Camilo, Betim', regiao: 'betim', gasolina: 6.22, alcool: 4.47, atualizado: '2026-12-17' },
-          { nome: 'Posto Flora', local: 'Vibra · Av. Teotônio Parreira Coelho, 115 — Jardim da Cidade, Betim', regiao: 'betim', gasolina: 6.39, alcool: 4.39, atualizado: '2026-12-17' },
           { nome: 'Posto Aqui Betim', local: 'Vibra · Av. Juiz Marco Túlio Isaac, 523 — Jardim da Cidade, Betim', regiao: 'betim', gasolina: 6.39, alcool: 4.59, atualizado: '2026-12-17' },
+          { nome: 'Posto Flora', local: 'Vibra · Av. Teotônio Parreira Coelho, 115 — Jardim da Cidade, Betim', regiao: 'betim', gasolina: 6.39, alcool: 4.39, atualizado: '2026-12-17' },
           { nome: 'Rede Dom Pedro', local: 'Ipiranga · Rodovia BR-381 Fernão Dias, s/n — Distrito Industrial Jardim Piemont Norte, Betim', regiao: 'betim', gasolina: 6.39, alcool: 4.59, atualizado: '2026-12-17' },
           { nome: 'Posto Pampas', local: 'Raízen · Rodovia BR-381 Fernão Dias, s/n — Betim Industrial, Betim', regiao: 'betim', gasolina: 6.49, alcool: 4.48, atualizado: '2026-12-17' },
           { nome: 'Posto Pé Libério', local: 'Raízen · Rodovia BR-381 Fernão Dias, s/n — Distrito Industrial Jardim Piemont Sul, Betim', regiao: 'betim', gasolina: 6.49, alcool: 4.49, atualizado: '2026-12-17' },
+          { nome: 'Metro Comércio de Derivados de Petróleo', local: 'Raízen · Via Expressa, 223 — Água Branca, Contagem', regiao: 'contagem', gasolina: 6.09, alcool: 4.08, atualizado: '2026-12-03' },
           { nome: 'Posto Carajás', local: 'Ale · Rua Coronel Augusto Camargos, 301 — Nossa Senhora do Carmo, Contagem', regiao: 'contagem', gasolina: 6.16, alcool: 4.17, atualizado: '2026-12-15' },
+          { nome: 'Posto Três Barras', local: 'Sem bandeira · Rua Manoel Pinheiro Diniz, 525 — Plano Diretor de Contagem, Contagem', regiao: 'contagem', gasolina: 6.17, alcool: 4.17, atualizado: '2026-12-10' },
+          { nome: 'Carrefour Comércio e Indústria', local: 'Sem bandeira · Rodovia Fernão Dias (BR-381 km 3-parte), 3000 — Riacho das Pedras, Contagem', regiao: 'contagem', gasolina: 6.27, alcool: 4.07, atualizado: '2026-12-09' },
           { nome: 'Posto Mantiqueira', local: 'Ipiranga · Rua Mantiqueira, 670 — Riacho das Pedras, Contagem', regiao: 'contagem', gasolina: 6.27, alcool: 4.17, atualizado: '2026-12-15' },
-          { nome: 'Posto Oásis', local: 'Vibra · Via Expressa Francisco Cleuton Lopes, 2600 — Água Branca, Contagem', regiao: 'contagem', gasolina: 6.29, alcool: 4.19, atualizado: '2026-12-15' },
-          { nome: 'Posto Zeppe Grand Prix', local: 'Ipiranga · Via Expressa — Bitácula e Perobas, Contagem', regiao: 'contagem', gasolina: 6.29, alcool: 4.19, atualizado: '2026-12-15' },
+          { nome: 'Pio XII Combustíveis', local: 'Raízen · Av. Pio XII, 45 — Água Branca, Contagem', regiao: 'contagem', gasolina: 6.29, alcool: 4.39, atualizado: '2026-12-03' },
+          { nome: 'Posto Expressa', local: 'Raízen · Rua Joaquim Camargos, 195 — Água Branca, Contagem', regiao: 'contagem', gasolina: 6.29, alcool: 4.19, atualizado: '2026-12-09' },
           { nome: 'Posto Guará', local: 'Raízen · Av. Helena de Vasconcelos Costa, 4514 — Cincão, Contagem', regiao: 'contagem', gasolina: 6.29, alcool: 4.19, atualizado: '2026-12-15' },
+          { nome: 'Posto Oásis', local: 'Vibra · Via Expressa Francisco Cleuton Lopes, 2600 — Água Branca, Contagem', regiao: 'contagem', gasolina: 6.29, alcool: 4.19, atualizado: '2026-12-15' },
           { nome: 'Posto Vila Pica Pau', local: 'Ipiranga · Via Expressa de Contagem, 6900 — Bernardo Monteiro, Contagem', regiao: 'contagem', gasolina: 6.29, alcool: 4.19, atualizado: '2026-12-15' },
+          { nome: 'Posto Zeppe Grand Prix', local: 'Ipiranga · Via Expressa — Bitácula e Perobas, Contagem', regiao: 'contagem', gasolina: 6.29, alcool: 4.19, atualizado: '2026-12-15' },
           { nome: 'DMA Distribuidora', local: 'Vibra · Rodovia BR-381, 3700 — Riacho das Pedras, Contagem', regiao: 'contagem', gasolina: 6.38, alcool: 4.27, atualizado: '2026-12-15' },
+          { nome: 'Posto Riacho', local: 'Vibra · Rodovia BR-381, 2800 — Riacho das Pedras, Contagem', regiao: 'contagem', gasolina: 6.39, alcool: 4.39, atualizado: '2026-12-02' },
+          { nome: 'Posto de Todos os Santos', local: 'Ipiranga · Av. Colômbia, 540 — Riacho das Pedras, Contagem', regiao: 'contagem', gasolina: 6.39, alcool: 4.39, atualizado: '2026-12-09' },
+          { nome: 'Rede Dom Pedro (nº 1240)', local: 'Ipiranga · Av. Helena de Vasconcelos Costa, 1240 — Cincão, Contagem', regiao: 'contagem', gasolina: 6.39, alcool: 4.59, atualizado: '2026-12-09' },
+          { nome: 'Rede Dom Pedro (nº 1235)', local: 'Ipiranga · Av. Helena de Vasconcelos Costa, 1235 — Cincão, Contagem', regiao: 'contagem', gasolina: 6.39, alcool: 4.59, atualizado: '2026-12-09' },
           { nome: 'Rede Gás Minas', local: 'Ipiranga · Rua Padre José Maria de Man, 1501 — Monte Castelo, Contagem', regiao: 'contagem', gasolina: 6.39, alcool: 4.39, atualizado: '2026-12-15' },
+          { nome: 'Auto Posto Flash', local: 'Vibra · Av. Coronel Benjamim Guimarães, 2288 — Distrito Industrial, Contagem', regiao: 'contagem', gasolina: 6.49, alcool: 4.49, atualizado: '2026-12-03' },
+          { nome: 'CCA Comercial de Combustíveis Automotivos', local: 'Vibra · Av. Coronel Jove Soares Nogueira, 300 — Inconfidentes, Contagem', regiao: 'contagem', gasolina: 6.49, alcool: 4.49, atualizado: '2026-12-09' },
+          { nome: 'Ceasa III', local: 'Sem bandeira · Av. Severino Ballesteros, 256 — Guanabara, Contagem', regiao: 'contagem', gasolina: 6.49, alcool: 4.48, atualizado: '2026-12-09' },
           { nome: 'Comércio de Combustíveis Cunha', local: 'Vibra · Rua Nossa Senhora da Conceição, 259 — Centro, Contagem', regiao: 'contagem', gasolina: 6.49, alcool: 4.49, atualizado: '2026-12-15' },
-          { nome: 'Posto Norte Sul', local: 'Vibra · Av. Olímpio Garcia, 1100 — Cidade Jardim Eldorado, Contagem', regiao: 'eldorado', gasolina: 6.39, alcool: null, atualizado: '2026-12-03' },
+          { nome: 'Mercantil Laguna', local: 'Vibra · Av. Fernão Dias, 603 — Jardim Laguna, Contagem', regiao: 'contagem', gasolina: 6.49, alcool: 4.69, atualizado: '2026-12-03' },
+          { nome: 'Posto Felipe', local: 'Ipiranga · Rua Rodrigues da Cunha, 611 — Balneário da Ressaca, Contagem', regiao: 'contagem', gasolina: 6.49, alcool: 4.49, atualizado: '2026-12-03' },
+          { nome: 'Posto Portal de Contagem', local: 'Vibra · Praça Louis Ensch, 40 — Cidade Industrial, Contagem', regiao: 'contagem', gasolina: 6.49, alcool: 4.49, atualizado: '2026-12-03' },
+          { nome: 'Posto Quatro Rodas', local: 'Ipiranga · Av. Tito Fulgêncio, 950 — Jardim Industrial, Contagem', regiao: 'contagem', gasolina: 6.49, alcool: 4.49, atualizado: '2026-11-25' },
+          { nome: 'Posto Supremo', local: 'Ipiranga · Av. Princesa Izabel, 320 — Parque Recreio, Contagem', regiao: 'contagem', gasolina: 6.49, alcool: 4.49, atualizado: '2026-12-09' },
+          { nome: 'Posto Teleférico', local: 'Raízen · Av. Teleférico, 825 — Conj. Hab. José Custódio, Contagem', regiao: 'contagem', gasolina: 6.49, alcool: 4.47, atualizado: '2026-12-03' },
+          { nome: 'Posto Trovão', local: 'Vibra · Av. Tito Fulgêncio, 1189 — Jardim Industrial, Contagem', regiao: 'contagem', gasolina: 6.49, alcool: 4.49, atualizado: '2026-12-03' },
+          { nome: 'Posto Vila', local: 'Ipiranga · Av. Babita Camargos, 1330 — Cidade Industrial, Contagem', regiao: 'contagem', gasolina: 6.49, alcool: 4.49, atualizado: '2026-12-03' },
+          { nome: 'Posto Xangri-lá', local: 'Ipiranga · Av. João Soares, 1024 — Parque Xangri-lá, Contagem', regiao: 'contagem', gasolina: 6.49, alcool: 4.49, atualizado: '2026-12-03' },
+          { nome: 'Posto de Combustível Via', local: 'Ipiranga · Av. Tereza Cristina, 2796 — Jardim Industrial, Contagem', regiao: 'contagem', gasolina: 6.49, alcool: 4.49, atualizado: '2026-12-03' },
+          { nome: 'Posto Paulista', local: 'Raízen · Rodovia Br 381 km 0600, 3300 — Inconfidentes, Contagem', regiao: 'contagem', gasolina: 6.52, alcool: 4.52, atualizado: '2026-12-09' },
           { nome: 'Posto Cowboy', local: 'Vibra · Av. João César de Oliveira, 4125 — Novo Eldorado, Contagem', regiao: 'eldorado', gasolina: 6.39, alcool: 4.59, atualizado: '2026-11-17' },
+          { nome: 'Posto Norte Sul', local: 'Vibra · Av. Olímpio Garcia, 1100 — Cidade Jardim Eldorado, Contagem', regiao: 'eldorado', gasolina: 6.39, alcool: null, atualizado: '2026-12-03' },
           { nome: 'Posto Arco Verde', local: 'Vibra · Rua Cardeal Arco Verde, 909 — Eldoradinho, Contagem', regiao: 'eldorado', gasolina: 6.49, alcool: 4.49, atualizado: '2026-11-25' },
-          { nome: 'Posto Vip', local: 'Raízen · Av. José Faria da Rocha, 3347 — Cidade Jardim Eldorado, Contagem', regiao: 'eldorado', gasolina: null, alcool: null, atualizado: null },
-          { nome: 'Rede Santana Combustíveis', local: 'Sem bandeira · Av. Francisco Firmo Mattos, 2020 — Cidade Jardim Eldorado, Contagem', regiao: 'eldorado', gasolina: null, alcool: null, atualizado: null },
-          { nome: 'RD Posto de Combustível', local: 'Vibra · Rua Damas Ribeiro, 300 — Eldorado, Contagem', regiao: 'eldorado', gasolina: null, alcool: null, atualizado: null },
-          { nome: 'Rio Grande Combustíveis', local: 'Ipiranga · Praça Paulo Pinheiro Chagas, 217 — Eldorado, Contagem', regiao: 'eldorado', gasolina: null, alcool: null, atualizado: null },
           { nome: 'Posto Resplendor', local: 'Sem bandeira · Rua das Indústrias, 525 — Novo Eldorado, Contagem', regiao: 'eldorado', gasolina: null, alcool: null, atualizado: null },
+          { nome: 'Posto Vip', local: 'Raízen · Av. José Faria da Rocha, 3347 — Cidade Jardim Eldorado, Contagem', regiao: 'eldorado', gasolina: null, alcool: null, atualizado: null },
+          { nome: 'RD Posto de Combustível', local: 'Vibra · Rua Damas Ribeiro, 300 — Eldorado, Contagem', regiao: 'eldorado', gasolina: null, alcool: null, atualizado: null },
+          { nome: 'Rede Santana Combustíveis', local: 'Sem bandeira · Av. Francisco Firmo Mattos, 2020 — Cidade Jardim Eldorado, Contagem', regiao: 'eldorado', gasolina: null, alcool: null, atualizado: null },
+          { nome: 'Rio Grande Combustíveis', local: 'Ipiranga · Praça Paulo Pinheiro Chagas, 217 — Eldorado, Contagem', regiao: 'eldorado', gasolina: null, alcool: null, atualizado: null },
+          { nome: 'Posto Dom Bosco', local: 'Raízen · Rua Padre Eustáquio, 2556 — Padre Eustáquio, Belo Horizonte', regiao: 'bh', gasolina: 6.15, alcool: 4.15, atualizado: '2026-12-14' },
+          { nome: 'Posto WAP', local: 'Raízen · Av. Pedro II, 4091 — Vila Futuro, Belo Horizonte', regiao: 'bh', gasolina: 6.15, alcool: 4.15, atualizado: '2026-12-14' },
+          { nome: 'Posto Macpetro', local: 'Sem bandeira · Rua Dr. Álvaro Camargos, 2216 — Santa Mônica, Belo Horizonte', regiao: 'bh', gasolina: 6.22, alcool: 4.35, atualizado: '2026-12-15' },
+          { nome: 'Posto Cássia', local: 'Nexta · Av. Francisco Sá, 260 — Prado, Belo Horizonte', regiao: 'bh', gasolina: 6.25, alcool: 4.29, atualizado: '2026-12-14' },
+          { nome: 'Auto Posto Acelera 2', local: 'Vibra · Av. Vereador Cícero Ildefonso, 176 — Coração Eucarístico, Belo Horizonte', regiao: 'bh', gasolina: 6.29, alcool: 4.39, atualizado: '2026-11-30' },
+          { nome: 'Posto Paulistinha', local: 'Raízen · Av. Nossa Senhora de Fátima, 1612 — Carlos Prates, Belo Horizonte', regiao: 'bh', gasolina: 6.29, alcool: 4.19, atualizado: '2026-12-14' },
+          { nome: 'Posto Tereza Cristina', local: 'Raízen · Av. Tereza Cristina, 820 — Carlos Prates, Belo Horizonte', regiao: 'bh', gasolina: 6.29, alcool: 4.19, atualizado: '2026-12-14' },
+          { nome: 'Posto Guarapari', local: 'Larco · Av. Guarapari, 1201 — Santa Amélia, Belo Horizonte', regiao: 'bh', gasolina: 6.39, alcool: 4.39, atualizado: '2026-12-01' },
+          { nome: 'Posto Tex Kar', local: 'Ipiranga · Rua Silva Jardim, 388 — Floresta, Belo Horizonte', regiao: 'bh', gasolina: 6.39, alcool: 4.59, atualizado: '2026-12-15' },
+          { nome: 'Posto Allgas', local: 'Ale · Av. Saramenha, 1632 — Guarani, Belo Horizonte', regiao: 'bh', gasolina: 6.41, alcool: 4.28, atualizado: '2026-12-15' },
+          { nome: 'Companhia Brasileira de Distribuição', local: 'Ipiranga · Rua Maria Luiza Santiago, 110 — Santa Lúcia, Belo Horizonte', regiao: 'bh', gasolina: 6.45, alcool: 4.59, atualizado: '2026-11-30' },
+          { nome: 'Auto Posto Mendonça', local: 'Vibra · Av. Cristiano Machado, 2506 — Cidade Nova, Belo Horizonte', regiao: 'bh', gasolina: 6.49, alcool: 4.49, atualizado: '2026-12-15' },
+          { nome: 'Castelo Empreendimentos', local: 'Vibra · Av. Heráclito Mourão de Miranda, 1851 — Santa Terezinha, Belo Horizonte', regiao: 'bh', gasolina: 6.49, alcool: 4.49, atualizado: '2026-11-30' },
+          { nome: 'GNV Sete Belo', local: 'Vibra · Av. Cristiano Machado, 8898 — Minaslândia, Belo Horizonte', regiao: 'bh', gasolina: 6.49, alcool: 4.39, atualizado: '2026-12-15' },
+          { nome: 'Posto Arrudão', local: 'Vibra · Av. dos Andradas, 3650 — Paraíso, Belo Horizonte', regiao: 'bh', gasolina: 6.49, alcool: 4.49, atualizado: '2026-12-15' },
+          { nome: 'Posto Atlântida', local: 'Vibra · Av. Distrito dos Engenheiros, 1620 — Castelo, Belo Horizonte', regiao: 'bh', gasolina: 6.49, alcool: 4.69, atualizado: '2026-12-14' },
+          { nome: 'Posto Barbosa', local: 'Ale · Av. Pres. Carlos Luz, 2263 — São Francisco Assis, Belo Horizonte', regiao: 'bh', gasolina: 6.49, alcool: 4.49, atualizado: '2026-12-15' },
+          { nome: 'Posto Bom Bom', local: 'Ipiranga · Av. Contorno, 2694 — Santa Efigênia, Belo Horizonte', regiao: 'bh', gasolina: 6.49, alcool: 4.49, atualizado: '2026-12-15' },
+          { nome: 'Posto Bruna', local: 'Ipiranga · Rodovia Anel Rodoviário Celso Mello Azevedo, 11333 — Dom Bosco, Belo Horizonte', regiao: 'bh', gasolina: 6.49, alcool: 4.49, atualizado: '2026-12-14' },
+          { nome: 'Posto Cachoeirinha', local: 'Ipiranga · Av. Bernardo de Vasconcelos, 2265 — Santa Cruz, Belo Horizonte', regiao: 'bh', gasolina: 6.49, alcool: 4.49, atualizado: '2026-12-15' },
+          { nome: 'Posto Calafate', local: 'Raízen · Rua Desembargador Barcelos, 196 — Calafate, Belo Horizonte', regiao: 'bh', gasolina: 6.49, alcool: 4.49, atualizado: '2026-12-14' },
+          { nome: 'Posto Cidade Nova', local: 'Raízen · Av. Cristiano Machado, 1383 — da Graça, Belo Horizonte', regiao: 'bh', gasolina: 6.49, alcool: 4.49, atualizado: '2026-12-15' },
+          { nome: 'Posto Coelho', local: 'Vibra · Av. Presidente Antônio Carlos, 3550 — Cachoeirinha, Belo Horizonte', regiao: 'bh', gasolina: 6.49, alcool: 4.49, atualizado: '2026-12-15' },
+          { nome: 'Posto Eco 2', local: 'Vibra · Rua Conceição do Mato Dentro, 335 — Ouro Preto, Belo Horizonte', regiao: 'bh', gasolina: 6.49, alcool: 4.49, atualizado: '2026-12-15' },
+          { nome: 'Posto Extra', local: 'Ipiranga · Av. Cristiano Machado, 3800 — União, Belo Horizonte', regiao: 'bh', gasolina: 6.49, alcool: 4.49, atualizado: '2026-12-15' },
+          { nome: 'Posto Itapoã', local: 'Ipiranga · Av. Amazonas, 2994 — Barroca, Belo Horizonte', regiao: 'bh', gasolina: 6.49, alcool: 4.49, atualizado: '2026-12-14' },
+          { nome: 'Posto Leste', local: 'Vibra · Av. dos Andradas, 3300 — Santa Efigênia, Belo Horizonte', regiao: 'bh', gasolina: 6.49, alcool: 4.49, atualizado: '2026-12-15' },
+          { nome: 'Posto Minas Shopping', local: 'Vibra · Av. Cristiano Machado, 3400 — União, Belo Horizonte', regiao: 'bh', gasolina: 6.49, alcool: 4.49, atualizado: '2026-12-15' },
+          { nome: 'Posto Mário Werneck', local: 'Ipiranga · Av. Cristiano Machado, 9292 — Minaslândia, Belo Horizonte', regiao: 'bh', gasolina: 6.49, alcool: 4.39, atualizado: '2026-12-15' },
+          { nome: 'Posto Nancy', local: 'Ipiranga · Rua Izabel Bueno, 20 — Universitário, Belo Horizonte', regiao: 'bh', gasolina: 6.49, alcool: 4.69, atualizado: '2026-12-15' },
+          { nome: 'Posto Ouro Fino II', local: 'Vibra · Av. Dom Pedro I, 2177 — São João Batista, Belo Horizonte', regiao: 'bh', gasolina: 6.49, alcool: 4.49, atualizado: '2026-12-15' },
+          { nome: 'Posto Passarela', local: 'Ipiranga · Av. Cristiano Machado, 2525 — Silveira, Belo Horizonte', regiao: 'bh', gasolina: 6.49, alcool: 4.49, atualizado: '2026-12-01' },
+          { nome: 'Posto Phoenix', local: 'Raízen · Rua Platina, 999 — Prado, Belo Horizonte', regiao: 'bh', gasolina: 6.49, alcool: 4.39, atualizado: '2026-11-30' },
+          { nome: 'Posto Pio XII', local: 'Raízen · Av. do Contorno, 9008 — Santo Agostinho, Belo Horizonte', regiao: 'bh', gasolina: 6.49, alcool: 4.28, atualizado: '2026-12-14' },
+          { nome: 'Posto Poeta', local: 'Vibra · Av. Dom Pedro I, 2355 — São João Batista, Belo Horizonte', regiao: 'bh', gasolina: 6.49, alcool: 4.49, atualizado: '2026-12-15' },
+          { nome: 'Posto São Bernardo', local: 'Ipiranga · Av. Cristiano Machado, 9505 — Dona Clara, Belo Horizonte', regiao: 'bh', gasolina: 6.49, alcool: 4.39, atualizado: '2026-12-15' },
+          { nome: 'Posto Trancoso', local: 'Vibra · Rua José Cleto, 1232 — Santa Cruz, Belo Horizonte', regiao: 'bh', gasolina: 6.49, alcool: 4.49, atualizado: '2026-12-15' },
+          { nome: 'Posto da Mamãe', local: 'Vibra · Av. do Contorno, 1955 — Floresta, Belo Horizonte', regiao: 'bh', gasolina: 6.49, alcool: 4.49, atualizado: '2026-12-15' },
+          { nome: 'São Luís Combustíveis', local: 'Raízen · Av. Presidente Antônio Carlos, 7412 — Aeroporto, Belo Horizonte', regiao: 'bh', gasolina: 6.49, alcool: 4.49, atualizado: '2026-12-01' },
+          { nome: 'Macedo & Macedo Postos e Serviços', local: 'Raízen · Rua Dom João Antônio dos Santos, 195 — Coração Eucarístico, Belo Horizonte', regiao: 'bh', gasolina: 6.59, alcool: 4.59, atualizado: '2026-12-14' },
+          { nome: 'Posto Barão', local: 'Raízen · Av. Barão Homem de Melo, 1469 — Nova Granada, Belo Horizonte', regiao: 'bh', gasolina: 6.59, alcool: 4.69, atualizado: '2026-11-30' },
+          { nome: 'Posto Mustang', local: 'Vibra · Rua Joaquim Murtinho, 9 — Santo Antônio, Belo Horizonte', regiao: 'bh', gasolina: 6.59, alcool: 4.69, atualizado: '2026-12-15' },
+          { nome: 'Posto Barão VPP', local: 'Raízen · Av. Barão Homem de Melo, 3000 — Estoril, Belo Horizonte', regiao: 'bh', gasolina: 6.69, alcool: 4.69, atualizado: '2026-11-30' },
+          { nome: 'Posto CJ', local: 'Ale · Av. Prudente de Morais, 581 — Cidade Jardim, Belo Horizonte', regiao: 'bh', gasolina: 6.69, alcool: 4.89, atualizado: '2026-12-15' },
+          { nome: 'Posto Grajaú', local: 'Ipiranga · Av. Nossa Senhora do Carmo, 756 — São Pedro, Belo Horizonte', regiao: 'bh', gasolina: 6.69, alcool: 4.89, atualizado: '2026-11-30' },
+          { nome: 'Posto Hugo Werneck', local: 'Vibra · Av. Nossa Senhora do Carmo, 1925 — Carmo Sion, Belo Horizonte', regiao: 'bh', gasolina: 6.69, alcool: 4.89, atualizado: '2026-11-30' },
+          { nome: 'Posto Jardim Eldorado', local: 'Ipiranga · Av. Raja Gabaglia, 2461 — São Bento, Belo Horizonte', regiao: 'bh', gasolina: 6.69, alcool: 4.69, atualizado: '2026-12-14' },
+          { nome: 'Posto Mauritânia', local: 'Vibra · Rua do Uruguai, 86 — Sion, Belo Horizonte', regiao: 'bh', gasolina: 6.69, alcool: 4.69, atualizado: '2026-12-15' },
+          { nome: 'Posto Ponte Nova', local: 'Raízen · Av. Nossa Senhora do Carmo, 450 — São Pedro, Belo Horizonte', regiao: 'bh', gasolina: 6.69, alcool: 4.69, atualizado: '2026-12-15' },
+          { nome: 'Posto Sigma', local: 'Vibra · Rua Haiti, 55 — Sion, Belo Horizonte', regiao: 'bh', gasolina: 6.69, alcool: 4.69, atualizado: '2026-12-15' },
+          { nome: 'Posto Sky 1', local: 'Vibra · Av. Raja Gabaglia, 5001 — Santa Lúcia, Belo Horizonte', regiao: 'bh', gasolina: 6.69, alcool: 4.69, atualizado: '2026-12-14' },
+          { nome: 'Posto Vila Paris', local: 'Ipiranga · Av. Prudente de Morais, 1133 — Santo Antônio, Belo Horizonte', regiao: 'bh', gasolina: 6.69, alcool: 4.69, atualizado: '2026-11-30' },
+          { nome: 'Posto Belvedere', local: 'Ipiranga · Av. Paulo Camilo Pena, 780 — Belvedere, Belo Horizonte', regiao: 'bh', gasolina: 6.99, alcool: 4.99, atualizado: '2026-12-15' },
+          { nome: 'Auto Posto Arrudão', local: 'Vibra · Av. Teresa Cristina, 9793 — Betânia, Barreiro, Belo Horizonte', regiao: 'barreiro', gasolina: 6.29, alcool: 4.19, atualizado: '2026-11-30' },
           { nome: 'Auto Posto Barreiro', local: 'Ipiranga · Av. Afonso Vaz de Melo, 435 — Barreiro, Belo Horizonte', regiao: 'barreiro', gasolina: null, alcool: null, atualizado: null },
-          { nome: 'Posto Abasteça Aqui Barreiro', local: 'Raízen · Av. Olinto Meireles, 540 — Barreiro, Belo Horizonte', regiao: 'barreiro', gasolina: null, alcool: null, atualizado: null },
+          { nome: 'Auto Posto Maquiné', local: 'Vibra · Rodovia Anel Rodoviário Celso Mello Azevedo, 3605 — Bonsucesso, Barreiro, Belo Horizonte', regiao: 'barreiro', gasolina: null, alcool: null, atualizado: null },
           { nome: 'Auto Posto Nota 1000', local: 'Raízen · Av. Olinto Meireles, 1000 — Barreiro de Baixo, Belo Horizonte', regiao: 'barreiro', gasolina: null, alcool: null, atualizado: null },
           { nome: 'Comércio de Derivados de Petróleo Major', local: 'Ipiranga · Av. Sinfrônio Brochado, 506 — Barreiro de Baixo, Belo Horizonte', regiao: 'barreiro', gasolina: null, alcool: null, atualizado: null },
-          { nome: 'Novo Posto Canal do Barreiro', local: 'Ipiranga · Av. do Canal, 299 — Átila de Paiva, Barreiro, Belo Horizonte', regiao: 'barreiro', gasolina: null, alcool: null, atualizado: null },
-          { nome: 'Posto Batistão', local: 'Raízen · Rua Desembargador Reis Alves, 880 — Bairro das Indústrias, Barreiro, Belo Horizonte', regiao: 'barreiro', gasolina: null, alcool: null, atualizado: null },
-          { nome: 'Posto Vila Sukata', local: 'Ipiranga · Rua Presidente Costa e Silva, 290 — Bairro das Indústrias, Barreiro, Belo Horizonte', regiao: 'barreiro', gasolina: null, alcool: null, atualizado: null },
-          { nome: 'Auto Posto Maquiné', local: 'Vibra · Rodovia Anel Rodoviário Celso Mello Azevedo, 3605 — Bonsucesso, Barreiro, Belo Horizonte', regiao: 'barreiro', gasolina: null, alcool: null, atualizado: null },
-          { nome: 'Posto de Abastecimento Jatobá', local: 'Vibra · Av. Senador Levindo Coelho, 1800 — Jatobá, Barreiro, Belo Horizonte', regiao: 'barreiro', gasolina: null, alcool: null, atualizado: null },
           { nome: 'Gaslub Comércio de Derivados de Petróleo', local: 'Raízen · Av. Júlio de Mesquita, 63 — Itaipu, Barreiro, Belo Horizonte', regiao: 'barreiro', gasolina: null, alcool: null, atualizado: null },
+          { nome: 'KZ Empreendimentos Comerciais', local: 'Raízen · Av. Waldyr Soeiro Emrich, 3250 — Novo das Indústrias, Barreiro, Belo Horizonte', regiao: 'barreiro', gasolina: null, alcool: null, atualizado: null },
+          { nome: 'Novo Posto Canal do Barreiro', local: 'Ipiranga · Av. do Canal, 299 — Átila de Paiva, Barreiro, Belo Horizonte', regiao: 'barreiro', gasolina: null, alcool: null, atualizado: null },
+          { nome: 'Petroprime Comércio de Combustíveis', local: 'Sem bandeira · Rua Caetano de Vasconcelos, 22 — Tirol, Barreiro, Belo Horizonte', regiao: 'barreiro', gasolina: null, alcool: null, atualizado: null },
+          { nome: 'Posto Abasteça Aqui Barreiro', local: 'Raízen · Av. Olinto Meireles, 540 — Barreiro, Belo Horizonte', regiao: 'barreiro', gasolina: null, alcool: null, atualizado: null },
+          { nome: 'Posto Batistão', local: 'Raízen · Rua Desembargador Reis Alves, 880 — Bairro das Indústrias, Barreiro, Belo Horizonte', regiao: 'barreiro', gasolina: null, alcool: null, atualizado: null },
           { nome: 'Posto Calango-Tango', local: 'Raízen · Av. Olinto Meireles, 1487 — Milionários, Barreiro, Belo Horizonte', regiao: 'barreiro', gasolina: null, alcool: null, atualizado: null },
           { nome: 'Posto Macedo', local: 'Raízen · Av. Olinto Meireles, 2375 — Milionários, Barreiro, Belo Horizonte', regiao: 'barreiro', gasolina: null, alcool: null, atualizado: null },
           { nome: 'Posto Miramar', local: 'Vibra · Av. Olinto Meireles, 2570 — Milionários, Barreiro, Belo Horizonte', regiao: 'barreiro', gasolina: null, alcool: null, atualizado: null },
-          { nome: 'Posto de Combustíveis Aqui Via', local: 'Raízen · Av. Waldyr Soeiro Emrich, 1991 — Milionários, Barreiro, Belo Horizonte', regiao: 'barreiro', gasolina: null, alcool: null, atualizado: null },
-          { nome: 'KZ Empreendimentos Comerciais', local: 'Raízen · Av. Waldyr Soeiro Emrich, 3250 — Novo das Indústrias, Barreiro, Belo Horizonte', regiao: 'barreiro', gasolina: null, alcool: null, atualizado: null },
-          { nome: 'São Pedro Combustíveis', local: 'Raízen · Av. Waldyr Soeiro Emrich, 5260 — Olaria, Barreiro, Belo Horizonte', regiao: 'barreiro', gasolina: null, alcool: null, atualizado: null },
           { nome: 'Posto Via do Minério', local: 'Raízen · Av. Waldyr Soeiro Emrich, 3441 — Santa Helena, Barreiro, Belo Horizonte', regiao: 'barreiro', gasolina: null, alcool: null, atualizado: null },
-          { nome: 'Petroprime Comércio de Combustíveis', local: 'Sem bandeira · Rua Caetano de Vasconcelos, 22 — Tirol, Barreiro, Belo Horizonte', regiao: 'barreiro', gasolina: null, alcool: null, atualizado: null },
-          { nome: 'Posto de Combustível Tirol', local: 'Vibra · Av. Nélio Cerqueira, 876 — Tirol, Barreiro, Belo Horizonte', regiao: 'barreiro', gasolina: null, alcool: null, atualizado: null }
+          { nome: 'Posto Vila Sukata', local: 'Ipiranga · Rua Presidente Costa e Silva, 290 — Bairro das Indústrias, Barreiro, Belo Horizonte', regiao: 'barreiro', gasolina: null, alcool: null, atualizado: null },
+          { nome: 'Posto de Abastecimento Jatobá', local: 'Vibra · Av. Senador Levindo Coelho, 1800 — Jatobá, Barreiro, Belo Horizonte', regiao: 'barreiro', gasolina: null, alcool: null, atualizado: null },
+          { nome: 'Posto de Combustíveis Aqui Via', local: 'Raízen · Av. Waldyr Soeiro Emrich, 1991 — Milionários, Barreiro, Belo Horizonte', regiao: 'barreiro', gasolina: null, alcool: null, atualizado: null },
+          { nome: 'Posto de Combustível Tirol', local: 'Vibra · Av. Nélio Cerqueira, 876 — Tirol, Barreiro, Belo Horizonte', regiao: 'barreiro', gasolina: null, alcool: null, atualizado: null },
+          { nome: 'São Pedro Combustíveis', local: 'Raízen · Av. Waldyr Soeiro Emrich, 5260 — Olaria, Barreiro, Belo Horizonte', regiao: 'barreiro', gasolina: null, alcool: null, atualizado: null }
         ];
         var ordenarPor = 'gasolina';
         function precoFmt(v) {
@@ -1340,7 +1448,15 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
           return html;
         }
         var regiaoPostos = 'todos';
-        function desenharListaPostos(container, postos, aoTocar, tocavelTodos) {
+        function idadePreco(iso) {
+          if (!iso) return '';
+          var hoje = dataDeISO(hojeISO());
+          var dias = Math.round((hoje - dataDeISO(iso)) / 86400000);
+          if (dias <= 0) return ' · hoje';
+          if (dias === 1) return ' · ontem';
+          return ' · há ' + dias + ' dias' + (dias > 7 ? ' ⚠️ confira na placa' : '');
+        }
+        function desenharListaPostos(container, postos, aoTocar, tocavelTodos, rotuloData) {
           container.innerHTML = '';
           var campo = ordenarPor;
           var ordenados = postos.slice().sort(function (a, b) {
@@ -1370,7 +1486,8 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
                 '<div class="titulo">' + escapar(posto.nome) + (ehBarato ? '<span class="selo-barato">★ MAIS BARATO</span>' : '') + '</div>' +
                 '<div class="sub">' + (posto.local ? escapar(posto.local) + '<br>' : '') + (semPreco
                   ? '<span class="sem-preco-aviso">Sem preço na pesquisa da ANP · toque para lançar o preço da placa</span>'
-                  : 'Preço coletado em ' + dataCurta(posto.atualizado)) + '</div>' +
+                  : 'Preço ' + (rotuloData || 'coletado') + ' em ' + dataCurta(posto.atualizado) + idadePreco(posto.atualizado) +
+                    (tocavel ? '<br><span class="sem-preco-aviso">✏️ Toque para atualizar com o preço de hoje</span>' : '')) + '</div>' +
               '</div>' +
               '<div class="posto-precos">' +
                 pilula('⛽', posto.gasolina, 'preco-gasolina', 'gasolina') +
@@ -1387,30 +1504,54 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
           document.querySelectorAll('.regioes-postos button').forEach(function (b) {
             b.classList.toggle('ativa', b.getAttribute('data-regiao') === regiaoPostos);
           });
-          var daRegiao = regiaoPostos === 'todos'
-            ? POSTOS_ANP
-            : POSTOS_ANP.filter(function (p) { return p.regiao === regiaoPostos; });
+          var daRegiao = POSTOS_ANP.filter(function (p) {
+            if (regiaoPostos === 'todos') return true;
+            if (regiaoPostos === 'bh') return p.regiao === 'bh' || p.regiao === 'barreiro';
+            if (regiaoPostos === 'contagem') return p.regiao === 'contagem' || p.regiao === 'eldorado';
+            return p.regiao === regiaoPostos;
+          });
+          var termo = ($('busca-postos').value || '').trim().toLowerCase()
+            .normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+          var mostrados = !termo ? daRegiao : daRegiao.filter(function (p) {
+            return (p.nome + ' ' + (p.local || '')).toLowerCase()
+              .normalize('NFD').replace(/[\u0300-\u036f]/g, '').indexOf(termo) >= 0;
+          });
+          $('postos-contagem').textContent = mostrados.length +
+            (mostrados.length === 1 ? ' posto' : ' postos') +
+            (termo ? ' encontrados na busca' : ' nesta lista') + ' · do mais barato para o mais caro';
           var comPreco = daRegiao.filter(function (p) { return p.gasolina > 0 || p.alcool > 0; });
           $('anp-resumo').innerHTML = comPreco.length
             ? resumoPostos(daRegiao, false)
-            : '<div class="postos-veredito">🏛️ A ANP não pesquisou posto desta região nesta semana. Toque em um posto abaixo e lance o preço da placa: ele entra nos seus postos cadastrados.</div>';
-          desenharListaPostos($('lista-anp'), daRegiao, abrirPostoPrefill, false);
+            : '<div class="postos-veredito">🏛️ A ANP não pesquisou posto desta região nas últimas semanas. Toque em um posto abaixo e lance o preço da placa: ele entra nos seus postos cadastrados.</div>';
+          if (!mostrados.length) {
+            $('lista-anp').innerHTML = '<div class="vazio"><span class="icone">🔍</span>Nenhum posto encontrado com esse nome ou bairro.<br>Apague a busca para ver a lista toda.</div>';
+          } else {
+            desenharListaPostos($('lista-anp'), mostrados, abrirPostoPrefill, true, 'coletado');
+          }
 
           var resumo = $('postos-resumo');
           var lista = $('lista-postos');
           $('dica-postos').hidden = !estado.postos.length;
           if (!estado.postos.length) {
             resumo.innerHTML = '';
-            lista.innerHTML = '<div class="vazio"><span class="icone">⛽</span>Nenhum posto seu cadastrado ainda.<br>Se você conhece um posto com preço bom que não está na lista da ANP, cadastre aqui com o preço da placa.</div>';
+            lista.innerHTML = '<div class="vazio"><span class="icone">⛽</span>Nenhum posto seu cadastrado ainda.<br>Toque em qualquer posto da lista da ANP acima, lance o preço de hoje da placa e salve: ele aparece aqui. Depois é só tocar nele todo dia e trocar o preço.</div>';
             return;
           }
           resumo.innerHTML = resumoPostos(estado.postos, true);
-          desenharListaPostos(lista, estado.postos, abrirPosto, true);
+          desenharListaPostos(lista, estado.postos, abrirPosto, true, 'visto');
         }
         $('ordenar-gasolina').addEventListener('click', function () { ordenarPor = 'gasolina'; desenharPostos(); });
         $('ordenar-alcool').addEventListener('click', function () { ordenarPor = 'alcool'; desenharPostos(); });
         document.querySelectorAll('.regioes-postos button').forEach(function (b) {
           b.addEventListener('click', function () { regiaoPostos = b.getAttribute('data-regiao'); desenharPostos(); });
+        });
+        $('busca-postos').addEventListener('input', desenharPostos);
+        $('btn-guia-contagem').addEventListener('click', function () {
+          regiaoPostos = 'contagem';
+          ordenarPor = 'gasolina';
+          $('busca-postos').value = '';
+          desenharPostos();
+          $('lista-anp').scrollIntoView({ behavior: 'smooth', block: 'start' });
         });
 
         /* ---------------- abas ---------------- */
@@ -1693,20 +1834,26 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
         function abrirPosto(posto) {
           editandoPostoId = posto ? posto.id : null;
           $('titulo-posto').textContent = posto ? 'Editar posto' : 'Adicionar posto';
+          $('subtitulo-posto').textContent = posto
+            ? 'Troque os preços pelo preço de hoje da placa e toque em Salvar. A data já está como hoje.'
+            : 'Lance o preço do litro que está na placa do posto. Pode deixar um dos dois em branco.';
           mostrarErro('erro-posto', '');
           $('posto-nome').value = posto ? posto.nome : '';
           $('posto-local').value = posto ? (posto.local || '') : '';
           $('posto-gasolina').value = posto && posto.gasolina > 0 ? posto.gasolina.toFixed(3).replace('.', ',') : '';
           $('posto-alcool').value = posto && posto.alcool > 0 ? posto.alcool.toFixed(3).replace('.', ',') : '';
-          $('posto-data').value = posto ? posto.atualizado : hojeISO();
+          $('posto-data').value = hojeISO();
           $('btn-excluir-posto').hidden = !posto;
           abrirFolha('fundo-posto');
         }
         function abrirPostoPrefill(posto) {
           abrirPosto(null);
-          $('titulo-posto').textContent = 'Lançar preço do posto';
+          $('titulo-posto').textContent = 'Atualizar preço de hoje';
+          $('subtitulo-posto').textContent = 'Confira o preço na placa de hoje, troque os valores abaixo e toque em Salvar posto. A data já está como hoje.';
           $('posto-nome').value = posto.nome;
           $('posto-local').value = posto.local || '';
+          $('posto-gasolina').value = posto.gasolina > 0 ? posto.gasolina.toFixed(2).replace('.', ',') : '';
+          $('posto-alcool').value = posto.alcool > 0 ? posto.alcool.toFixed(2).replace('.', ',') : '';
         }
         $('btn-novo-posto').addEventListener('click', function () { abrirPosto(null); });
         $('form-posto').addEventListener('submit', function (ev) {
@@ -1730,12 +1877,23 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
             });
             toast('Posto atualizado ✔');
           } else {
-            estado.postos.push({ id: novoId(), nome: nome, local: local, gasolina: gasolina, alcool: alcool, atualizado: data });
-            toast('Posto adicionado ✔');
+            var jaTem = null;
+            estado.postos.forEach(function (p) {
+              if (p.nome.trim().toLowerCase() === nome.toLowerCase() &&
+                  (p.local || '').trim().toLowerCase() === local.toLowerCase()) jaTem = p;
+            });
+            if (jaTem) {
+              jaTem.gasolina = gasolina; jaTem.alcool = alcool; jaTem.atualizado = data;
+              toast('Preço de hoje atualizado ✔');
+            } else {
+              estado.postos.push({ id: novoId(), nome: nome, local: local, gasolina: gasolina, alcool: alcool, atualizado: data });
+              toast('Posto salvo com o preço de hoje ✔');
+            }
           }
           salvar();
           fecharFolha('fundo-posto');
           desenhar();
+          $('lista-postos').scrollIntoView({ behavior: 'smooth', block: 'start' });
         });
         $('btn-excluir-posto').addEventListener('click', function () {
           var id = editandoPostoId;
