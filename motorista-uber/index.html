@@ -585,6 +585,16 @@
       .backup-cartao .acoes-linha .btn { flex: 1; min-height: 50px; }
       .backup-alerta { background: var(--amber-soft); color: var(--amber-strong); border-radius: 12px; padding: 9px 12px; font-weight: 800; font-size: 13.5px; margin-bottom: 12px; }
       .chip-app { background: var(--card-2); color: var(--indigo); margin-left: 6px; }
+      .loc-veredito { border-radius: 14px; padding: 10px 14px; margin: 10px 0 8px; font-weight: 900; font-size: 18px; }
+      .loc-veredito span { display: block; font-weight: 600; font-size: 13px; margin-top: 2px; }
+      .loc-veredito.alcool { background: var(--teal-soft); color: #0a6e64; border: 2px solid #7fd9cb; }
+      .loc-veredito.gasolina { background: var(--orange-soft); color: var(--orange-dark); border: 2px solid #ffc49a; }
+      .loc-preco.recomendado { outline: 3px solid currentColor; }
+      .loc-preco-gasolina.recomendado { outline-color: var(--orange); }
+      .loc-preco-alcool.recomendado { outline-color: var(--teal); }
+      .loc-preco:not(.recomendado) { opacity: .7; }
+      .loc-outro { font-size: 13.5px; margin: -2px 0 12px; color: var(--ink); }
+      .loc-antigo { background: var(--amber-soft); color: var(--amber-strong); border-radius: 12px; padding: 9px 12px; font-weight: 800; font-size: 13.5px; margin-bottom: 12px; }
     </style>
   </head>
   <body>
@@ -690,12 +700,12 @@
           <div class="hoje-grande num" id="postos-hoje">Hoje é —</div>
           <div class="dia-semana" id="postos-hoje-semana"></div>
           <div class="ultima-anp" id="postos-ultima-anp"></div>
-          <p class="aviso-diario">✅ Esta lista é <strong>conferida todo dia</strong>. Quando a ANP publicar uma pesquisa nova, os preços são trocados aqui no mesmo dia. Amanhã, a data acima já muda sozinha.</p>
+          <p class="aviso-diario">ℹ️ Os preços vêm da <strong>pesquisa semanal da ANP</strong> e são trocados aqui quando a pesquisa nova é colocada no aplicativo. Preço com mais de 7 dias aparece com aviso. <strong>Confira sempre na placa.</strong></p>
         </div>
         <div class="cartao guia-cartao">
           <h2>✏️ Como atualizar o preço todo dia</h2>
           <ol class="guia-passos">
-            <li>Toque em <strong>Contagem</strong> aqui embaixo. O posto mais barato aparece em primeiro: hoje é o <strong>Metro Comércio de Derivados de Petróleo</strong>, na Via Expressa, 223 — Água Branca, gasolina <strong>R$ 6,09</strong> e álcool <strong>R$ 4,08</strong>. Esse preço foi coletado pela ANP em 03/12, então confira na placa: pode ter mudado.</li>
+            <li>Escolha a região aqui embaixo (por exemplo, <strong>Contagem</strong>). O posto mais barato aparece em primeiro, com a data em que a ANP coletou o preço. Se a data for antiga, confira na placa: pode ter mudado.</li>
             <li><strong>Toque no posto</strong>, apague o preço antigo e digite o preço de hoje que está na placa (ex.: 6,09). A data já vem preenchida com o dia de hoje.</li>
             <li>Toque em <strong>Salvar posto</strong>. Ele entra em <strong>“Meus postos cadastrados”</strong>, no fim desta tela, já com o preço de hoje.</li>
             <li>No dia seguinte, <strong>não cadastre de novo</strong>: desça até “Meus postos cadastrados”, toque no posto, troque só os preços e toque em Salvar. Pronto: preço atualizado do dia. ✔</li>
@@ -950,7 +960,7 @@
     <!-- ============ FOLHA: META E CUSTOS ============ -->
     <div class="fundo" id="fundo-config">
       <div class="folha" role="dialog" aria-modal="true" aria-labelledby="titulo-config">
-        <h2 id="titulo-config">🎯 Meta e custos do carro</h2>
+        <h2 id="titulo-config">🎯 Meta e dados do carro</h2>
         <p class="subtitulo">Preencha uma vez só. Dá para mudar quando quiser.</p>
         <div class="erro" id="erro-config"></div>
         <form id="form-config">
@@ -979,6 +989,19 @@
             <div class="ajuda">Um dinheiro guardado a cada km para o desgaste que ainda não virou conta: freio, suspensão, embreagem e a desvalorização do carro. Se não souber, R$ 0,10 por km é um bom começo.</div>
           </div>
           <p class="ajuda">Os pneus já entram sozinhos: o aplicativo divide o valor da última troca pelos km de vida útil.</p>
+
+          <h3 class="config-secao">Consumo do seu carro <span class="opcional">(se souber)</span></h3>
+          <div class="dois-campos">
+            <div class="campo">
+              <label for="config-kml-gasolina">Com gasolina (km/l)</label>
+              <input id="config-kml-gasolina" type="text" inputmode="decimal" placeholder="Ex.: 12" />
+            </div>
+            <div class="campo">
+              <label for="config-kml-alcool">Com álcool (km/l)</label>
+              <input id="config-kml-alcool" type="text" inputmode="decimal" placeholder="Ex.: 8,5" />
+            </div>
+          </div>
+          <div class="ajuda" style="margin-top:-4px">Com isso o aviso dos postos diz se o álcool compensa no <strong>seu</strong> carro, em vez de usar a regra geral dos 70%.</div>
           <div class="acoes">
             <button type="submit" class="btn btn-azul btn-grande">Salvar</button>
             <div class="acoes-linha">
@@ -1751,6 +1774,8 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
           $('config-dias').value = cfg.diasPlanejados ? String(cfg.diasPlanejados) : '';
           $('config-fixos').value = numParaCampo(cfg.fixosMes);
           $('config-reserva').value = numParaCampo(cfg.reservaKm, 2);
+          $('config-kml-gasolina').value = numParaCampo(cfg.kmlGasolina);
+          $('config-kml-alcool').value = numParaCampo(cfg.kmlAlcool);
           abrirFolha('fundo-config');
         }
         function ligarBotoesConfig(caixa) {
@@ -1769,7 +1794,14 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
           if ((meta !== null && meta < 0) || fixos < 0 || reserva < 0) return mostrarErro('erro-config', 'Os valores não podem ser negativos.');
           if (dias < 1 || dias > 31) return mostrarErro('erro-config', 'Os dias que vai rodar no mês precisam ficar entre 1 e 31.');
           if (reserva > 5) return mostrarErro('erro-config', 'A reserva é por km: algo como 0,10 (dez centavos por km).');
-          estado.config = { metaMes: meta, diasPlanejados: Math.round(dias), fixosMes: fixos, reservaKm: reserva };
+          var kmlG = parseNum($('config-kml-gasolina').value);
+          var kmlA = parseNum($('config-kml-alcool').value);
+          if (isNaN(kmlG) || kmlG <= 0) kmlG = null;
+          if (isNaN(kmlA) || kmlA <= 0) kmlA = null;
+          if ((kmlG && kmlG > 40) || (kmlA && kmlA > 40)) return mostrarErro('erro-config', 'O consumo é em km por litro: algo como 12 para gasolina e 8,5 para álcool.');
+          if (kmlG && kmlA && kmlA > kmlG) return mostrarErro('erro-config', 'Confira o consumo: com álcool o carro costuma fazer menos km por litro que com gasolina.');
+          estado.config = { metaMes: meta, diasPlanejados: Math.round(dias), fixosMes: fixos, reservaKm: reserva, kmlGasolina: kmlG, kmlAlcool: kmlA };
+          if (locEstado === 'detectado' && locRegiao) { locRec = recomendacaoDaRegiao(locRegiao); desenharLocalizacao(); }
           salvar();
           fecharFolha('fundo-config');
           desenhar();
@@ -1937,10 +1969,12 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
               (baratoAlc ? '<div style="font-size:13px;font-weight:700;color:#0a6e64">' + escapar(baratoAlc.nome) + '</div>' : '') + '</div>' +
             '</div>';
           if (comVeredito && baratoGas && baratoAlc) {
-            var pct = Math.round(baratoAlc.alcool / baratoGas.gasolina * 100);
-            html += '<div class="postos-veredito">' + (pct <= 70
-              ? '🌽 O álcool compensa: está a ' + pct + '% do preço da gasolina (vale a pena até 70%).'
-              : '⛽ A gasolina compensa: o álcool está a ' + pct + '% do preço dela (só vale a pena até 70%).') + '</div>';
+            var razaoLista = baratoAlc.alcool / baratoGas.gasolina;
+            var lim = Math.round(limiteAlcool() * 100);
+            var pct = pctComparado(razaoLista, limiteAlcool());
+            html += '<div class="postos-veredito">' + (razaoLista <= limiteAlcool()
+              ? '🌽 O álcool compensa: está a ' + pct + '% do preço da gasolina (vale a pena até ' + lim + '%).'
+              : '⛽ A gasolina compensa: o álcool está a ' + pct + '% do preço dela (só vale a pena até ' + lim + '%).') + '</div>';
           }
           return html;
         }
@@ -2078,12 +2112,16 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
            posto com preço na pesquisa, entra o mais barato da cidade dela
            (Eldorado → Contagem; Barreiro → Belo Horizonte). */
         var REGIOES_GPS = [
-          { id: 'contagem', onde: 'em Contagem', nome: 'Contagem', cidade: 'contagem', lat: -19.9317, lon: -44.0539 },
-          { id: 'eldorado', onde: 'no Eldorado, em Contagem', nome: 'Eldorado', cidade: 'contagem', lat: -19.9383, lon: -44.0288 },
-          { id: 'barreiro', onde: 'no Barreiro, em Belo Horizonte', nome: 'Barreiro', cidade: 'bh', lat: -19.9771, lon: -44.0188 },
-          { id: 'betim', onde: 'em Betim', nome: 'Betim', cidade: 'betim', lat: -19.9705, lon: -44.1952 },
-          { id: 'bh', onde: 'em Belo Horizonte', nome: 'Belo Horizonte', cidade: 'bh', lat: -19.9202, lon: -43.9406 }
+          /* raio = até quantos km do ponto central a região vale; fora de
+             todos os raios o aplicativo diz que está fora da área */
+          { id: 'contagem', onde: 'em Contagem', nome: 'Contagem', cidade: 'contagem', lat: -19.9317, lon: -44.0539, raio: 9 },
+          { id: 'eldorado', onde: 'no Eldorado, em Contagem', nome: 'Eldorado', cidade: 'contagem', lat: -19.9383, lon: -44.0288, raio: 3 },
+          { id: 'barreiro', onde: 'no Barreiro, em Belo Horizonte', nome: 'Barreiro', cidade: 'bh', lat: -19.9771, lon: -44.0188, raio: 5.5 },
+          { id: 'betim', onde: 'em Betim', nome: 'Betim', cidade: 'betim', lat: -19.9705, lon: -44.1952, raio: 11 },
+          { id: 'bh', onde: 'em Belo Horizonte', nome: 'Belo Horizonte', cidade: 'bh', lat: -19.9202, lon: -43.9406, raio: 13 }
         ];
+        var MARGEM_TROCA_KM = 1;   /* para trocar de região, a nova precisa estar 1 km mais perto */
+        var DIAS_PRECO_FRESCO = 7; /* preço com mais de 7 dias é tratado como antigo */
         var CIDADE_REGIOES = {
           contagem: ['contagem', 'eldorado'],
           bh: ['bh', 'barreiro'],
@@ -2092,8 +2130,7 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
         var CIDADE_NOME = { contagem: 'Contagem', bh: 'Belo Horizonte', betim: 'Betim' };
         var locEstado = 'inicial'; /* inicial | buscando | detectado | erro */
         var locRegiao = null;
-        var locPosto = null;
-        var locUsouCidade = false;
+        var locRec = null; /* recomendação: combustível que compensa e posto */
         var locErroMsg = '';
         var locWatchId = null;
         var locForcarFiltro = false;
@@ -2107,21 +2144,86 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
             Math.sin(dLon / 2) * Math.sin(dLon / 2);
           return 6371 * 2 * Math.asin(Math.sqrt(a));
         }
-        function regiaoMaisProxima(lat, lon) {
-          var melhor = null, menorDist = Infinity;
-          REGIOES_GPS.forEach(function (r) {
-            var d = distanciaKm(lat, lon, r.lat, r.lon);
-            if (d < menorDist) { menorDist = d; melhor = r; }
-          });
-          return melhor;
+        /* Descobre a região pela posição. Só vale uma região se o ponto estiver
+           dentro do raio dela; fora de todas, devolve null (fora da área).
+           Para não ficar trocando na divisa por causa do GPS oscilando, a
+           região atual é mantida enquanto o ponto ainda estiver perto dela,
+           a menos que a nova esteja pelo menos 1 km mais perto. */
+        function regiaoPorPosicao(lat, lon, atual) {
+          var lista = REGIOES_GPS.map(function (r) { return { r: r, d: distanciaKm(lat, lon, r.lat, r.lon) }; });
+          var dentro = lista.filter(function (x) { return x.d <= x.r.raio; })
+            .sort(function (a, b) { return a.d - b.d; });
+          if (atual) {
+            var naAtual = lista.filter(function (x) { return x.r.id === atual.id; })[0];
+            if (naAtual && naAtual.d <= naAtual.r.raio + MARGEM_TROCA_KM) {
+              var nova = dentro[0];
+              if (!nova || nova.r.id === atual.id || nova.d > naAtual.d - MARGEM_TROCA_KM) return atual;
+            }
+          }
+          return dentro.length ? dentro[0].r : null;
         }
-        function postoMaisBaratoDaRegiao(regiao) {
-          var daRegiao = POSTOS_ANP.filter(function (p) { return p.regiao === regiao.id; });
-          var barato = maisBaratoEm(daRegiao, 'gasolina');
-          if (barato) return { posto: barato, usouCidade: false };
-          var idsCidade = CIDADE_REGIOES[regiao.cidade] || [regiao.id];
-          var daCidade = POSTOS_ANP.filter(function (p) { return idsCidade.indexOf(p.regiao) >= 0; });
-          return { posto: maisBaratoEm(daCidade, 'gasolina'), usouCidade: true };
+        /* porcentagem para mostrar; se arredondada ficar igual ao limite,
+           mostra uma casa decimal (ex.: 70,3% contra 70%) */
+        function pctComparado(razao, limite) {
+          var p = Math.round(razao * 100);
+          if (p === Math.round(limite * 100) && Math.abs(razao - limite) > 0.0001) return (razao * 100).toFixed(1).replace('.', ',');
+          return String(p);
+        }
+        function idadeDias(iso) {
+          if (!iso) return 999;
+          return Math.round((dataDeISO(hojeISO()) - dataDeISO(iso)) / 86400000);
+        }
+        /* Até quantos % do preço da gasolina o álcool compensa. Com o consumo
+           do carro lançado, usa a conta do próprio carro; sem, usa os 70%. */
+        function limiteAlcool() {
+          var c = estado.config || {};
+          if (c.kmlGasolina > 0 && c.kmlAlcool > 0) return c.kmlAlcool / c.kmlGasolina;
+          return 0.70;
+        }
+        /* Escolhe o que recomendar na região: qual combustível compensa e em
+           qual posto, dando preferência a preços da última semana. */
+        function recomendacaoDaRegiao(regiao) {
+          var comPreco = function (p) { return p.gasolina > 0 || p.alcool > 0; };
+          var base = POSTOS_ANP.filter(function (p) { return p.regiao === regiao.id && comPreco(p); });
+          var usouCidade = false;
+          if (!base.length) {
+            var idsCidade = CIDADE_REGIOES[regiao.cidade] || [regiao.id];
+            base = POSTOS_ANP.filter(function (p) { return idsCidade.indexOf(p.regiao) >= 0 && comPreco(p); });
+            usouCidade = true;
+          }
+          var frescos = base.filter(function (p) { return idadeDias(p.atualizado) <= DIAS_PRECO_FRESCO; });
+          var todosAntigos = !frescos.length;
+          var usar = todosAntigos ? base : frescos;
+          var gas = maisBaratoEm(usar, 'gasolina');
+          var alc = maisBaratoEm(usar, 'alcool');
+          var limite = limiteAlcool();
+          var razao = gas && alc ? alc.alcool / gas.gasolina : null;
+          var combustivel = 'gasolina';
+          if ((razao !== null && razao <= limite) || (!gas && alc)) combustivel = 'alcool';
+          return {
+            posto: combustivel === 'alcool' ? alc : gas,
+            combustivel: combustivel,
+            postoGasolina: gas,
+            postoAlcool: alc,
+            razao: razao,
+            limite: limite,
+            usouCidade: usouCidade,
+            todosAntigos: todosAntigos
+          };
+        }
+        /* "Metro Comércio de Derivados de Petróleo" vira "Posto Metro";
+           "Auto Posto Monte Carmo" vira "Posto Monte Carmo". */
+        function nomeCurto(nome) {
+          var n = String(nome || '').replace(/\s*\(n[ºo°]\s*\d+\)\s*$/i, '');
+          n = n.replace(/\s+(Comércio|Comercio|Distribuidora|Combustíveis|Combustiveis|Ltda)\b.*$/i, '');
+          n = n.replace(/^Auto\s+Posto\s+/i, 'Posto ');
+          if (!/^(Posto|Rede)\b/i.test(n)) n = 'Posto ' + n;
+          return n.trim();
+        }
+        /* do texto "Bandeira · Rua X, 100 — Bairro, Cidade" tira o bairro */
+        function bairroDoPosto(posto) {
+          var m = String(posto.local || '').match(/—\s*([^,]+)/);
+          return m ? m[1].trim() : '';
         }
         /* ---------------- aviso sonoro do posto mais barato ----------------
            Quando o GPS detecta uma região nova (ou o posto mais barato da
@@ -2185,9 +2287,24 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
           if (!centavos) return numeroPorExtenso(reais) + (reais === 1 ? ' real' : ' reais');
           return numeroPorExtenso(reais) + ' e ' + numeroPorExtenso(centavos);
         }
-        function anunciarPosto(regiao, posto, forcar) {
-          if (!avisoSonoro || !regiao || !posto) return;
-          var chave = regiao.id + '|' + posto.nome + '|' + posto.gasolina + '|' + posto.alcool;
+        function fraseDoAviso(regiao, rec) {
+          var posto = rec.posto;
+          var bairro = bairroDoPosto(posto);
+          var preco = rec.combustivel === 'alcool' ? posto.alcool : posto.gasolina;
+          var frase = 'Você está ' + regiao.onde + '. ';
+          if (rec.postoGasolina && rec.postoAlcool) {
+            frase += rec.combustivel === 'alcool' ? 'Compensa álcool. ' : 'Compensa gasolina. ';
+          }
+          frase += nomeCurto(posto.nome) + (bairro ? ', no bairro ' + bairro : '') + ', ' +
+            (rec.combustivel === 'alcool' ? 'álcool a ' : 'gasolina a ') + precoPorExtenso(preco) + '.';
+          var dias = idadeDias(posto.atualizado);
+          if (dias > DIAS_PRECO_FRESCO && dias < 999) frase += ' Preço de ' + dias + ' dias atrás, confira na placa.';
+          return frase;
+        }
+        function anunciarPosto(regiao, rec, forcar) {
+          if (!avisoSonoro || !regiao || !rec || !rec.posto) return;
+          var posto = rec.posto;
+          var chave = regiao.id + '|' + rec.combustivel + '|' + posto.nome + '|' + posto.gasolina + '|' + posto.alcool;
           if (!forcar && chave === ultimoAvisoChave) return;
           if (document.hidden) { avisoPendenteChave = chave; return; }
           avisoPendenteChave = null;
@@ -2202,10 +2319,7 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
           }
           try { if (navigator.vibrate) navigator.vibrate([200, 100, 200]); } catch (e) { /* sem vibração */ }
           tocarAlerta();
-          var frase = 'Você está ' + regiao.onde + '. Posto mais barato: ' + posto.nome;
-          if (posto.gasolina > 0) frase += ', gasolina ' + precoPorExtenso(posto.gasolina);
-          if (posto.alcool > 0) frase += ', álcool ' + precoPorExtenso(posto.alcool);
-          frase += '.';
+          var frase = fraseDoAviso(regiao, rec);
           try {
             if ('speechSynthesis' in window) {
               window.speechSynthesis.cancel();
@@ -2234,29 +2348,50 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
         }
         function desenharLocalizacao() {
           var caixa = $('localizacao-cartao');
-          if (locEstado === 'detectado' && locRegiao && locPosto) {
-            var idade = locPosto.atualizado ? idadePreco(locPosto.atualizado) : '';
+          if (locEstado === 'detectado' && locRegiao && locRec && locRec.posto) {
+            var rec = locRec, posto = rec.posto;
+            var ehAlcool = rec.combustivel === 'alcool';
+            var dias = idadeDias(posto.atualizado);
+            var antigo = dias > DIAS_PRECO_FRESCO && dias < 999;
+            var veredito = '';
+            if (rec.razao !== null) {
+              var lim = Math.round(rec.limite * 100), pct = pctComparado(rec.razao, rec.limite);
+              veredito = '<div class="loc-veredito ' + (ehAlcool ? 'alcool' : 'gasolina') + '">' +
+                (ehAlcool ? '🌽 Compensa ÁLCOOL' : '⛽ Compensa GASOLINA') +
+                '<span>O álcool mais barato daqui está a ' + pct + '% do preço da gasolina. ' +
+                (ehAlcool ? 'Vale a pena até ' : 'Só vale a pena até ') + lim + '%' +
+                (rec.limite !== 0.70 ? ' no seu carro' : '') + '.</span></div>';
+            }
+            var outro = ehAlcool ? rec.postoGasolina : rec.postoAlcool;
+            var linhaOutro = outro && outro !== posto
+              ? '<p class="loc-outro">' + (ehAlcool ? '⛽ Gasolina mais barata: ' : '🌽 Álcool mais barato: ') +
+                '<strong>' + escapar(nomeCurto(outro.nome)) + '</strong>' + (bairroDoPosto(outro) ? ', ' + escapar(bairroDoPosto(outro)) : '') +
+                ' · ' + precoFmt(ehAlcool ? outro.gasolina : outro.alcool) + '</p>'
+              : '';
             caixa.innerHTML =
               '<div class="loc-onde">📍 Você está ' + escapar(locRegiao.onde) + '</div>' +
-              '<div class="loc-posto-nome">★ Posto mais barato aí: ' + escapar(locPosto.nome) + '</div>' +
-              '<div class="loc-posto-local">' + escapar(locPosto.local || '') + '</div>' +
+              veredito +
+              '<div class="loc-posto-nome">★ ' + escapar(nomeCurto(posto.nome)) + '</div>' +
+              '<div class="loc-posto-local">' + escapar(posto.local || '') + '</div>' +
               '<div class="loc-precos">' +
-                '<div class="loc-preco loc-preco-gasolina"><div class="rotulo">⛽ GASOLINA</div>' +
-                  '<div class="valor num">' + (locPosto.gasolina > 0 ? precoFmt(locPosto.gasolina) : '—') + '</div></div>' +
-                '<div class="loc-preco loc-preco-alcool"><div class="rotulo">🌽 ÁLCOOL</div>' +
-                  '<div class="valor num">' + (locPosto.alcool > 0 ? precoFmt(locPosto.alcool) : '—') + '</div></div>' +
+                '<div class="loc-preco loc-preco-gasolina' + (!ehAlcool ? ' recomendado' : '') + '"><div class="rotulo">⛽ GASOLINA</div>' +
+                  '<div class="valor num">' + (posto.gasolina > 0 ? precoFmt(posto.gasolina) : '—') + '</div></div>' +
+                '<div class="loc-preco loc-preco-alcool' + (ehAlcool ? ' recomendado' : '') + '"><div class="rotulo">🌽 ÁLCOOL</div>' +
+                  '<div class="valor num">' + (posto.alcool > 0 ? precoFmt(posto.alcool) : '—') + '</div></div>' +
               '</div>' +
+              linhaOutro +
+              (antigo
+                ? '<div class="loc-antigo">⚠️ Preço de ' + dias + ' dias atrás (pesquisa da ANP de ' + dataCurta(posto.atualizado) + '). ' +
+                  (rec.todosAntigos ? 'Não há preço mais novo nesta região. ' : '') + 'Confira na placa antes de abastecer.</div>'
+                : '') +
               '<p class="loc-nota">' +
-                (locUsouCidade
+                (rec.usouCidade
                   ? 'A ANP ainda não pesquisou preço de posto ' + (locRegiao.id === 'eldorado' ? 'no Eldorado' : 'no Barreiro') +
                     ' nas últimas semanas, então este é o mais barato de ' + CIDADE_NOME[locRegiao.cidade] + '. '
                   : '') +
-                (locPosto.atualizado
-                  ? 'Preço coletado pela ANP em ' + dataCurta(locPosto.atualizado) + idade +
-                    (idade.indexOf('confira') >= 0 ? '. ' : '. Confira na placa. ')
-                  : '') +
+                (!antigo && posto.atualizado ? 'Preço coletado pela ANP em ' + dataCurta(posto.atualizado) + idadePreco(posto.atualizado) + '. Confira na placa. ' : '') +
                 'A lista aqui embaixo já está filtrada para ' + escapar(locRegiao.nome) +
-                ', do mais barato para o mais caro. Se você mudar de cidade, este cartão troca sozinho.</p>' +
+                ', do mais barato para o mais caro. Se você mudar de região, este cartão troca sozinho.</p>' +
               '<div class="loc-acoes">' +
                 '<button class="btn btn-verde" id="btn-loc-lista">Ver os postos daí na lista</button>' +
                 '<button class="btn btn-fantasma" id="btn-localizacao">📍 Verificar de novo</button>' +
@@ -2264,6 +2399,12 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
             $('btn-loc-lista').addEventListener('click', function () {
               $('lista-anp').scrollIntoView({ behavior: 'smooth', block: 'start' });
             });
+          } else if (locEstado === 'fora') {
+            caixa.innerHTML =
+              '<h2>📍 Você está fora da área dos postos</h2>' +
+              '<p>O aplicativo tem preços de <strong>Contagem, Eldorado, Barreiro, Betim e Belo Horizonte</strong>, e a sua localização está longe dessas regiões. ' +
+              'Quando você entrar numa delas, o cartão muda sozinho e o aviso toca. A lista completa continua aqui embaixo.</p>' +
+              '<button class="btn btn-fantasma btn-grande" id="btn-localizacao">📍 Verificar de novo</button>' + botaoSomHTML();
           } else if (locEstado === 'buscando') {
             caixa.innerHTML =
               '<h2>📍 Posto mais barato onde você está</h2>' +
@@ -2296,8 +2437,8 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
               if (avisoSonoro) {
                 desbloquearAudio();
                 desenharLocalizacao();
-                if (locEstado === 'detectado' && locRegiao && locPosto) {
-                  anunciarPosto(locRegiao, locPosto, true);
+                if (locEstado === 'detectado' && locRegiao && locRec) {
+                  anunciarPosto(locRegiao, locRec, true);
                 } else {
                   tocarAlerta();
                   toast('🔔 Aviso sonoro ligado');
@@ -2311,25 +2452,37 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
           }
         }
         function aoLocalizar(pos) {
-          var regiao = regiaoMaisProxima(pos.coords.latitude, pos.coords.longitude);
-          var resultado = postoMaisBaratoDaRegiao(regiao);
+          var regiao = regiaoPorPosicao(pos.coords.latitude, pos.coords.longitude, locEstado === 'detectado' ? locRegiao : null);
+          if (!regiao) {
+            /* longe de todas as regiões: não avisa nada nem filtra a lista */
+            if (locEstado !== 'fora') {
+              locEstado = 'fora';
+              locRegiao = null;
+              locRec = null;
+              desenharLocalizacao();
+            }
+            locForcarFiltro = false;
+            return;
+          }
+          var resultado = recomendacaoDaRegiao(regiao);
           var jaDetectado = locEstado === 'detectado';
           var mudou = !locRegiao || locRegiao.id !== regiao.id;
-          var postoMudou = !!resultado.posto && (!locPosto ||
-            locPosto.nome !== resultado.posto.nome ||
-            locPosto.gasolina !== resultado.posto.gasolina ||
-            locPosto.alcool !== resultado.posto.alcool);
+          var antes = locRec && locRec.posto;
+          var postoMudou = !!resultado.posto && (!antes ||
+            locRec.combustivel !== resultado.combustivel ||
+            antes.nome !== resultado.posto.nome ||
+            antes.gasolina !== resultado.posto.gasolina ||
+            antes.alcool !== resultado.posto.alcool);
           if (jaDetectado && !mudou && !postoMudou && !locForcarFiltro) {
             /* a mudança já tinha sido detectada com a página escondida
                atrás do Uber: o aviso ficou pendente e toca agora */
             if (avisoPendenteChave && avisoPendenteChave !== ultimoAvisoChave) {
-              anunciarPosto(regiao, resultado.posto, true);
+              anunciarPosto(regiao, resultado, true);
             }
             return;
           }
           locRegiao = regiao;
-          locPosto = resultado.posto;
-          locUsouCidade = resultado.usouCidade;
+          locRec = resultado;
           locEstado = 'detectado';
           desenharLocalizacao();
           if (mudou || locForcarFiltro) {
@@ -2344,16 +2497,16 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
           /* avisa só na primeira detecção, em região nova ou se o mais
              barato mudar; "Verificar de novo" na mesma região não repete */
           if (!jaDetectado || mudou || postoMudou) {
-            anunciarPosto(regiao, resultado.posto, false);
+            anunciarPosto(regiao, resultado, false);
           }
           locForcarFiltro = false;
         }
         function aoErrarLocalizacao(erro) {
-          if (locEstado === 'detectado') {
+          if (locEstado === 'detectado' || locEstado === 'fora') {
             /* já sabe onde está: mantém o cartão, mas um aviso que ficou
                pendente atrás do Uber ainda toca ao voltar */
-            if (avisoPendenteChave && avisoPendenteChave !== ultimoAvisoChave && locRegiao && locPosto) {
-              anunciarPosto(locRegiao, locPosto, true);
+            if (avisoPendenteChave && avisoPendenteChave !== ultimoAvisoChave && locRegiao && locRec) {
+              anunciarPosto(locRegiao, locRec, true);
             }
             return;
           }
