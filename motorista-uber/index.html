@@ -4,7 +4,15 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
-    <link rel="icon" href="data:," />
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta name="theme-color" content="#0e9f5a" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Motorista" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="description" content="Controle de ganhos, gasolina, gastos do carro, meta do mês e posto mais barato para motoristas de aplicativo." />
     <title>Motorista Uber</title>
     <style>
       :root {
@@ -584,6 +592,18 @@
       .backup-cartao .acoes-linha { display: flex; gap: 10px; }
       .backup-cartao .acoes-linha .btn { flex: 1; min-height: 50px; }
       .backup-alerta { background: var(--amber-soft); color: var(--amber-strong); border-radius: 12px; padding: 9px 12px; font-weight: 800; font-size: 13.5px; margin-bottom: 12px; }
+      .instalar-cartao { display: flex; align-items: center; gap: 12px; background: linear-gradient(135deg, #0e9f5a, #0d7f74); color: #fff; border-radius: 18px; padding: 12px 14px; margin-bottom: 14px; box-shadow: var(--shadow); }
+      .instalar-cartao img { width: 48px; height: 48px; border-radius: 12px; flex: 0 0 auto; box-shadow: 0 2px 8px rgba(0,0,0,.2); }
+      .instalar-cartao .texto { flex: 1; min-width: 0; font-size: 13.5px; line-height: 1.35; }
+      .instalar-cartao .texto strong { display: block; font-size: 15.5px; }
+      .instalar-cartao .botoes { display: flex; flex-direction: column; gap: 6px; flex: 0 0 auto; }
+      .instalar-cartao .btn-instalar { background: #fff; color: var(--green-dark); border: 0; border-radius: 12px; padding: 10px 14px; font-weight: 900; font-size: 15px; box-shadow: 0 2px 6px rgba(0,0,0,.15); }
+      .instalar-cartao .btn-depois { background: none; border: 0; color: #d1fae5; font-size: 12.5px; font-weight: 700; text-decoration: underline; padding: 0; }
+      .passos-instalar { margin: 0 0 6px; padding-left: 24px; font-size: 15.5px; }
+      .passos-instalar li { margin-bottom: 12px; }
+      .passos-instalar li::marker { font-weight: 900; color: var(--green-dark); }
+      .icone-passo { display: inline-flex; align-items: center; justify-content: center; min-width: 30px; height: 30px; padding: 0 6px; border-radius: 8px; background: var(--card-2); border: 1px solid var(--line); font-weight: 900; vertical-align: middle; margin: 0 2px; }
+      .instalar-aviso { background: var(--amber-soft); color: var(--amber-strong); border-radius: 12px; padding: 10px 12px; font-weight: 700; font-size: 13.5px; margin: 8px 0 4px; }
       .chip-app { background: var(--card-2); color: var(--indigo); margin-left: 6px; }
       .loc-veredito { border-radius: 14px; padding: 10px 14px; margin: 10px 0 8px; font-weight: 900; font-size: 18px; }
       .loc-veredito span { display: block; font-weight: 600; font-size: 13px; margin-top: 2px; }
@@ -608,6 +628,8 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/></svg>
         </button>
       </header>
+
+      <div id="instalar-banner"></div>
 
       <div class="mes-bar" id="mes-bar">
         <button id="mes-anterior" aria-label="Mês anterior">‹</button>
@@ -1012,11 +1034,23 @@
       </div>
     </div>
 
+    <!-- ============ FOLHA: INSTALAR ============ -->
+    <div class="fundo" id="fundo-instalar">
+      <div class="folha" role="dialog" aria-modal="true" aria-labelledby="titulo-instalar">
+        <h2 id="titulo-instalar">📲 Instalar o aplicativo</h2>
+        <p class="subtitulo">Não precisa de loja nem de cadastro. O ícone aparece na tela do celular, igual aos outros aplicativos.</p>
+        <div id="instalar-passos"></div>
+        <div class="acoes">
+          <button class="btn btn-fantasma" data-fechar="fundo-instalar">Entendi</button>
+        </div>
+      </div>
+    </div>
+
     <!-- ============ FOLHA: QR CODE ============ -->
     <div class="fundo" id="fundo-qr">
       <div class="folha" role="dialog" aria-modal="true" aria-labelledby="titulo-qr">
         <h2 id="titulo-qr">Compartilhar o aplicativo</h2>
-        <p class="subtitulo">Mostre este QR Code para outro motorista apontar a câmera do celular, ou copie o link e mande no WhatsApp.</p>
+        <p class="subtitulo">Mostre este QR Code para outro motorista apontar a câmera do celular, ou copie o link e mande no WhatsApp. Quando ele abrir, é só tocar em <strong>Instalar</strong> para o aplicativo ir para a tela do celular.</p>
         <div class="qr-caixa"><div class="qr-moldura" id="qr-desenho"></div></div>
         <p class="qr-link" id="qr-link"></p>
         <div class="acoes">
@@ -2957,6 +2991,91 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
           catch (e) { toast('Segure o dedo no link para copiar'); }
           document.body.removeChild(ta);
         }
+
+        /* ---------------- instalar como aplicativo ----------------
+           Android (Chrome, Samsung, Edge): o navegador oferece a instalação
+           e o botão abre a janela dele. iPhone: a Apple não deixa um botão
+           instalar, então mostramos o passo a passo do "Adicionar à Tela de
+           Início". Instalado, o app abre em tela cheia e não mostra o aviso. */
+        var pedidoInstalacao = null;
+        function estaInstalado() {
+          return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+            window.navigator.standalone === true;
+        }
+        function ehIphone() {
+          var ua = navigator.userAgent || '';
+          return /iphone|ipad|ipod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+        }
+        function desenharInstalar() {
+          var caixa = $('instalar-banner');
+          var dispensado = estado.instalarDispensado && idadeDias(estado.instalarDispensado) < 7;
+          if (estaInstalado() || dispensado) { caixa.innerHTML = ''; return; }
+          caixa.innerHTML = '<div class="instalar-cartao">' +
+            '<img src="icon-192.png" alt="" />' +
+            '<div class="texto"><strong>Instale o aplicativo</strong>Fica na tela do celular, abre em tela cheia e funciona sem internet. Grátis, sem loja.</div>' +
+            '<div class="botoes"><button class="btn-instalar" id="btn-instalar">Instalar</button>' +
+            '<button class="btn-depois" id="btn-instalar-depois">Agora não</button></div></div>';
+          $('btn-instalar').addEventListener('click', instalarApp);
+          $('btn-instalar-depois').addEventListener('click', function () {
+            estado.instalarDispensado = hojeISO();
+            salvar();
+            desenharInstalar();
+            toast('Tudo bem. O botão volta daqui a 7 dias.');
+          });
+        }
+        function instalarApp() {
+          if (pedidoInstalacao) {
+            var pedido = pedidoInstalacao;
+            pedidoInstalacao = null;
+            pedido.prompt();
+            pedido.userChoice.then(function (r) {
+              if (r && r.outcome === 'accepted') toast('Instalando… o ícone vai aparecer na tela do celular ✔');
+            });
+            return;
+          }
+          var temDados = !estado.exemplo && (estado.dias.length || estado.gastos.length);
+          var html;
+          if (ehIphone()) {
+            html = '<ol class="passos-instalar">' +
+              '<li>Abra este link no <strong>Safari</strong> (o navegador da bússola azul).</li>' +
+              '<li>Toque no botão <span class="icone-passo">⬆️</span> <strong>Compartilhar</strong>, na barra de baixo da tela.</li>' +
+              '<li>Role a lista e toque em <strong>Adicionar à Tela de Início</strong> <span class="icone-passo">➕</span>.</li>' +
+              '<li>Toque em <strong>Adicionar</strong>, no canto de cima. Pronto: o ícone <strong>Motorista</strong> aparece na tela do iPhone.</li>' +
+              '</ol>' +
+              (temDados
+                ? '<div class="instalar-aviso">⚠️ No iPhone, o aplicativo instalado começa vazio: ele não enxerga o que foi lançado aqui no Safari. ' +
+                  'Antes de instalar, desça até <strong>Cópia de segurança</strong>, toque em <strong>Baixar cópia</strong> e, depois de abrir o aplicativo instalado, toque em <strong>Recuperar</strong>.</div>'
+                : '');
+          } else {
+            html = '<ol class="passos-instalar">' +
+              '<li>Toque nos <span class="icone-passo">⋮</span> <strong>três pontinhos</strong> do navegador (no canto de cima, no Chrome).</li>' +
+              '<li>Toque em <strong>Instalar aplicativo</strong> ou <strong>Adicionar à tela inicial</strong>.</li>' +
+              '<li>Confirme em <strong>Instalar</strong>. Pronto: o ícone <strong>Motorista</strong> aparece na tela do celular.</li>' +
+              '</ol>' +
+              '<p class="ajuda">Se a opção não aparecer, abra este link no <strong>Google Chrome</strong>. Os seus números continuam aqui: o aplicativo instalado usa os mesmos dados.</p>';
+          }
+          $('instalar-passos').innerHTML = html;
+          abrirFolha('fundo-instalar');
+        }
+        window.addEventListener('beforeinstallprompt', function (ev) {
+          ev.preventDefault(); /* guarda para abrir quando ele tocar em Instalar */
+          pedidoInstalacao = ev;
+        });
+        window.addEventListener('appinstalled', function () {
+          pedidoInstalacao = null;
+          desenharInstalar();
+          toast('Aplicativo instalado ✔ Procure o ícone Motorista na tela do celular');
+        });
+        if ('serviceWorker' in navigator) {
+          window.addEventListener('load', function () {
+            navigator.serviceWorker.register('sw.js', { scope: './' }).catch(function () { /* sem modo offline */ });
+          });
+        }
+        /* instalado, pede ao celular para não apagar os dados sozinho */
+        if (estaInstalado() && navigator.storage && navigator.storage.persist) {
+          try { navigator.storage.persist(); } catch (e) { /* sem suporte */ }
+        }
+        desenharInstalar();
 
         /* ---------------- início ---------------- */
         function atualizarDataTopo() {

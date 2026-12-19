@@ -1,14 +1,55 @@
 {
   "redirects": [
-    { "source": "/", "destination": "/src/index.html", "permanent": false }
+    {
+      "source": "/",
+      "destination": "/src/index.html",
+      "permanent": false
+    }
   ],
   "headers": [
-    { "source": "/src/sw.js", "headers": [
-      { "key": "Cache-Control", "value": "no-cache" },
-      { "key": "Service-Worker-Allowed", "value": "/src/" }
-    ] },
-    { "source": "/src/manifest.webmanifest", "headers": [
-      { "key": "Content-Type", "value": "application/manifest+json; charset=utf-8" }
-    ] }
+    {
+      "source": "/src/sw.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        },
+        {
+          "key": "Service-Worker-Allowed",
+          "value": "/src/"
+        }
+      ]
+    },
+    {
+      "source": "/src/manifest.webmanifest",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/manifest+json; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "source": "/motorista-uber/sw.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        },
+        {
+          "key": "Service-Worker-Allowed",
+          "value": "/motorista-uber/"
+        }
+      ]
+    },
+    {
+      "source": "/motorista-uber/manifest.webmanifest",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/manifest+json; charset=utf-8"
+        }
+      ]
+    }
   ]
 }

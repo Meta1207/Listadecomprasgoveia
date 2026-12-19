@@ -1,0 +1,19 @@
+{
+  "id": "/motorista-uber/",
+  "name": "Motorista Uber — Meu controle",
+  "short_name": "Motorista",
+  "description": "Controle de ganhos, gasolina, gastos do carro, meta do mês e posto mais barato para motoristas de aplicativo.",
+  "lang": "pt-BR",
+  "start_url": "/motorista-uber/",
+  "scope": "/motorista-uber/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fdf6ec",
+  "theme_color": "#0e9f5a",
+  "categories": ["finance", "productivity", "navigation"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
