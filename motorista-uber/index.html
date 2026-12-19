@@ -680,7 +680,6 @@
         <button class="btn btn-verde btn-grande" id="btn-lancar-dia-resumo" style="margin-bottom:14px">+ Lançar o dia de hoje</button>
         <div id="resumo-apps"></div>
         <div id="resumo-semana"></div>
-        <div id="resumo-backup"></div>
         <input type="file" id="input-backup" accept=".json,application/json" hidden />
       </section>
 
@@ -1269,7 +1268,6 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
           desenharCustoReal();
           desenharApps();
           desenharSemana();
-          desenharBackup();
           desenharDias();
           desenharCarro();
           desenharPneus();
@@ -3043,8 +3041,7 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
               '<li>Toque em <strong>Adicionar</strong>, no canto de cima. Pronto: o ícone <strong>Motorista</strong> aparece na tela do iPhone.</li>' +
               '</ol>' +
               (temDados
-                ? '<div class="instalar-aviso">⚠️ No iPhone, o aplicativo instalado começa vazio: ele não enxerga o que foi lançado aqui no Safari. ' +
-                  'Antes de instalar, desça até <strong>Cópia de segurança</strong>, toque em <strong>Baixar cópia</strong> e, depois de abrir o aplicativo instalado, toque em <strong>Recuperar</strong>.</div>'
+                ? '<div class="instalar-aviso">⚠️ No iPhone, o aplicativo instalado começa vazio: ele não enxerga o que foi lançado aqui no Safari. O melhor é instalar logo e lançar tudo direto no aplicativo.</div>'
                 : '');
           } else {
             html = '<ol class="passos-instalar">' +
