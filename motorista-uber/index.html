@@ -618,7 +618,6 @@
 
       /* ---------- topo: botões ---------- */
       .topo-botoes { display: flex; gap: 8px; flex: 0 0 auto; }
-      .btn-calc { background: linear-gradient(135deg, #17c46c, #0d9488); box-shadow: 0 6px 16px rgba(14, 159, 90, .35); font-size: 22px; }
       .btn-tema { background: linear-gradient(135deg, #334155, #0f172a); box-shadow: 0 6px 16px rgba(15, 23, 42, .3); font-size: 21px; }
       .ordenar-postos button.ativa-perto { background: linear-gradient(135deg, #3b82f6, #7c3aed); color: #fff; }
       .dois-botoes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
@@ -640,21 +639,9 @@
       .hoje-meta.batida { color: var(--green-dark); }
       .hoje-barra { height: 12px; border-radius: 999px; background: #fff; border: 2px solid var(--line); overflow: hidden; margin: 0 0 6px; }
       .hoje-barra > div { height: 100%; background: linear-gradient(90deg, #17c46c, #0d9488); border-radius: 999px; }
-      .hoje-acoes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      .hoje-acoes { display: grid; grid-template-columns: 1fr; gap: 10px; }
       .hoje-acoes .btn { min-height: 52px; padding: 8px 10px; }
       .btn-vermelho { background: linear-gradient(135deg, #f0527a, #e63b4e); color: #fff; }
-      /* ---------- calculadora ---------- */
-      .corrida-res { border-radius: 16px; padding: 14px 16px; margin: 4px 0 14px; border: 2px solid var(--line); background: var(--card-2); }
-      .corrida-res .veredito { font-size: 22px; font-weight: 900; margin-bottom: 6px; }
-      .corrida-res.verde { background: var(--green-soft); border-color: #8ee5b5; }
-      .corrida-res.verde .veredito { color: var(--green-dark); }
-      .corrida-res.amarelo { background: var(--amber-soft); border-color: #ffd97a; }
-      .corrida-res.amarelo .veredito { color: var(--amber-strong); }
-      .corrida-res.vermelho { background: var(--red-soft); border-color: #ffb3c0; }
-      .corrida-res.vermelho .veredito { color: var(--red); }
-      .corrida-linha { display: flex; justify-content: space-between; gap: 10px; font-size: 14.5px; padding: 4px 0; border-top: 1px dashed rgba(0,0,0,.12); color: var(--ink); }
-      .corrida-linha strong { white-space: nowrap; }
-      .corrida-dica { font-size: 12.5px; color: var(--muted); margin: 8px 0 0; }
       /* ---------- abastecimento, consumo, manutenção ---------- */
       .litros-calc { font-size: 14px; font-weight: 800; color: var(--orange-dark); margin: -6px 0 12px; min-height: 1em; }
       .caixa-marcar { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 15px; margin: 4px 0 2px; }
@@ -708,7 +695,6 @@
       .escuro .btn-fantasma, .escuro .pneu-numeros > div, .escuro .lucro-real > div, .escuro .custo-total,
       .escuro .loc-preco, .escuro .loc-som, .escuro .anp-cidade, .escuro .anp-media, .escuro .regioes-postos button:not(.ativa),
       .escuro .ordenar-postos, .escuro .hoje-numeros > div, .escuro .consumo-numeros > div, .escuro .loc-perto,
-      .escuro .manut-item, .escuro .meta-barra, .escuro .hoje-barra, .escuro .progresso, .escuro .corrida-res:not(.verde):not(.amarelo):not(.vermelho) {
         background: var(--card) !important; color: var(--ink);
       }
       .escuro .folha { background: #161c29 !important; }
@@ -729,10 +715,6 @@
       .escuro .banner-exemplo, .escuro .aviso-amarelo { border-color: #8a6a16; }
       .escuro .postos-veredito, .escuro .loc-antigo, .escuro .instalar-aviso, .escuro .loc-veredito { filter: brightness(.85); }
       .escuro .meta-barra .marca-ritmo { background: #fff; }
-      .escuro .corrida-linha { border-top-color: rgba(255,255,255,.14); }
-      .escuro .corrida-res.verde, .escuro .corrida-res.amarelo, .escuro .corrida-res.vermelho { color: #1f2430; }
-      .escuro .corrida-res .corrida-linha { color: #1f2430; }
-      .escuro .corrida-res .corrida-dica { color: #4b5563; }
       .escuro .item:active { background: var(--card-2) !important; }
       .escuro header.topo h1 { filter: brightness(1.6); }
     </style>
@@ -745,7 +727,6 @@
           <div class="hoje" id="hoje-texto"></div>
         </div>
         <div class="topo-botoes">
-          <button class="btn-qr btn-calc" id="btn-calc" aria-label="Calcular se a corrida vale a pena">🧮</button>
           <button class="btn-qr btn-tema" id="btn-tema" aria-label="Trocar entre tema claro e escuro">🌙</button>
           <button class="btn-qr" id="btn-qr" aria-label="Mostrar QR Code do aplicativo para compartilhar">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/></svg>
@@ -1160,42 +1141,6 @@
             </div>
           </div>
         </form>
-      </div>
-    </div>
-
-    <!-- ============ FOLHA: CORRIDA ============ -->
-    <div class="fundo" id="fundo-corrida">
-      <div class="folha" role="dialog" aria-modal="true" aria-labelledby="titulo-corrida">
-        <h2 id="titulo-corrida">🧮 Vale a pena essa corrida?</h2>
-        <p class="subtitulo">Lance o que o aplicativo mostrou. A conta usa quanto o seu carro custa por km.</p>
-        <div class="campo">
-          <label for="corrida-valor">Valor da corrida (R$)</label>
-          <input id="corrida-valor" type="text" inputmode="decimal" placeholder="Ex.: 18,50" />
-        </div>
-        <div class="dois-campos">
-          <div class="campo">
-            <label for="corrida-busca">Km até o passageiro</label>
-            <input id="corrida-busca" type="text" inputmode="decimal" placeholder="Ex.: 2,5" />
-          </div>
-          <div class="campo">
-            <label for="corrida-km">Km da corrida</label>
-            <input id="corrida-km" type="text" inputmode="decimal" placeholder="Ex.: 8" />
-          </div>
-        </div>
-        <div class="campo">
-          <label for="corrida-min">Tempo total em minutos <span class="opcional">(se quiser)</span></label>
-          <input id="corrida-min" type="text" inputmode="numeric" placeholder="Ex.: 25" />
-        </div>
-        <div id="corrida-resultado"></div>
-        <div class="campo campo-minimo">
-          <label for="corrida-minimo">Meu mínimo por km rodado (R$)</label>
-          <input id="corrida-minimo" type="text" inputmode="decimal" placeholder="Ex.: 2,00" />
-          <div class="ajuda">Corrida abaixo disso fica amarela. Conta o km até o passageiro também.</div>
-        </div>
-        <div class="acoes">
-          <button class="btn btn-fantasma" id="btn-corrida-limpar">Limpar para a próxima</button>
-          <button class="btn btn-fantasma" data-fechar="fundo-corrida">Fechar</button>
-        </div>
       </div>
     </div>
 
@@ -3427,62 +3372,6 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
           return { total: total, gasKm: gasKm, estimado: estimado };
         }
 
-        /* ---------------- 1. calculadora: vale a pena essa corrida? ---------------- */
-        function abrirCorrida() {
-          var min = estado.config.minimoKm > 0 ? estado.config.minimoKm : 2;
-          $('corrida-minimo').value = min.toFixed(2).replace('.', ',');
-          calcularCorrida();
-          abrirFolha('fundo-corrida');
-          setTimeout(function () { try { $('corrida-valor').focus(); } catch (e) { /* ok */ } }, 250);
-        }
-        function calcularCorrida() {
-          var valor = parseNum($('corrida-valor').value);
-          var busca = parseNum($('corrida-busca').value);
-          var km = parseNum($('corrida-km').value);
-          var minutos = parseNum($('corrida-min').value);
-          var minimo = parseNum($('corrida-minimo').value);
-          if (isNaN(minimo) || minimo <= 0) minimo = 2;
-          var caixa = $('corrida-resultado');
-          if (isNaN(valor) || valor <= 0 || isNaN(km) || km <= 0) {
-            caixa.innerHTML = '<p class="corrida-dica" style="margin:0 0 14px">Preencha o valor e os km da corrida para ver a conta.</p>';
-            return;
-          }
-          if (isNaN(busca) || busca < 0) busca = 0;
-          var c = custoKmAtual();
-          var kmTotal = busca + km;
-          var custo = kmTotal * c.total;
-          var sobra = valor - custo;
-          var porKm = valor / kmTotal;
-          var classe = sobra <= 0 ? 'vermelho' : (porKm >= minimo ? 'verde' : 'amarelo');
-          var veredito = classe === 'verde' ? '✅ Vale a pena' : (classe === 'amarelo' ? '⚠️ Paga, mas abaixo do seu mínimo' : '❌ Não paga o carro');
-          function linha(rotulo, valorTxt) { return '<div class="corrida-linha"><span>' + rotulo + '</span><strong class="num">' + valorTxt + '</strong></div>'; }
-          caixa.innerHTML = '<div class="corrida-res ' + classe + '">' +
-            '<div class="veredito">' + veredito + '</div>' +
-            linha('Você recebe por km rodado', real(porKm) + '/km') +
-            linha('Km no total (com a busca)', String(kmTotal).replace('.', ',') + ' km') +
-            linha('Custo do carro nessa corrida', real(custo)) +
-            linha('Sobra para você', real(sobra)) +
-            (minutos > 0 ? linha('Sobra por hora', real(sobra / (minutos / 60)) + '/h') : '') +
-            '<p class="corrida-dica">' + (c.estimado
-              ? 'Custo do carro estimado em ' + real(c.total) + '/km. Lance alguns dias de trabalho para a conta usar o custo real do seu carro.'
-              : 'Seu carro custa ' + real(c.total) + ' por km, pela conta dos seus últimos 30 dias.') + '</p>' +
-            '</div>';
-        }
-        ['corrida-valor', 'corrida-busca', 'corrida-km', 'corrida-min'].forEach(function (id) {
-          $(id).addEventListener('input', calcularCorrida);
-        });
-        $('corrida-minimo').addEventListener('change', function () {
-          var v = parseNum($('corrida-minimo').value);
-          if (v > 0 && v < 50) { estado.config.minimoKm = v; salvar(); }
-          calcularCorrida();
-        });
-        $('corrida-minimo').addEventListener('input', calcularCorrida);
-        $('btn-corrida-limpar').addEventListener('click', function () {
-          ['corrida-valor', 'corrida-busca', 'corrida-km', 'corrida-min'].forEach(function (id) { $(id).value = ''; });
-          calcularCorrida();
-          $('corrida-valor').focus();
-        });
-        $('btn-calc').addEventListener('click', abrirCorrida);
 
         /* ---------------- 2 e 5. cartão Hoje e turno ---------------- */
         var turnoEncerrando = null;
@@ -3531,12 +3420,10 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
               (t
                 ? '<button class="btn btn-vermelho" id="btn-turno">⏹ Encerrar turno</button>'
                 : '<button class="btn btn-verde" id="btn-turno">▶️ Começar turno</button>') +
-              '<button class="btn btn-fantasma" id="btn-hoje-calc">🧮 Vale a pena?</button>' +
             '</div>' +
             (t ? '<p class="meta-legenda">Começou às ' + horaCurta(t.inicio) + (t.kmInicial ? ' com ' + kmFmt(t.kmInicial) + ' no painel' : '') + '. Pode fechar o aplicativo: o turno continua contando.</p>' : '') +
             '</div>';
           $('btn-turno').addEventListener('click', function () { abrirTurno(estado.turno ? 'encerrar' : 'comecar'); });
-          $('btn-hoje-calc').addEventListener('click', abrirCorrida);
         }
         var modoTurno = null;
         function abrirTurno(modo) {
