@@ -357,7 +357,7 @@
 
       /* ---------- postos ---------- */
       .ordenar-postos {
-        display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
+        display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px;
         background: var(--card); border: 2px solid var(--orange-soft); border-radius: 999px;
         padding: 4px; box-shadow: var(--shadow); margin-bottom: 14px;
       }
@@ -615,6 +615,126 @@
       .loc-preco:not(.recomendado) { opacity: .7; }
       .loc-outro { font-size: 13.5px; margin: -2px 0 12px; color: var(--ink); }
       .loc-antigo { background: var(--amber-soft); color: var(--amber-strong); border-radius: 12px; padding: 9px 12px; font-weight: 800; font-size: 13.5px; margin-bottom: 12px; }
+
+      /* ---------- topo: botões ---------- */
+      .topo-botoes { display: flex; gap: 8px; flex: 0 0 auto; }
+      .btn-calc { background: linear-gradient(135deg, #17c46c, #0d9488); box-shadow: 0 6px 16px rgba(14, 159, 90, .35); font-size: 22px; }
+      .btn-tema { background: linear-gradient(135deg, #334155, #0f172a); box-shadow: 0 6px 16px rgba(15, 23, 42, .3); font-size: 21px; }
+      .ordenar-postos button.ativa-perto { background: linear-gradient(135deg, #3b82f6, #7c3aed); color: #fff; }
+      .dois-botoes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+      .dois-botoes .btn-grande { font-size: 16px; padding: 10px 8px; }
+      /* ---------- hoje e turno ---------- */
+      .hoje-cartao { border: 2px solid #9fe3c2; background: linear-gradient(160deg, #ffffff, #e6fbf0); }
+      .hoje-topo { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
+      .hoje-topo h2 { margin: 0; color: var(--green-dark); }
+      .turno-relogio { font-weight: 900; color: var(--green-dark); font-size: 14px; background: var(--green-soft); border-radius: 999px; padding: 4px 10px; white-space: nowrap; }
+      .turno-relogio .ponto { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #17c46c; margin-right: 6px; animation: pisca 1.4s infinite; vertical-align: 1px; }
+      @keyframes pisca { 50% { opacity: .25; } }
+      @media (prefers-reduced-motion: reduce) { .turno-relogio .ponto { animation: none; } }
+      .hoje-numeros { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+      .hoje-numeros > div { background: #fff; border-radius: 14px; padding: 8px 10px; box-shadow: var(--shadow); }
+      .hoje-numeros .rotulo { font-size: 11.5px; font-weight: 800; color: var(--muted); }
+      .hoje-numeros .valor { font-size: 18px; font-weight: 900; color: var(--green-dark); }
+      .hoje-numeros .valor.negativo { color: var(--red); }
+      .hoje-meta { font-size: 14px; font-weight: 700; margin: 0 0 10px; }
+      .hoje-meta.batida { color: var(--green-dark); }
+      .hoje-barra { height: 12px; border-radius: 999px; background: #fff; border: 2px solid var(--line); overflow: hidden; margin: 0 0 6px; }
+      .hoje-barra > div { height: 100%; background: linear-gradient(90deg, #17c46c, #0d9488); border-radius: 999px; }
+      .hoje-acoes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      .hoje-acoes .btn { min-height: 52px; padding: 8px 10px; }
+      .btn-vermelho { background: linear-gradient(135deg, #f0527a, #e63b4e); color: #fff; }
+      /* ---------- calculadora ---------- */
+      .corrida-res { border-radius: 16px; padding: 14px 16px; margin: 4px 0 14px; border: 2px solid var(--line); background: var(--card-2); }
+      .corrida-res .veredito { font-size: 22px; font-weight: 900; margin-bottom: 6px; }
+      .corrida-res.verde { background: var(--green-soft); border-color: #8ee5b5; }
+      .corrida-res.verde .veredito { color: var(--green-dark); }
+      .corrida-res.amarelo { background: var(--amber-soft); border-color: #ffd97a; }
+      .corrida-res.amarelo .veredito { color: var(--amber-strong); }
+      .corrida-res.vermelho { background: var(--red-soft); border-color: #ffb3c0; }
+      .corrida-res.vermelho .veredito { color: var(--red); }
+      .corrida-linha { display: flex; justify-content: space-between; gap: 10px; font-size: 14.5px; padding: 4px 0; border-top: 1px dashed rgba(0,0,0,.12); color: var(--ink); }
+      .corrida-linha strong { white-space: nowrap; }
+      .corrida-dica { font-size: 12.5px; color: var(--muted); margin: 8px 0 0; }
+      /* ---------- abastecimento, consumo, manutenção ---------- */
+      .litros-calc { font-size: 14px; font-weight: 800; color: var(--orange-dark); margin: -6px 0 12px; min-height: 1em; }
+      .caixa-marcar { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 15px; margin: 4px 0 2px; }
+      .caixa-marcar input { width: 24px; height: 24px; accent-color: var(--green); }
+      .consumo-cartao { border: 2px solid #ffd3a8; background: linear-gradient(160deg, #ffffff, var(--orange-soft)); }
+      .consumo-cartao h2 { color: var(--orange-dark); }
+      .consumo-numeros { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      .consumo-numeros > div { background: #fff; border-radius: 14px; padding: 10px 12px; box-shadow: var(--shadow); }
+      .consumo-numeros .rotulo { font-size: 12px; font-weight: 800; color: var(--muted); }
+      .consumo-numeros .valor { font-size: 20px; font-weight: 900; color: var(--orange-dark); }
+      .secao-pequena { font-size: 15px; font-weight: 900; margin: 6px 0 10px; color: var(--ink); }
+      .manut-item { display: block; width: 100%; text-align: left; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; margin-bottom: 10px; box-shadow: var(--shadow); }
+      .manut-item .linha1 { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+      .manut-item .nome { font-weight: 800; font-size: 15.5px; }
+      .manut-item .estado { font-size: 12.5px; font-weight: 900; border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
+      .manut-item .estado.ok { background: var(--green-soft); color: var(--green-dark); }
+      .manut-item .estado.perto { background: var(--amber-soft); color: var(--amber-strong); }
+      .manut-item .estado.vencido { background: var(--red-soft); color: var(--red); }
+      .manut-item .estado.semdado { background: var(--card-2); color: var(--muted); }
+      .manut-item .sub { font-size: 13px; color: var(--muted); margin-top: 3px; }
+      .manut-item .barrinha { height: 7px; border-radius: 999px; background: var(--card-2); overflow: hidden; margin-top: 8px; }
+      .manut-item .barrinha > div { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #17c46c, #0d9488); }
+      .manut-item .barrinha > div.perto { background: linear-gradient(90deg, #ffc21c, #ff7a18); }
+      .manut-item .barrinha > div.vencido { background: linear-gradient(90deg, #f0527a, #e63b4e); }
+      /* ---------- relatório e postos perto ---------- */
+      .relatorio-cartao { border: 2px solid #b5e8c9; background: linear-gradient(160deg, #ffffff, #e9fbf1); }
+      .relatorio-cartao h2 { color: var(--green-dark); }
+      .relatorio-cartao p { margin: 0 0 12px; font-size: 14px; }
+      .relatorio-cartao .acoes-linha { display: flex; gap: 10px; }
+      .relatorio-cartao .acoes-linha .btn { flex: 1; min-height: 50px; }
+      .btn-whats { background: linear-gradient(135deg, #25d366, #128c7e); color: #fff; }
+      .loc-perto { background: #fff; border: 2px solid var(--green); border-radius: 16px; padding: 12px 14px; margin: 4px 0 12px; box-shadow: var(--shadow); }
+      .loc-perto .rotulo { font-size: 12.5px; font-weight: 900; color: var(--green-dark); letter-spacing: .02em; }
+      .loc-perto .nome { font-size: 20px; font-weight: 900; line-height: 1.25; margin: 2px 0; }
+      .loc-perto .detalhe { font-size: 14px; color: var(--muted); font-weight: 600; }
+      .loc-perto .economia { font-size: 14.5px; font-weight: 800; color: var(--green-dark); margin-top: 6px; }
+      .loc-perto .btn { margin-top: 10px; width: 100%; min-height: 48px; }
+      .loc-regiao { font-size: 13.5px; margin: 0 0 12px; }
+      .distancia { display: inline-block; font-size: 12px; font-weight: 900; color: #1859b8; background: var(--blue-soft); border-radius: 999px; padding: 1px 8px; margin-left: 4px; }
+      .anp-fonte { font-size: 12.5px; font-weight: 800; color: var(--green-dark); }
+
+      /* ---------- modo escuro ---------- */
+      :root.escuro {
+        color-scheme: dark;
+        --bg: #0f141c; --card: #1a2130; --card-2: #232c3d; --ink: #e8edf5; --muted: #9eaabd; --line: #2f3b51;
+        --shadow: 0 2px 8px rgba(0,0,0,.35);
+      }
+      .escuro body { background: linear-gradient(180deg, #0b1220 0%, #121a2a 50%, #160f22 100%); background-attachment: fixed; }
+      .escuro .cartao:not(.cartao-grafico):not(.atualizacao-diaria):not(.hero),
+      .escuro .mini, .escuro .item, .escuro .mes-bar, .escuro .folha, .escuro .banner-exemplo, .escuro .aviso,
+      .escuro .btn-fantasma, .escuro .pneu-numeros > div, .escuro .lucro-real > div, .escuro .custo-total,
+      .escuro .loc-preco, .escuro .loc-som, .escuro .anp-cidade, .escuro .anp-media, .escuro .regioes-postos button:not(.ativa),
+      .escuro .ordenar-postos, .escuro .hoje-numeros > div, .escuro .consumo-numeros > div, .escuro .loc-perto,
+      .escuro .manut-item, .escuro .meta-barra, .escuro .hoje-barra, .escuro .progresso, .escuro .corrida-res:not(.verde):not(.amarelo):not(.vermelho) {
+        background: var(--card) !important; color: var(--ink);
+      }
+      .escuro .folha { background: #161c29 !important; }
+      .escuro .campo input, .escuro .campo select, .escuro .km-atual-linha input, .escuro .busca-postos input {
+        background: #0f1522 !important; border-color: #34405a !important; color: var(--ink);
+      }
+      .escuro nav.abas { background: rgba(17, 22, 33, .97); border-top-color: #2a3448; }
+      .escuro nav.abas button.ativa { background: #243046 !important; }
+      .escuro .mini .rotulo, .escuro .mini .valor, .escuro .cartao h2, .escuro .pneu-status, .escuro .meta-status, .escuro .meta-topo .pct,
+      .escuro nav.abas button, .escuro .mes-bar .mes-nome, .escuro .hoje-numeros .valor, .escuro .consumo-numeros .valor,
+      .escuro .custo-total .rotulo, .escuro .custo-total .valor, .escuro .lucro-real .valor, .escuro .loc-onde, .escuro .loc-perto .rotulo,
+      .escuro .loc-perto .economia, .escuro .postos-contagem, .escuro .secao-titulo, .escuro .folha h2, .escuro .tabela-mini tr.melhor td,
+      .escuro .pneu-numeros .valor, .escuro .loc-preco .rotulo, .escuro .loc-preco .valor, .escuro .hoje-meta.batida, .escuro .turno-relogio,
+      .escuro .anp-cidade .nome, .escuro .anp-fonte, .escuro .config-secao, .escuro .litros-calc, .escuro .link-botao {
+        filter: brightness(1.75) saturate(1.1);
+      }
+      .escuro .cartao-grafico h2 { filter: none; }
+      .escuro .banner-exemplo, .escuro .aviso-amarelo { border-color: #8a6a16; }
+      .escuro .postos-veredito, .escuro .loc-antigo, .escuro .instalar-aviso, .escuro .loc-veredito { filter: brightness(.85); }
+      .escuro .meta-barra .marca-ritmo { background: #fff; }
+      .escuro .corrida-linha { border-top-color: rgba(255,255,255,.14); }
+      .escuro .corrida-res.verde, .escuro .corrida-res.amarelo, .escuro .corrida-res.vermelho { color: #1f2430; }
+      .escuro .corrida-res .corrida-linha { color: #1f2430; }
+      .escuro .corrida-res .corrida-dica { color: #4b5563; }
+      .escuro .item:active { background: var(--card-2) !important; }
+      .escuro header.topo h1 { filter: brightness(1.6); }
     </style>
   </head>
   <body>
@@ -624,9 +744,13 @@
           <h1>Meu controle</h1>
           <div class="hoje" id="hoje-texto"></div>
         </div>
-        <button class="btn-qr" id="btn-qr" aria-label="Mostrar QR Code do aplicativo para compartilhar">
+        <div class="topo-botoes">
+          <button class="btn-qr btn-calc" id="btn-calc" aria-label="Calcular se a corrida vale a pena">🧮</button>
+          <button class="btn-qr btn-tema" id="btn-tema" aria-label="Trocar entre tema claro e escuro">🌙</button>
+          <button class="btn-qr" id="btn-qr" aria-label="Mostrar QR Code do aplicativo para compartilhar">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/></svg>
         </button>
+        </div>
       </header>
 
       <div id="instalar-banner"></div>
@@ -647,7 +771,9 @@
 
       <!-- ============ RESUMO ============ -->
       <section class="aba ativa" id="aba-resumo">
+        <div id="resumo-hoje"></div>
         <div id="resumo-aviso-pneu"></div>
+        <div id="resumo-aviso-manut"></div>
         <div class="cartao hero">
           <div class="rotulo">🌟 Lucro líquido do mês</div>
           <div class="valor num" id="resumo-liquido">R$ 0,00</div>
@@ -680,6 +806,7 @@
         <button class="btn btn-verde btn-grande" id="btn-lancar-dia-resumo" style="margin-bottom:14px">+ Lançar o dia de hoje</button>
         <div id="resumo-apps"></div>
         <div id="resumo-semana"></div>
+        <div id="resumo-relatorio"></div>
         <input type="file" id="input-backup" accept=".json,application/json" hidden />
       </section>
 
@@ -692,7 +819,12 @@
 
       <!-- ============ CARRO ============ -->
       <section class="aba" id="aba-carro">
-        <button class="btn btn-rosa btn-grande" id="btn-novo-gasto" style="margin-bottom:14px">+ Lançar gasto do carro</button>
+        <div class="dois-botoes">
+          <button class="btn btn-amarelo btn-grande" id="btn-novo-abastecimento">⛽ Abasteci</button>
+          <button class="btn btn-rosa btn-grande" id="btn-novo-gasto">+ Gasto do carro</button>
+        </div>
+        <div id="consumo-cartao"></div>
+        <div id="lista-abastecimentos"></div>
         <div class="cartao totais-cat" id="totais-categoria"></div>
         <div id="lista-gastos"></div>
         <p class="dica" id="dica-gastos">Toque em um gasto para editar ou excluir.</p>
@@ -711,6 +843,7 @@
         <div id="pneu-atual"></div>
         <button class="btn btn-amarelo btn-grande" id="btn-nova-troca" style="margin-bottom:16px">+ Registrar troca de pneus</button>
         <div id="historico-pneus"></div>
+        <div id="manutencoes"></div>
       </section>
 
       <!-- ============ POSTOS ============ -->
@@ -735,14 +868,10 @@
           <button class="btn btn-amarelo btn-grande" id="btn-guia-contagem">Ver o mais barato de Contagem</button>
         </div>
         <div class="cartao anp-cartao">
-          <h2>🏛️ Todos os postos de BH e de Contagem</h2>
-          <p class="anp-semana">Pesquisa da ANP · semana de 13 a 19/12/2026, juntando as últimas 4 semanas · médias da semana por cidade</p>
-          <div class="anp-cidades">
-            <div class="anp-cidade"><span class="nome">Belo Horizonte</span><span class="precos"><span class="preco-pilula preco-gasolina num">⛽ R$ 6,490</span><span class="preco-pilula preco-alcool num">🌽 R$ 4,480</span></span></div>
-            <div class="anp-cidade"><span class="nome">Contagem</span><span class="precos"><span class="preco-pilula preco-gasolina num">⛽ R$ 6,310</span><span class="preco-pilula preco-alcool num">🌽 R$ 4,250</span></span></div>
-            <div class="anp-cidade"><span class="nome">Betim</span><span class="precos"><span class="preco-pilula preco-gasolina num">⛽ R$ 6,260</span><span class="preco-pilula preco-alcool num">🌽 R$ 4,410</span></span></div>
-          </div>
-          <p class="anp-nota">Entraram <strong>todos os postos com preço na ANP</strong>: <strong>54 de Belo Horizonte</strong> (o mais barato é R$ 6,15, no Posto Dom Bosco e no Posto WAP, coleta de 14/12) e <strong>34 de Contagem</strong> (o mais barato é o Metro, na Água Branca, a R$ 6,09, coleta de 03/12). 🌽 <strong>O álcool compensa em Contagem e em Belo Horizonte nesta semana</strong> (67% e 69% do preço da gasolina; vale a pena até 70%). Os postos do Eldorado e do Barreiro que a ANP não pesquisou entraram pelo cadastro oficial, sem preço: <strong>toque neles e lance o preço da placa</strong>. Confira sempre o preço na placa, porque o posto pode ter mudado depois da coleta. Fonte: <a href="https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/levantamento-de-precos-de-combustiveis-ultimas-semanas-pesquisadas" target="_blank" rel="noopener">Levantamento de Preços da ANP</a>.</p>
+          <h2>🏛️ Postos de BH, Contagem e Betim</h2>
+          <p class="anp-semana" id="anp-semana"></p>
+          <div class="anp-cidades" id="anp-cidades"></div>
+          <p class="anp-nota" id="anp-nota"></p>
         </div>
         <div class="regioes-postos" role="group" aria-label="Escolher a região dos postos">
           <button data-regiao="todos" class="ativa">Todos (123)</button>
@@ -758,6 +887,7 @@
         <div class="ordenar-postos" role="group" aria-label="Ordenar postos pelo preço">
           <button id="ordenar-gasolina" class="ativa-gasolina">⛽ Gasolina</button>
           <button id="ordenar-alcool">🌽 Álcool</button>
+          <button id="ordenar-perto" hidden>📍 Mais perto</button>
         </div>
         <p class="postos-contagem" id="postos-contagem"></p>
         <div id="anp-resumo"></div>
@@ -788,7 +918,7 @@
       </button>
       <button data-aba="pneus">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.2"/><path d="M12 3v5.8M12 15.2V21M3 12h5.8M15.2 12H21M5.6 5.6l4.1 4.1M14.3 14.3l4.1 4.1M18.4 5.6l-4.1 4.1M9.7 14.3l-4.1 4.1"/></svg>
-        Pneus
+        Manutenção
       </button>
       <button data-aba="postos">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v15"/><path d="M3 21h14"/><path d="M15 9h2a2 2 0 0 1 2 2v5a2 2 0 0 0 4 0V9.8a2 2 0 0 0-.6-1.4L20 6"/><rect x="8" y="7" width="4" height="4" rx=".8"/></svg>
@@ -1033,6 +1163,158 @@
       </div>
     </div>
 
+    <!-- ============ FOLHA: CORRIDA ============ -->
+    <div class="fundo" id="fundo-corrida">
+      <div class="folha" role="dialog" aria-modal="true" aria-labelledby="titulo-corrida">
+        <h2 id="titulo-corrida">🧮 Vale a pena essa corrida?</h2>
+        <p class="subtitulo">Lance o que o aplicativo mostrou. A conta usa quanto o seu carro custa por km.</p>
+        <div class="campo">
+          <label for="corrida-valor">Valor da corrida (R$)</label>
+          <input id="corrida-valor" type="text" inputmode="decimal" placeholder="Ex.: 18,50" />
+        </div>
+        <div class="dois-campos">
+          <div class="campo">
+            <label for="corrida-busca">Km até o passageiro</label>
+            <input id="corrida-busca" type="text" inputmode="decimal" placeholder="Ex.: 2,5" />
+          </div>
+          <div class="campo">
+            <label for="corrida-km">Km da corrida</label>
+            <input id="corrida-km" type="text" inputmode="decimal" placeholder="Ex.: 8" />
+          </div>
+        </div>
+        <div class="campo">
+          <label for="corrida-min">Tempo total em minutos <span class="opcional">(se quiser)</span></label>
+          <input id="corrida-min" type="text" inputmode="numeric" placeholder="Ex.: 25" />
+        </div>
+        <div id="corrida-resultado"></div>
+        <div class="campo campo-minimo">
+          <label for="corrida-minimo">Meu mínimo por km rodado (R$)</label>
+          <input id="corrida-minimo" type="text" inputmode="decimal" placeholder="Ex.: 2,00" />
+          <div class="ajuda">Corrida abaixo disso fica amarela. Conta o km até o passageiro também.</div>
+        </div>
+        <div class="acoes">
+          <button class="btn btn-fantasma" id="btn-corrida-limpar">Limpar para a próxima</button>
+          <button class="btn btn-fantasma" data-fechar="fundo-corrida">Fechar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ FOLHA: TURNO ============ -->
+    <div class="fundo" id="fundo-turno">
+      <div class="folha" role="dialog" aria-modal="true" aria-labelledby="titulo-turno">
+        <h2 id="titulo-turno">▶️ Começar turno</h2>
+        <p class="subtitulo" id="subtitulo-turno"></p>
+        <div class="erro" id="erro-turno"></div>
+        <form id="form-turno">
+          <div class="campo">
+            <label for="turno-km">Quilometragem no painel agora <span class="opcional">(se quiser)</span></label>
+            <input id="turno-km" type="text" inputmode="numeric" placeholder="Ex.: 119700" />
+            <div class="ajuda" id="ajuda-turno-km">Com o km do começo e do fim, o aplicativo calcula sozinho quantos km você rodou.</div>
+          </div>
+          <div class="acoes">
+            <button type="submit" class="btn btn-verde btn-grande" id="btn-turno-ok">Começar agora</button>
+            <div class="acoes-linha">
+              <button type="button" class="btn btn-fantasma" data-fechar="fundo-turno">Cancelar</button>
+              <button type="button" class="btn btn-perigo" id="btn-turno-descartar" hidden>Descartar turno</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ============ FOLHA: ABASTECIMENTO ============ -->
+    <div class="fundo" id="fundo-abastecer">
+      <div class="folha" role="dialog" aria-modal="true" aria-labelledby="titulo-abastecer">
+        <h2 id="titulo-abastecer">⛽ Registrar abastecimento</h2>
+        <p class="subtitulo">O valor já entra na gasolina do dia. Com o km do painel, o aplicativo calcula o consumo real do seu carro.</p>
+        <div class="erro" id="erro-abastecer"></div>
+        <form id="form-abastecer">
+          <div class="dois-campos">
+            <div class="campo">
+              <label for="abast-data">Data</label>
+              <input id="abast-data" type="date" required />
+            </div>
+            <div class="campo">
+              <label for="abast-comb">Combustível</label>
+              <select id="abast-comb"><option value="gasolina">⛽ Gasolina</option><option value="alcool">🌽 Álcool</option></select>
+            </div>
+          </div>
+          <div class="dois-campos">
+            <div class="campo">
+              <label for="abast-valor">Valor pago (R$)</label>
+              <input id="abast-valor" type="text" inputmode="decimal" placeholder="Ex.: 150" />
+            </div>
+            <div class="campo">
+              <label for="abast-preco">Preço do litro (R$)</label>
+              <input id="abast-preco" type="text" inputmode="decimal" placeholder="Ex.: 6,19" />
+            </div>
+          </div>
+          <div class="litros-calc" id="abast-litros-texto"></div>
+          <div class="campo">
+            <label for="abast-km">Quilometragem no painel <span class="opcional">(para o consumo)</span></label>
+            <input id="abast-km" type="text" inputmode="numeric" placeholder="Ex.: 119700" />
+          </div>
+          <label class="caixa-marcar"><input type="checkbox" id="abast-cheio" checked /> Completei o tanque</label>
+          <div class="ajuda">O consumo é calculado entre dois tanques cheios.</div>
+          <div class="campo" style="margin-top:12px">
+            <label for="abast-posto">Posto <span class="opcional">(se quiser)</span></label>
+            <input id="abast-posto" type="text" list="lista-nomes-postos" placeholder="Ex.: Posto Carajás" />
+            <datalist id="lista-nomes-postos"></datalist>
+          </div>
+          <div class="acoes">
+            <button type="submit" class="btn btn-amarelo btn-grande">Salvar abastecimento</button>
+            <div class="acoes-linha">
+              <button type="button" class="btn btn-fantasma" data-fechar="fundo-abastecer">Cancelar</button>
+              <button type="button" class="btn btn-perigo" id="btn-excluir-abast" hidden>Excluir</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ============ FOLHA: MANUTENÇÃO ============ -->
+    <div class="fundo" id="fundo-manut">
+      <div class="folha" role="dialog" aria-modal="true" aria-labelledby="titulo-manut">
+        <h2 id="titulo-manut">🔧 Manutenção</h2>
+        <p class="subtitulo" id="subtitulo-manut">Lance quando foi feita a última vez. O aplicativo avisa quando estiver perto da próxima.</p>
+        <div class="erro" id="erro-manut"></div>
+        <form id="form-manut">
+          <div class="campo" id="campo-manut-nome">
+            <label for="manut-nome">O que é</label>
+            <input id="manut-nome" type="text" placeholder="Ex.: Troca do fluido de freio" />
+          </div>
+          <div class="dois-campos">
+            <div class="campo">
+              <label for="manut-km">Feita com o carro em (km)</label>
+              <input id="manut-km" type="text" inputmode="numeric" placeholder="Ex.: 110000" />
+            </div>
+            <div class="campo">
+              <label for="manut-intervalo">Fazer a cada (km)</label>
+              <input id="manut-intervalo" type="text" inputmode="numeric" placeholder="Ex.: 10000" />
+            </div>
+          </div>
+          <div class="dois-campos">
+            <div class="campo">
+              <label for="manut-data">Data</label>
+              <input id="manut-data" type="date" />
+            </div>
+            <div class="campo">
+              <label for="manut-valor">Valor pago <span class="opcional">(se quiser)</span></label>
+              <input id="manut-valor" type="text" inputmode="decimal" placeholder="Ex.: 280" />
+            </div>
+          </div>
+          <div class="ajuda" style="margin-top:-6px">Com valor, entra também como gasto na aba Carro.</div>
+          <div class="acoes">
+            <button type="submit" class="btn btn-verde btn-grande">Salvar</button>
+            <div class="acoes-linha">
+              <button type="button" class="btn btn-fantasma" data-fechar="fundo-manut">Cancelar</button>
+              <button type="button" class="btn btn-perigo" id="btn-excluir-manut" hidden>Excluir item</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
     <!-- ============ FOLHA: INSTALAR ============ -->
     <div class="fundo" id="fundo-instalar">
       <div class="folha" role="dialog" aria-modal="true" aria-labelledby="titulo-instalar">
@@ -1092,6 +1374,8 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
           var t = String(texto).trim().replace(/\s/g, '').replace(/^R\$/, '');
           if (!t) return NaN;
           if (t.indexOf(',') >= 0) t = t.replace(/\./g, '').replace(',', '.');
+          /* "10.000" e "119.700" são milhar (como o aplicativo mesmo escreve), não decimal */
+          else if (/^\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, '');
           return parseFloat(t);
         }
         var fmtReal = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
@@ -1181,7 +1465,20 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
             ],
             kmAtual: 119700,
             postos: postosExemplo(),
-            config: { metaMes: 3000, diasPlanejados: 20, fixosMes: 450, reservaKm: 0.10 }
+            config: { metaMes: 3000, diasPlanejados: 20, fixosMes: 450, reservaKm: 0.10 },
+            abastecimentos: [
+              { id: novoId(), data: isoDiasAtras(6) >= hojeISO().slice(0, 7) + '-01' ? isoDiasAtras(6) : hojeISO(), combustivel: 'gasolina', valor: 247.6, preco: 6.19, litros: 40, km: 118900, cheio: true, posto: 'Posto Carajás', somadoNoDia: true },
+              { id: novoId(), data: isoDiasAtras(3) >= hojeISO().slice(0, 7) + '-01' ? isoDiasAtras(3) : hojeISO(), combustivel: 'gasolina', valor: 222.84, preco: 6.19, litros: 36, km: 119300, cheio: true, posto: 'Posto Carajás', somadoNoDia: true },
+              { id: novoId(), data: hojeISO(), combustivel: 'gasolina', valor: 215.25, preco: 6.15, litros: 35, km: 119700, cheio: true, posto: 'Posto Dom Bosco', somadoNoDia: true }
+            ],
+            manutencoes: (function () {
+              var m = manutPadrao();
+              m[0].ultimaKm = 110300; m[0].ultimaData = isoMesesAtras(2, 5);
+              m[2].ultimaKm = 112000; m[2].ultimaData = isoMesesAtras(2, 20);
+              m[3].ultimaKm = 95000; m[3].ultimaData = isoMesesAtras(8, 10);
+              return m;
+            })(),
+            turno: null
           };
         }
         function configPadrao() {
@@ -1264,10 +1561,15 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
           $('banner-exemplo').hidden = !estado.exemplo;
           desenharMesBar();
           desenharResumo();
+          desenharHoje();
+          desenharAvisosManut();
           desenharMeta();
           desenharCustoReal();
           desenharApps();
           desenharSemana();
+          desenharRelatorio();
+          desenharAbastecimentos();
+          desenharManutencoes();
           desenharDias();
           desenharCarro();
           desenharPneus();
@@ -1833,7 +2135,7 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
           if ((kmlG && kmlG > 40) || (kmlA && kmlA > 40)) return mostrarErro('erro-config', 'O consumo é em km por litro: algo como 12 para gasolina e 8,5 para álcool.');
           if (kmlG && kmlA && kmlA > kmlG) return mostrarErro('erro-config', 'Confira o consumo: com álcool o carro costuma fazer menos km por litro que com gasolina.');
           estado.config = { metaMes: meta, diasPlanejados: Math.round(dias), fixosMes: fixos, reservaKm: reserva, kmlGasolina: kmlG, kmlAlcool: kmlA };
-          if (locEstado === 'detectado' && locRegiao) { locRec = recomendacaoDaRegiao(locRegiao); desenharLocalizacao(); }
+          if (locEstado === 'detectado' && locRegiao) { locRec = recomendacaoDaRegiao(locRegiao); locRec.perto = melhorPerto(locRec.combustivel); desenharLocalizacao(); }
           salvar();
           fecharFolha('fundo-config');
           desenhar();
@@ -1854,129 +2156,140 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
            Betim R$ 6,26 e R$ 4,41. A ANP pesquisa uma vez por semana; o
            preço do dia é lançado pelo motorista tocando no posto. */
         var POSTOS_ANP = [
-          { nome: 'Auto Posto Monte Carmo', local: 'Sem bandeira · Av. Juiz Marco Túlio Isaac, 1119 — Ingá Alto, Betim', regiao: 'betim', gasolina: 5.95, alcool: 4.19, atualizado: '2026-12-17' },
-          { nome: 'Petro Point', local: 'Nexta · Rua Santo Onofre, 100 — Brasileia, Betim', regiao: 'betim', gasolina: 5.99, alcool: 4.37, atualizado: '2026-12-17' },
-          { nome: 'Posto Urano', local: 'Vibra · Rodovia BR-381 Fernão Dias, s/n — Santa Cruz, Betim', regiao: 'betim', gasolina: 6.17, alcool: 4.27, atualizado: '2026-12-17' },
-          { nome: 'Posto Panamera', local: 'Vibra · Av. Bandeirantes, 1155 — Chácara, Betim', regiao: 'betim', gasolina: 6.19, alcool: 4.29, atualizado: '2026-12-17' },
-          { nome: 'Valle Petro', local: 'Nexta · Av. Juvêncio Gomes de Azevedo, 41 — Paulo Camilo, Betim', regiao: 'betim', gasolina: 6.22, alcool: 4.47, atualizado: '2026-12-17' },
-          { nome: 'Posto Aqui Betim', local: 'Vibra · Av. Juiz Marco Túlio Isaac, 523 — Jardim da Cidade, Betim', regiao: 'betim', gasolina: 6.39, alcool: 4.59, atualizado: '2026-12-17' },
-          { nome: 'Posto Flora', local: 'Vibra · Av. Teotônio Parreira Coelho, 115 — Jardim da Cidade, Betim', regiao: 'betim', gasolina: 6.39, alcool: 4.39, atualizado: '2026-12-17' },
-          { nome: 'Rede Dom Pedro', local: 'Ipiranga · Rodovia BR-381 Fernão Dias, s/n — Distrito Industrial Jardim Piemont Norte, Betim', regiao: 'betim', gasolina: 6.39, alcool: 4.59, atualizado: '2026-12-17' },
-          { nome: 'Posto Pampas', local: 'Raízen · Rodovia BR-381 Fernão Dias, s/n — Betim Industrial, Betim', regiao: 'betim', gasolina: 6.49, alcool: 4.48, atualizado: '2026-12-17' },
-          { nome: 'Posto Pé Libério', local: 'Raízen · Rodovia BR-381 Fernão Dias, s/n — Distrito Industrial Jardim Piemont Sul, Betim', regiao: 'betim', gasolina: 6.49, alcool: 4.49, atualizado: '2026-12-17' },
-          { nome: 'Metro Comércio de Derivados de Petróleo', local: 'Raízen · Via Expressa, 223 — Água Branca, Contagem', regiao: 'contagem', gasolina: 6.09, alcool: 4.08, atualizado: '2026-12-03' },
-          { nome: 'Posto Carajás', local: 'Ale · Rua Coronel Augusto Camargos, 301 — Nossa Senhora do Carmo, Contagem', regiao: 'contagem', gasolina: 6.16, alcool: 4.17, atualizado: '2026-12-15' },
-          { nome: 'Posto Três Barras', local: 'Sem bandeira · Rua Manoel Pinheiro Diniz, 525 — Plano Diretor de Contagem, Contagem', regiao: 'contagem', gasolina: 6.17, alcool: 4.17, atualizado: '2026-12-10' },
-          { nome: 'Carrefour Comércio e Indústria', local: 'Sem bandeira · Rodovia Fernão Dias (BR-381 km 3-parte), 3000 — Riacho das Pedras, Contagem', regiao: 'contagem', gasolina: 6.27, alcool: 4.07, atualizado: '2026-12-09' },
-          { nome: 'Posto Mantiqueira', local: 'Ipiranga · Rua Mantiqueira, 670 — Riacho das Pedras, Contagem', regiao: 'contagem', gasolina: 6.27, alcool: 4.17, atualizado: '2026-12-15' },
-          { nome: 'Pio XII Combustíveis', local: 'Raízen · Av. Pio XII, 45 — Água Branca, Contagem', regiao: 'contagem', gasolina: 6.29, alcool: 4.39, atualizado: '2026-12-03' },
-          { nome: 'Posto Expressa', local: 'Raízen · Rua Joaquim Camargos, 195 — Água Branca, Contagem', regiao: 'contagem', gasolina: 6.29, alcool: 4.19, atualizado: '2026-12-09' },
-          { nome: 'Posto Guará', local: 'Raízen · Av. Helena de Vasconcelos Costa, 4514 — Cincão, Contagem', regiao: 'contagem', gasolina: 6.29, alcool: 4.19, atualizado: '2026-12-15' },
-          { nome: 'Posto Oásis', local: 'Vibra · Via Expressa Francisco Cleuton Lopes, 2600 — Água Branca, Contagem', regiao: 'contagem', gasolina: 6.29, alcool: 4.19, atualizado: '2026-12-15' },
-          { nome: 'Posto Vila Pica Pau', local: 'Ipiranga · Via Expressa de Contagem, 6900 — Bernardo Monteiro, Contagem', regiao: 'contagem', gasolina: 6.29, alcool: 4.19, atualizado: '2026-12-15' },
-          { nome: 'Posto Zeppe Grand Prix', local: 'Ipiranga · Via Expressa — Bitácula e Perobas, Contagem', regiao: 'contagem', gasolina: 6.29, alcool: 4.19, atualizado: '2026-12-15' },
-          { nome: 'DMA Distribuidora', local: 'Vibra · Rodovia BR-381, 3700 — Riacho das Pedras, Contagem', regiao: 'contagem', gasolina: 6.38, alcool: 4.27, atualizado: '2026-12-15' },
-          { nome: 'Posto Riacho', local: 'Vibra · Rodovia BR-381, 2800 — Riacho das Pedras, Contagem', regiao: 'contagem', gasolina: 6.39, alcool: 4.39, atualizado: '2026-12-02' },
-          { nome: 'Posto de Todos os Santos', local: 'Ipiranga · Av. Colômbia, 540 — Riacho das Pedras, Contagem', regiao: 'contagem', gasolina: 6.39, alcool: 4.39, atualizado: '2026-12-09' },
-          { nome: 'Rede Dom Pedro (nº 1240)', local: 'Ipiranga · Av. Helena de Vasconcelos Costa, 1240 — Cincão, Contagem', regiao: 'contagem', gasolina: 6.39, alcool: 4.59, atualizado: '2026-12-09' },
-          { nome: 'Rede Dom Pedro (nº 1235)', local: 'Ipiranga · Av. Helena de Vasconcelos Costa, 1235 — Cincão, Contagem', regiao: 'contagem', gasolina: 6.39, alcool: 4.59, atualizado: '2026-12-09' },
-          { nome: 'Rede Gás Minas', local: 'Ipiranga · Rua Padre José Maria de Man, 1501 — Monte Castelo, Contagem', regiao: 'contagem', gasolina: 6.39, alcool: 4.39, atualizado: '2026-12-15' },
-          { nome: 'Auto Posto Flash', local: 'Vibra · Av. Coronel Benjamim Guimarães, 2288 — Distrito Industrial, Contagem', regiao: 'contagem', gasolina: 6.49, alcool: 4.49, atualizado: '2026-12-03' },
-          { nome: 'CCA Comercial de Combustíveis Automotivos', local: 'Vibra · Av. Coronel Jove Soares Nogueira, 300 — Inconfidentes, Contagem', regiao: 'contagem', gasolina: 6.49, alcool: 4.49, atualizado: '2026-12-09' },
-          { nome: 'Ceasa III', local: 'Sem bandeira · Av. Severino Ballesteros, 256 — Guanabara, Contagem', regiao: 'contagem', gasolina: 6.49, alcool: 4.48, atualizado: '2026-12-09' },
-          { nome: 'Comércio de Combustíveis Cunha', local: 'Vibra · Rua Nossa Senhora da Conceição, 259 — Centro, Contagem', regiao: 'contagem', gasolina: 6.49, alcool: 4.49, atualizado: '2026-12-15' },
-          { nome: 'Mercantil Laguna', local: 'Vibra · Av. Fernão Dias, 603 — Jardim Laguna, Contagem', regiao: 'contagem', gasolina: 6.49, alcool: 4.69, atualizado: '2026-12-03' },
-          { nome: 'Posto Felipe', local: 'Ipiranga · Rua Rodrigues da Cunha, 611 — Balneário da Ressaca, Contagem', regiao: 'contagem', gasolina: 6.49, alcool: 4.49, atualizado: '2026-12-03' },
-          { nome: 'Posto Portal de Contagem', local: 'Vibra · Praça Louis Ensch, 40 — Cidade Industrial, Contagem', regiao: 'contagem', gasolina: 6.49, alcool: 4.49, atualizado: '2026-12-03' },
-          { nome: 'Posto Quatro Rodas', local: 'Ipiranga · Av. Tito Fulgêncio, 950 — Jardim Industrial, Contagem', regiao: 'contagem', gasolina: 6.49, alcool: 4.49, atualizado: '2026-11-25' },
-          { nome: 'Posto Supremo', local: 'Ipiranga · Av. Princesa Izabel, 320 — Parque Recreio, Contagem', regiao: 'contagem', gasolina: 6.49, alcool: 4.49, atualizado: '2026-12-09' },
-          { nome: 'Posto Teleférico', local: 'Raízen · Av. Teleférico, 825 — Conj. Hab. José Custódio, Contagem', regiao: 'contagem', gasolina: 6.49, alcool: 4.47, atualizado: '2026-12-03' },
-          { nome: 'Posto Trovão', local: 'Vibra · Av. Tito Fulgêncio, 1189 — Jardim Industrial, Contagem', regiao: 'contagem', gasolina: 6.49, alcool: 4.49, atualizado: '2026-12-03' },
-          { nome: 'Posto Vila', local: 'Ipiranga · Av. Babita Camargos, 1330 — Cidade Industrial, Contagem', regiao: 'contagem', gasolina: 6.49, alcool: 4.49, atualizado: '2026-12-03' },
-          { nome: 'Posto Xangri-lá', local: 'Ipiranga · Av. João Soares, 1024 — Parque Xangri-lá, Contagem', regiao: 'contagem', gasolina: 6.49, alcool: 4.49, atualizado: '2026-12-03' },
-          { nome: 'Posto de Combustível Via', local: 'Ipiranga · Av. Tereza Cristina, 2796 — Jardim Industrial, Contagem', regiao: 'contagem', gasolina: 6.49, alcool: 4.49, atualizado: '2026-12-03' },
-          { nome: 'Posto Paulista', local: 'Raízen · Rodovia Br 381 km 0600, 3300 — Inconfidentes, Contagem', regiao: 'contagem', gasolina: 6.52, alcool: 4.52, atualizado: '2026-12-09' },
-          { nome: 'Posto Cowboy', local: 'Vibra · Av. João César de Oliveira, 4125 — Novo Eldorado, Contagem', regiao: 'eldorado', gasolina: 6.39, alcool: 4.59, atualizado: '2026-11-17' },
-          { nome: 'Posto Norte Sul', local: 'Vibra · Av. Olímpio Garcia, 1100 — Cidade Jardim Eldorado, Contagem', regiao: 'eldorado', gasolina: 6.39, alcool: null, atualizado: '2026-12-03' },
-          { nome: 'Posto Arco Verde', local: 'Vibra · Rua Cardeal Arco Verde, 909 — Eldoradinho, Contagem', regiao: 'eldorado', gasolina: 6.49, alcool: 4.49, atualizado: '2026-11-25' },
-          { nome: 'Posto Resplendor', local: 'Sem bandeira · Rua das Indústrias, 525 — Novo Eldorado, Contagem', regiao: 'eldorado', gasolina: null, alcool: null, atualizado: null },
-          { nome: 'Posto Vip', local: 'Raízen · Av. José Faria da Rocha, 3347 — Cidade Jardim Eldorado, Contagem', regiao: 'eldorado', gasolina: null, alcool: null, atualizado: null },
-          { nome: 'RD Posto de Combustível', local: 'Vibra · Rua Damas Ribeiro, 300 — Eldorado, Contagem', regiao: 'eldorado', gasolina: null, alcool: null, atualizado: null },
-          { nome: 'Rede Santana Combustíveis', local: 'Sem bandeira · Av. Francisco Firmo Mattos, 2020 — Cidade Jardim Eldorado, Contagem', regiao: 'eldorado', gasolina: null, alcool: null, atualizado: null },
-          { nome: 'Rio Grande Combustíveis', local: 'Ipiranga · Praça Paulo Pinheiro Chagas, 217 — Eldorado, Contagem', regiao: 'eldorado', gasolina: null, alcool: null, atualizado: null },
-          { nome: 'Posto Dom Bosco', local: 'Raízen · Rua Padre Eustáquio, 2556 — Padre Eustáquio, Belo Horizonte', regiao: 'bh', gasolina: 6.15, alcool: 4.15, atualizado: '2026-12-14' },
-          { nome: 'Posto WAP', local: 'Raízen · Av. Pedro II, 4091 — Vila Futuro, Belo Horizonte', regiao: 'bh', gasolina: 6.15, alcool: 4.15, atualizado: '2026-12-14' },
-          { nome: 'Posto Macpetro', local: 'Sem bandeira · Rua Dr. Álvaro Camargos, 2216 — Santa Mônica, Belo Horizonte', regiao: 'bh', gasolina: 6.22, alcool: 4.35, atualizado: '2026-12-15' },
-          { nome: 'Posto Cássia', local: 'Nexta · Av. Francisco Sá, 260 — Prado, Belo Horizonte', regiao: 'bh', gasolina: 6.25, alcool: 4.29, atualizado: '2026-12-14' },
-          { nome: 'Auto Posto Acelera 2', local: 'Vibra · Av. Vereador Cícero Ildefonso, 176 — Coração Eucarístico, Belo Horizonte', regiao: 'bh', gasolina: 6.29, alcool: 4.39, atualizado: '2026-11-30' },
-          { nome: 'Posto Paulistinha', local: 'Raízen · Av. Nossa Senhora de Fátima, 1612 — Carlos Prates, Belo Horizonte', regiao: 'bh', gasolina: 6.29, alcool: 4.19, atualizado: '2026-12-14' },
-          { nome: 'Posto Tereza Cristina', local: 'Raízen · Av. Tereza Cristina, 820 — Carlos Prates, Belo Horizonte', regiao: 'bh', gasolina: 6.29, alcool: 4.19, atualizado: '2026-12-14' },
-          { nome: 'Posto Guarapari', local: 'Larco · Av. Guarapari, 1201 — Santa Amélia, Belo Horizonte', regiao: 'bh', gasolina: 6.39, alcool: 4.39, atualizado: '2026-12-01' },
-          { nome: 'Posto Tex Kar', local: 'Ipiranga · Rua Silva Jardim, 388 — Floresta, Belo Horizonte', regiao: 'bh', gasolina: 6.39, alcool: 4.59, atualizado: '2026-12-15' },
-          { nome: 'Posto Allgas', local: 'Ale · Av. Saramenha, 1632 — Guarani, Belo Horizonte', regiao: 'bh', gasolina: 6.41, alcool: 4.28, atualizado: '2026-12-15' },
-          { nome: 'Companhia Brasileira de Distribuição', local: 'Ipiranga · Rua Maria Luiza Santiago, 110 — Santa Lúcia, Belo Horizonte', regiao: 'bh', gasolina: 6.45, alcool: 4.59, atualizado: '2026-11-30' },
-          { nome: 'Auto Posto Mendonça', local: 'Vibra · Av. Cristiano Machado, 2506 — Cidade Nova, Belo Horizonte', regiao: 'bh', gasolina: 6.49, alcool: 4.49, atualizado: '2026-12-15' },
-          { nome: 'Castelo Empreendimentos', local: 'Vibra · Av. Heráclito Mourão de Miranda, 1851 — Santa Terezinha, Belo Horizonte', regiao: 'bh', gasolina: 6.49, alcool: 4.49, atualizado: '2026-11-30' },
-          { nome: 'GNV Sete Belo', local: 'Vibra · Av. Cristiano Machado, 8898 — Minaslândia, Belo Horizonte', regiao: 'bh', gasolina: 6.49, alcool: 4.39, atualizado: '2026-12-15' },
-          { nome: 'Posto Arrudão', local: 'Vibra · Av. dos Andradas, 3650 — Paraíso, Belo Horizonte', regiao: 'bh', gasolina: 6.49, alcool: 4.49, atualizado: '2026-12-15' },
-          { nome: 'Posto Atlântida', local: 'Vibra · Av. Distrito dos Engenheiros, 1620 — Castelo, Belo Horizonte', regiao: 'bh', gasolina: 6.49, alcool: 4.69, atualizado: '2026-12-14' },
-          { nome: 'Posto Barbosa', local: 'Ale · Av. Pres. Carlos Luz, 2263 — São Francisco Assis, Belo Horizonte', regiao: 'bh', gasolina: 6.49, alcool: 4.49, atualizado: '2026-12-15' },
-          { nome: 'Posto Bom Bom', local: 'Ipiranga · Av. Contorno, 2694 — Santa Efigênia, Belo Horizonte', regiao: 'bh', gasolina: 6.49, alcool: 4.49, atualizado: '2026-12-15' },
-          { nome: 'Posto Bruna', local: 'Ipiranga · Rodovia Anel Rodoviário Celso Mello Azevedo, 11333 — Dom Bosco, Belo Horizonte', regiao: 'bh', gasolina: 6.49, alcool: 4.49, atualizado: '2026-12-14' },
-          { nome: 'Posto Cachoeirinha', local: 'Ipiranga · Av. Bernardo de Vasconcelos, 2265 — Santa Cruz, Belo Horizonte', regiao: 'bh', gasolina: 6.49, alcool: 4.49, atualizado: '2026-12-15' },
-          { nome: 'Posto Calafate', local: 'Raízen · Rua Desembargador Barcelos, 196 — Calafate, Belo Horizonte', regiao: 'bh', gasolina: 6.49, alcool: 4.49, atualizado: '2026-12-14' },
-          { nome: 'Posto Cidade Nova', local: 'Raízen · Av. Cristiano Machado, 1383 — da Graça, Belo Horizonte', regiao: 'bh', gasolina: 6.49, alcool: 4.49, atualizado: '2026-12-15' },
-          { nome: 'Posto Coelho', local: 'Vibra · Av. Presidente Antônio Carlos, 3550 — Cachoeirinha, Belo Horizonte', regiao: 'bh', gasolina: 6.49, alcool: 4.49, atualizado: '2026-12-15' },
-          { nome: 'Posto Eco 2', local: 'Vibra · Rua Conceição do Mato Dentro, 335 — Ouro Preto, Belo Horizonte', regiao: 'bh', gasolina: 6.49, alcool: 4.49, atualizado: '2026-12-15' },
-          { nome: 'Posto Extra', local: 'Ipiranga · Av. Cristiano Machado, 3800 — União, Belo Horizonte', regiao: 'bh', gasolina: 6.49, alcool: 4.49, atualizado: '2026-12-15' },
-          { nome: 'Posto Itapoã', local: 'Ipiranga · Av. Amazonas, 2994 — Barroca, Belo Horizonte', regiao: 'bh', gasolina: 6.49, alcool: 4.49, atualizado: '2026-12-14' },
-          { nome: 'Posto Leste', local: 'Vibra · Av. dos Andradas, 3300 — Santa Efigênia, Belo Horizonte', regiao: 'bh', gasolina: 6.49, alcool: 4.49, atualizado: '2026-12-15' },
-          { nome: 'Posto Minas Shopping', local: 'Vibra · Av. Cristiano Machado, 3400 — União, Belo Horizonte', regiao: 'bh', gasolina: 6.49, alcool: 4.49, atualizado: '2026-12-15' },
-          { nome: 'Posto Mário Werneck', local: 'Ipiranga · Av. Cristiano Machado, 9292 — Minaslândia, Belo Horizonte', regiao: 'bh', gasolina: 6.49, alcool: 4.39, atualizado: '2026-12-15' },
-          { nome: 'Posto Nancy', local: 'Ipiranga · Rua Izabel Bueno, 20 — Universitário, Belo Horizonte', regiao: 'bh', gasolina: 6.49, alcool: 4.69, atualizado: '2026-12-15' },
-          { nome: 'Posto Ouro Fino II', local: 'Vibra · Av. Dom Pedro I, 2177 — São João Batista, Belo Horizonte', regiao: 'bh', gasolina: 6.49, alcool: 4.49, atualizado: '2026-12-15' },
-          { nome: 'Posto Passarela', local: 'Ipiranga · Av. Cristiano Machado, 2525 — Silveira, Belo Horizonte', regiao: 'bh', gasolina: 6.49, alcool: 4.49, atualizado: '2026-12-01' },
-          { nome: 'Posto Phoenix', local: 'Raízen · Rua Platina, 999 — Prado, Belo Horizonte', regiao: 'bh', gasolina: 6.49, alcool: 4.39, atualizado: '2026-11-30' },
-          { nome: 'Posto Pio XII', local: 'Raízen · Av. do Contorno, 9008 — Santo Agostinho, Belo Horizonte', regiao: 'bh', gasolina: 6.49, alcool: 4.28, atualizado: '2026-12-14' },
-          { nome: 'Posto Poeta', local: 'Vibra · Av. Dom Pedro I, 2355 — São João Batista, Belo Horizonte', regiao: 'bh', gasolina: 6.49, alcool: 4.49, atualizado: '2026-12-15' },
-          { nome: 'Posto São Bernardo', local: 'Ipiranga · Av. Cristiano Machado, 9505 — Dona Clara, Belo Horizonte', regiao: 'bh', gasolina: 6.49, alcool: 4.39, atualizado: '2026-12-15' },
-          { nome: 'Posto Trancoso', local: 'Vibra · Rua José Cleto, 1232 — Santa Cruz, Belo Horizonte', regiao: 'bh', gasolina: 6.49, alcool: 4.49, atualizado: '2026-12-15' },
-          { nome: 'Posto da Mamãe', local: 'Vibra · Av. do Contorno, 1955 — Floresta, Belo Horizonte', regiao: 'bh', gasolina: 6.49, alcool: 4.49, atualizado: '2026-12-15' },
-          { nome: 'São Luís Combustíveis', local: 'Raízen · Av. Presidente Antônio Carlos, 7412 — Aeroporto, Belo Horizonte', regiao: 'bh', gasolina: 6.49, alcool: 4.49, atualizado: '2026-12-01' },
-          { nome: 'Macedo & Macedo Postos e Serviços', local: 'Raízen · Rua Dom João Antônio dos Santos, 195 — Coração Eucarístico, Belo Horizonte', regiao: 'bh', gasolina: 6.59, alcool: 4.59, atualizado: '2026-12-14' },
-          { nome: 'Posto Barão', local: 'Raízen · Av. Barão Homem de Melo, 1469 — Nova Granada, Belo Horizonte', regiao: 'bh', gasolina: 6.59, alcool: 4.69, atualizado: '2026-11-30' },
-          { nome: 'Posto Mustang', local: 'Vibra · Rua Joaquim Murtinho, 9 — Santo Antônio, Belo Horizonte', regiao: 'bh', gasolina: 6.59, alcool: 4.69, atualizado: '2026-12-15' },
-          { nome: 'Posto Barão VPP', local: 'Raízen · Av. Barão Homem de Melo, 3000 — Estoril, Belo Horizonte', regiao: 'bh', gasolina: 6.69, alcool: 4.69, atualizado: '2026-11-30' },
-          { nome: 'Posto CJ', local: 'Ale · Av. Prudente de Morais, 581 — Cidade Jardim, Belo Horizonte', regiao: 'bh', gasolina: 6.69, alcool: 4.89, atualizado: '2026-12-15' },
-          { nome: 'Posto Grajaú', local: 'Ipiranga · Av. Nossa Senhora do Carmo, 756 — São Pedro, Belo Horizonte', regiao: 'bh', gasolina: 6.69, alcool: 4.89, atualizado: '2026-11-30' },
-          { nome: 'Posto Hugo Werneck', local: 'Vibra · Av. Nossa Senhora do Carmo, 1925 — Carmo Sion, Belo Horizonte', regiao: 'bh', gasolina: 6.69, alcool: 4.89, atualizado: '2026-11-30' },
-          { nome: 'Posto Jardim Eldorado', local: 'Ipiranga · Av. Raja Gabaglia, 2461 — São Bento, Belo Horizonte', regiao: 'bh', gasolina: 6.69, alcool: 4.69, atualizado: '2026-12-14' },
-          { nome: 'Posto Mauritânia', local: 'Vibra · Rua do Uruguai, 86 — Sion, Belo Horizonte', regiao: 'bh', gasolina: 6.69, alcool: 4.69, atualizado: '2026-12-15' },
-          { nome: 'Posto Ponte Nova', local: 'Raízen · Av. Nossa Senhora do Carmo, 450 — São Pedro, Belo Horizonte', regiao: 'bh', gasolina: 6.69, alcool: 4.69, atualizado: '2026-12-15' },
-          { nome: 'Posto Sigma', local: 'Vibra · Rua Haiti, 55 — Sion, Belo Horizonte', regiao: 'bh', gasolina: 6.69, alcool: 4.69, atualizado: '2026-12-15' },
-          { nome: 'Posto Sky 1', local: 'Vibra · Av. Raja Gabaglia, 5001 — Santa Lúcia, Belo Horizonte', regiao: 'bh', gasolina: 6.69, alcool: 4.69, atualizado: '2026-12-14' },
-          { nome: 'Posto Vila Paris', local: 'Ipiranga · Av. Prudente de Morais, 1133 — Santo Antônio, Belo Horizonte', regiao: 'bh', gasolina: 6.69, alcool: 4.69, atualizado: '2026-11-30' },
-          { nome: 'Posto Belvedere', local: 'Ipiranga · Av. Paulo Camilo Pena, 780 — Belvedere, Belo Horizonte', regiao: 'bh', gasolina: 6.99, alcool: 4.99, atualizado: '2026-12-15' },
-          { nome: 'Auto Posto Arrudão', local: 'Vibra · Av. Teresa Cristina, 9793 — Betânia, Barreiro, Belo Horizonte', regiao: 'barreiro', gasolina: 6.29, alcool: 4.19, atualizado: '2026-11-30' },
-          { nome: 'Auto Posto Barreiro', local: 'Ipiranga · Av. Afonso Vaz de Melo, 435 — Barreiro, Belo Horizonte', regiao: 'barreiro', gasolina: null, alcool: null, atualizado: null },
-          { nome: 'Auto Posto Maquiné', local: 'Vibra · Rodovia Anel Rodoviário Celso Mello Azevedo, 3605 — Bonsucesso, Barreiro, Belo Horizonte', regiao: 'barreiro', gasolina: null, alcool: null, atualizado: null },
-          { nome: 'Auto Posto Nota 1000', local: 'Raízen · Av. Olinto Meireles, 1000 — Barreiro de Baixo, Belo Horizonte', regiao: 'barreiro', gasolina: null, alcool: null, atualizado: null },
-          { nome: 'Comércio de Derivados de Petróleo Major', local: 'Ipiranga · Av. Sinfrônio Brochado, 506 — Barreiro de Baixo, Belo Horizonte', regiao: 'barreiro', gasolina: null, alcool: null, atualizado: null },
-          { nome: 'Gaslub Comércio de Derivados de Petróleo', local: 'Raízen · Av. Júlio de Mesquita, 63 — Itaipu, Barreiro, Belo Horizonte', regiao: 'barreiro', gasolina: null, alcool: null, atualizado: null },
-          { nome: 'KZ Empreendimentos Comerciais', local: 'Raízen · Av. Waldyr Soeiro Emrich, 3250 — Novo das Indústrias, Barreiro, Belo Horizonte', regiao: 'barreiro', gasolina: null, alcool: null, atualizado: null },
-          { nome: 'Novo Posto Canal do Barreiro', local: 'Ipiranga · Av. do Canal, 299 — Átila de Paiva, Barreiro, Belo Horizonte', regiao: 'barreiro', gasolina: null, alcool: null, atualizado: null },
-          { nome: 'Petroprime Comércio de Combustíveis', local: 'Sem bandeira · Rua Caetano de Vasconcelos, 22 — Tirol, Barreiro, Belo Horizonte', regiao: 'barreiro', gasolina: null, alcool: null, atualizado: null },
-          { nome: 'Posto Abasteça Aqui Barreiro', local: 'Raízen · Av. Olinto Meireles, 540 — Barreiro, Belo Horizonte', regiao: 'barreiro', gasolina: null, alcool: null, atualizado: null },
-          { nome: 'Posto Batistão', local: 'Raízen · Rua Desembargador Reis Alves, 880 — Bairro das Indústrias, Barreiro, Belo Horizonte', regiao: 'barreiro', gasolina: null, alcool: null, atualizado: null },
-          { nome: 'Posto Calango-Tango', local: 'Raízen · Av. Olinto Meireles, 1487 — Milionários, Barreiro, Belo Horizonte', regiao: 'barreiro', gasolina: null, alcool: null, atualizado: null },
-          { nome: 'Posto Macedo', local: 'Raízen · Av. Olinto Meireles, 2375 — Milionários, Barreiro, Belo Horizonte', regiao: 'barreiro', gasolina: null, alcool: null, atualizado: null },
-          { nome: 'Posto Miramar', local: 'Vibra · Av. Olinto Meireles, 2570 — Milionários, Barreiro, Belo Horizonte', regiao: 'barreiro', gasolina: null, alcool: null, atualizado: null },
-          { nome: 'Posto Via do Minério', local: 'Raízen · Av. Waldyr Soeiro Emrich, 3441 — Santa Helena, Barreiro, Belo Horizonte', regiao: 'barreiro', gasolina: null, alcool: null, atualizado: null },
-          { nome: 'Posto Vila Sukata', local: 'Ipiranga · Rua Presidente Costa e Silva, 290 — Bairro das Indústrias, Barreiro, Belo Horizonte', regiao: 'barreiro', gasolina: null, alcool: null, atualizado: null },
-          { nome: 'Posto de Abastecimento Jatobá', local: 'Vibra · Av. Senador Levindo Coelho, 1800 — Jatobá, Barreiro, Belo Horizonte', regiao: 'barreiro', gasolina: null, alcool: null, atualizado: null },
-          { nome: 'Posto de Combustíveis Aqui Via', local: 'Raízen · Av. Waldyr Soeiro Emrich, 1991 — Milionários, Barreiro, Belo Horizonte', regiao: 'barreiro', gasolina: null, alcool: null, atualizado: null },
-          { nome: 'Posto de Combustível Tirol', local: 'Vibra · Av. Nélio Cerqueira, 876 — Tirol, Barreiro, Belo Horizonte', regiao: 'barreiro', gasolina: null, alcool: null, atualizado: null },
-          { nome: 'São Pedro Combustíveis', local: 'Raízen · Av. Waldyr Soeiro Emrich, 5260 — Olaria, Barreiro, Belo Horizonte', regiao: 'barreiro', gasolina: null, alcool: null, atualizado: null }
+          {nome:  "Auto Posto Monte Carmo", local:  "Sem bandeira · Av. Juiz Marco Túlio Isaac, 1119 — Ingá Alto, Betim", regiao:  "betim", gasolina:  5.95, alcool:  4.19, atualizado:  "2026-12-17", cnpj:  "32460010000104", lat:  -19.9583, lon:  -44.19094},
+          {nome:  "Petro Point", local:  "Nexta · Rua Santo Onofre, 100 — Brasileia, Betim", regiao:  "betim", gasolina:  5.99, alcool:  4.37, atualizado:  "2026-12-17", cnpj:  "41261499000178", lat:  -19.97473, lon:  -44.20037},
+          {nome:  "Posto Urano", local:  "Vibra · Rodovia BR-381 Fernão Dias, s/n — Santa Cruz, Betim", regiao:  "betim", gasolina:  6.17, alcool:  4.27, atualizado:  "2026-12-17", cnpj:  "03588462000160", lat:  -20.02233, lon:  -44.22956},
+          {nome:  "Posto Panamera", local:  "Vibra · Av. Bandeirantes, 1155 — Chácara, Betim", regiao:  "betim", gasolina:  6.19, alcool:  4.29, atualizado:  "2026-12-17", cnpj:  "15313045000193", lat:  -19.96672, lon:  -44.18007},
+          {nome:  "Valle Petro", local:  "Nexta · Av. Juvêncio Gomes de Azevedo, 41 — Paulo Camilo, Betim", regiao:  "betim", gasolina:  6.22, alcool:  4.47, atualizado:  "2026-12-17", cnpj:  "32459533000122", lat:  -19.95738, lon:  -44.13688},
+          {nome:  "Posto Aqui Betim", local:  "Vibra · Av. Juiz Marco Túlio Isaac, 523 — Jardim da Cidade, Betim", regiao:  "betim", gasolina:  6.39, alcool:  4.59, atualizado:  "2026-12-17", cnpj:  "25074714000175", lat:  -19.94486, lon:  -44.1203},
+          {nome:  "Posto Flora", local:  "Vibra · Av. Teotônio Parreira Coelho, 115 — Jardim da Cidade, Betim", regiao:  "betim", gasolina:  6.39, alcool:  4.39, atualizado:  "2026-12-17", cnpj:  "53630482000120", lat:  -19.96086, lon:  -44.19384},
+          {nome:  "Rede Dom Pedro", local:  "Ipiranga · Rodovia BR-381 Fernão Dias, s/n — Distrito Industrial Jardim Piemont Norte, Betim", regiao:  "betim", gasolina:  6.39, alcool:  4.59, atualizado:  "2026-12-17", cnpj:  "20415295001499", lat:  -20.02233, lon:  -44.22956},
+          {nome:  "Posto Pampas", local:  "Raízen · Rodovia BR-381 Fernão Dias, s/n — Betim Industrial, Betim", regiao:  "betim", gasolina:  6.49, alcool:  4.48, atualizado:  "2026-12-17", cnpj:  "20256228000154", lat:  -20.02233, lon:  -44.22956},
+          {nome:  "Posto Pé Libério", local:  "Raízen · Rodovia BR-381 Fernão Dias, s/n — Distrito Industrial Jardim Piemont Sul, Betim", regiao:  "betim", gasolina:  6.49, alcool:  4.49, atualizado:  "2026-12-17", cnpj:  "27650424000158", lat:  -20.02233, lon:  -44.22956},
+          {nome:  "Metro Comércio de Derivados de Petróleo", local:  "Raízen · Via Expressa, 223 — Água Branca, Contagem", regiao:  "contagem", gasolina:  6.09, alcool:  4.08, atualizado:  "2026-12-03", cnpj:  "86614765000137", lat:  -19.9374, lon:  -44.02746},
+          {nome:  "Posto Carajás", local:  "Ale · Rua Coronel Augusto Camargos, 301 — Nossa Senhora do Carmo, Contagem", regiao:  "contagem", gasolina:  6.16, alcool:  4.17, atualizado:  "2026-12-15", cnpj:  "00671320000173", lat:  -19.91858, lon:  -44.08401},
+          {nome:  "Posto Três Barras", local:  "Sem bandeira · Rua Manoel Pinheiro Diniz, 525 — Plano Diretor de Contagem, Contagem", regiao:  "contagem", gasolina:  6.17, alcool:  4.17, atualizado:  "2026-12-10", cnpj:  "02973900000140", lat:  -19.91647, lon:  -44.07824},
+          {nome:  "Carrefour Comércio e Indústria", local:  "Sem bandeira · Rodovia Fernão Dias (BR-381 km 3-parte), 3000 — Riacho das Pedras, Contagem", regiao:  "contagem", gasolina:  6.27, alcool:  4.07, atualizado:  "2026-12-09", cnpj:  "45543915027624", lat:  -19.94986, lon:  -44.06183},
+          {nome:  "Posto Mantiqueira", local:  "Ipiranga · Rua Mantiqueira, 670 — Riacho das Pedras, Contagem", regiao:  "contagem", gasolina:  6.27, alcool:  4.17, atualizado:  "2026-12-15", cnpj:  "26178590000130", lat:  -19.94751, lon:  -44.06283},
+          {nome:  "Pio XII Combustíveis", local:  "Raízen · Av. Pio XII, 45 — Água Branca, Contagem", regiao:  "contagem", gasolina:  6.29, alcool:  4.39, atualizado:  "2026-12-03", cnpj:  "26324136000140", lat:  -19.93463, lon:  -44.03239},
+          {nome:  "Posto Expressa", local:  "Raízen · Rua Joaquim Camargos, 195 — Água Branca, Contagem", regiao:  "contagem", gasolina:  6.29, alcool:  4.19, atualizado:  "2026-12-09", cnpj:  "71151039000158", lat:  -19.93333, lon:  -44.03493},
+          {nome:  "Posto Guará", local:  "Raízen · Av. Helena de Vasconcelos Costa, 4514 — Cincão, Contagem", regiao:  "contagem", gasolina:  6.29, alcool:  4.19, atualizado:  "2026-12-15", cnpj:  "04373546000149", lat:  -19.91212, lon:  -44.05107},
+          {nome:  "Posto Oásis", local:  "Vibra · Via Expressa Francisco Cleuton Lopes, 2600 — Água Branca, Contagem", regiao:  "contagem", gasolina:  6.29, alcool:  4.19, atualizado:  "2026-12-15", cnpj:  "06341290000113", lat:  -19.93509, lon:  -44.08276},
+          {nome:  "Posto Vila Pica Pau", local:  "Ipiranga · Via Expressa de Contagem, 6900 — Bernardo Monteiro, Contagem", regiao:  "contagem", gasolina:  6.29, alcool:  4.19, atualizado:  "2026-12-15", cnpj:  "15218502000160", lat:  -19.93586, lon:  -44.03305},
+          {nome:  "Posto Zeppe Grand Prix", local:  "Ipiranga · Via Expressa — Bitácula e Perobas, Contagem", regiao:  "contagem", gasolina:  6.29, alcool:  4.19, atualizado:  "2026-12-15", cnpj:  "06002819000174", lat:  -19.93732, lon:  -44.02758},
+          {nome:  "DMA Distribuidora", local:  "Vibra · Rodovia BR-381, 3700 — Riacho das Pedras, Contagem", regiao:  "contagem", gasolina:  6.38, alcool:  4.27, atualizado:  "2026-12-15", cnpj:  "01928075018651", lat:  -19.95757, lon:  -44.06579},
+          {nome:  "Posto Riacho", local:  "Vibra · Rodovia BR-381, 2800 — Riacho das Pedras, Contagem", regiao:  "contagem", gasolina:  6.39, alcool:  4.39, atualizado:  "2026-12-02", cnpj:  "23234230000110", lat:  -19.95807, lon:  -44.0606},
+          {nome:  "Posto de Todos os Santos", local:  "Ipiranga · Av. Colômbia, 540 — Riacho das Pedras, Contagem", regiao:  "contagem", gasolina:  6.39, alcool:  4.39, atualizado:  "2026-12-09", cnpj:  "25865312000199", lat:  -19.88201, lon:  -44.04673},
+          {nome:  "Rede Dom Pedro (nº 1240)", local:  "Ipiranga · Av. Helena de Vasconcelos Costa, 1240 — Cincão, Contagem", regiao:  "contagem", gasolina:  6.39, alcool:  4.59, atualizado:  "2026-12-09", cnpj:  "20415295002541", lat:  -19.91212, lon:  -44.05107},
+          {nome:  "Rede Dom Pedro (nº 1235)", local:  "Ipiranga · Av. Helena de Vasconcelos Costa, 1235 — Cincão, Contagem", regiao:  "contagem", gasolina:  6.39, alcool:  4.59, atualizado:  "2026-12-09", cnpj:  "20415295002380", lat:  -19.91212, lon:  -44.05107},
+          {nome:  "Rede Gás Minas", local:  "Ipiranga · Rua Padre José Maria de Man, 1501 — Monte Castelo, Contagem", regiao:  "contagem", gasolina:  6.39, alcool:  4.39, atualizado:  "2026-12-15", cnpj:  "04387984000166", lat:  -19.95214, lon:  -44.06104},
+          {nome:  "Auto Posto Flash", local:  "Vibra · Av. Coronel Benjamim Guimarães, 2288 — Distrito Industrial, Contagem", regiao:  "contagem", gasolina:  6.49, alcool:  4.49, atualizado:  "2026-12-03", cnpj:  "17158627000178", lat:  -19.97475, lon:  -44.03467},
+          {nome:  "CCA Comercial de Combustíveis Automotivos", local:  "Vibra · Av. Coronel Jove Soares Nogueira, 300 — Inconfidentes, Contagem", regiao:  "contagem", gasolina:  6.49, alcool:  4.49, atualizado:  "2026-12-09", cnpj:  "64438708000101", lat:  -19.95984, lon:  -44.03887},
+          {nome:  "Ceasa III", local:  "Sem bandeira · Av. Severino Ballesteros, 256 — Guanabara, Contagem", regiao:  "contagem", gasolina:  6.49, alcool:  4.48, atualizado:  "2026-12-09", cnpj:  "03812019000473", lat:  -19.90101, lon:  -44.04573},
+          {nome:  "Comércio de Combustíveis Cunha", local:  "Vibra · Rua Nossa Senhora da Conceição, 259 — Centro, Contagem", regiao:  "contagem", gasolina:  6.49, alcool:  4.49, atualizado:  "2026-12-15", cnpj:  "26069144000198", lat:  -19.83337, lon:  -44.15569},
+          {nome:  "Mercantil Laguna", local:  "Vibra · Av. Fernão Dias, 603 — Jardim Laguna, Contagem", regiao:  "contagem", gasolina:  6.49, alcool:  4.69, atualizado:  "2026-12-03", cnpj:  "86398872000175", lat:  -19.89561, lon:  -44.03252},
+          {nome:  "Posto Felipe", local:  "Ipiranga · Rua Rodrigues da Cunha, 611 — Balneário da Ressaca, Contagem", regiao:  "contagem", gasolina:  6.49, alcool:  4.49, atualizado:  "2026-12-03", cnpj:  "21625728000189", lat:  -19.88333, lon:  -44.02711},
+          {nome:  "Posto Portal de Contagem", local:  "Vibra · Praça Louis Ensch, 40 — Cidade Industrial, Contagem", regiao:  "contagem", gasolina:  6.49, alcool:  4.49, atualizado:  "2026-12-03", cnpj:  "40819143000144", lat:  -19.94986, lon:  -44.01139},
+          {nome:  "Posto Quatro Rodas", local:  "Ipiranga · Av. Tito Fulgêncio, 950 — Jardim Industrial, Contagem", regiao:  "contagem", gasolina:  6.49, alcool:  4.49, atualizado:  "2026-11-25", cnpj:  "16696445000198", lat:  -19.96506, lon:  -44.01572},
+          {nome:  "Posto Supremo", local:  "Ipiranga · Av. Princesa Izabel, 320 — Parque Recreio, Contagem", regiao:  "contagem", gasolina:  6.49, alcool:  4.49, atualizado:  "2026-12-09", cnpj:  "02738100000145", lat:  -19.88439, lon:  -44.01724},
+          {nome:  "Posto Teleférico", local:  "Raízen · Av. Teleférico, 825 — Conj. Hab. José Custódio, Contagem", regiao:  "contagem", gasolina:  6.49, alcool:  4.47, atualizado:  "2026-12-03", cnpj:  "23878556000180", lat:  -19.93578, lon:  -44.02838},
+          {nome:  "Posto Trovão", local:  "Vibra · Av. Tito Fulgêncio, 1189 — Jardim Industrial, Contagem", regiao:  "contagem", gasolina:  6.49, alcool:  4.49, atualizado:  "2026-12-03", cnpj:  "01333257000128", lat:  -19.96492, lon:  -44.01567},
+          {nome:  "Posto Vila", local:  "Ipiranga · Av. Babita Camargos, 1330 — Cidade Industrial, Contagem", regiao:  "contagem", gasolina:  6.49, alcool:  4.49, atualizado:  "2026-12-03", cnpj:  "08986856000190", lat:  -19.95232, lon:  -44.02552},
+          {nome:  "Posto Xangri-lá", local:  "Ipiranga · Av. João Soares, 1024 — Parque Xangri-lá, Contagem", regiao:  "contagem", gasolina:  6.49, alcool:  4.49, atualizado:  "2026-12-03", cnpj:  "42814020000146", lat:  -19.84049, lon:  -44.01918},
+          {nome:  "Posto de Combustível Via", local:  "Ipiranga · Av. Tereza Cristina, 2796 — Jardim Industrial, Contagem", regiao:  "contagem", gasolina:  6.49, alcool:  4.49, atualizado:  "2026-12-03", cnpj:  "19376275000152", lat:  -19.93385, lon:  -44.08383},
+          {nome:  "Posto Paulista", local:  "Raízen · Rodovia Br 381 km 0600, 3300 — Inconfidentes, Contagem", regiao:  "contagem", gasolina:  6.52, alcool:  4.52, atualizado:  "2026-12-09", cnpj:  "19791177000181", lat:  -19.9574, lon:  -44.03896},
+          {nome:  "Posto Cowboy", local:  "Vibra · Av. João César de Oliveira, 4125 — Novo Eldorado, Contagem", regiao:  "eldorado", gasolina:  6.39, alcool:  4.59, atualizado:  "2026-11-17", lat:  -19.93848, lon:  -44.05774},
+          {nome:  "Posto Norte Sul", local:  "Vibra · Av. Olímpio Garcia, 1100 — Cidade Jardim Eldorado, Contagem", regiao:  "eldorado", gasolina:  6.39, alcool:  0, atualizado:  "2026-12-03", cnpj:  "21596291000100", lat:  -19.94657, lon:  -44.03935},
+          {nome:  "Posto Arco Verde", local:  "Vibra · Rua Cardeal Arco Verde, 909 — Eldoradinho, Contagem", regiao:  "eldorado", gasolina:  6.49, alcool:  4.49, atualizado:  "2026-11-25", cnpj:  "21637467000117", lat:  -19.93167, lon:  -44.03562},
+          {nome:  "Posto Resplendor", local:  "Sem bandeira · Rua das Indústrias, 525 — Novo Eldorado, Contagem", regiao:  "eldorado", gasolina:  0, alcool:  0, atualizado:  "", lat:  -19.93672, lon:  -44.05842},
+          {nome:  "Posto Vip", local:  "Raízen · Av. José Faria da Rocha, 3347 — Cidade Jardim Eldorado, Contagem", regiao:  "eldorado", gasolina:  0, alcool:  0, atualizado:  "", lat:  -19.93842, lon:  -44.03974},
+          {nome:  "RD Posto de Combustível", local:  "Vibra · Rua Damas Ribeiro, 300 — Eldorado, Contagem", regiao:  "eldorado", gasolina:  0, alcool:  0, atualizado:  "", lat:  -19.93506, lon:  -44.03977},
+          {nome:  "Rede Santana Combustíveis", local:  "Sem bandeira · Av. Francisco Firmo Mattos, 2020 — Cidade Jardim Eldorado, Contagem", regiao:  "eldorado", gasolina:  0, alcool:  0, atualizado:  "", lat:  -19.94354, lon:  -44.03837},
+          {nome:  "Rio Grande Combustíveis", local:  "Ipiranga · Praça Paulo Pinheiro Chagas, 217 — Eldorado, Contagem", regiao:  "eldorado", gasolina:  0, alcool:  0, atualizado:  "", lat:  -19.93873, lon:  -44.0525},
+          {nome:  "Posto Dom Bosco", local:  "Raízen · Rua Padre Eustáquio, 2556 — Padre Eustáquio, Belo Horizonte", regiao:  "bh", gasolina:  6.15, alcool:  4.15, atualizado:  "2026-12-14", cnpj:  "19380393000134", lat:  -19.91484, lon:  -43.97672},
+          {nome:  "Posto WAP", local:  "Raízen · Av. Pedro II, 4091 — Vila Futuro, Belo Horizonte", regiao:  "bh", gasolina:  6.15, alcool:  4.15, atualizado:  "2026-12-14", cnpj:  "18742536000148", lat:  -19.90842, lon:  -43.96245},
+          {nome:  "Posto Macpetro", local:  "Sem bandeira · Rua Dr. Álvaro Camargos, 2216 — Santa Mônica, Belo Horizonte", regiao:  "bh", gasolina:  6.22, alcool:  4.35, atualizado:  "2026-12-15", cnpj:  "06032070000108", lat:  -19.82786, lon:  -43.9617},
+          {nome:  "Posto Cássia", local:  "Nexta · Av. Francisco Sá, 260 — Prado, Belo Horizonte", regiao:  "bh", gasolina:  6.25, alcool:  4.29, atualizado:  "2026-12-14", cnpj:  "01530043000141", lat:  -19.92233, lon:  -43.95892},
+          {nome:  "Auto Posto Acelera 2", local:  "Vibra · Av. Vereador Cícero Ildefonso, 176 — Coração Eucarístico, Belo Horizonte", regiao:  "bh", gasolina:  6.29, alcool:  4.39, atualizado:  "2026-11-30", cnpj:  "40877182000106", lat:  -19.92949, lon:  -43.99341},
+          {nome:  "Posto Paulistinha", local:  "Raízen · Av. Nossa Senhora de Fátima, 1612 — Carlos Prates, Belo Horizonte", regiao:  "bh", gasolina:  6.29, alcool:  4.19, atualizado:  "2026-12-14", cnpj:  "01438754000190", lat:  -19.9182, lon:  -43.96018},
+          {nome:  "Posto Tereza Cristina", local:  "Raízen · Av. Tereza Cristina, 820 — Carlos Prates, Belo Horizonte", regiao:  "bh", gasolina:  6.29, alcool:  4.19, atualizado:  "2026-12-14", cnpj:  "00416967000159", lat:  -19.91697, lon:  -43.96515},
+          {nome:  "Posto Guarapari", local:  "Larco · Av. Guarapari, 1201 — Santa Amélia, Belo Horizonte", regiao:  "bh", gasolina:  6.39, alcool:  4.39, atualizado:  "2026-12-01", cnpj:  "65131195000154", lat:  -19.83885, lon:  -43.97737},
+          {nome:  "Posto Tex Kar", local:  "Ipiranga · Rua Silva Jardim, 388 — Floresta, Belo Horizonte", regiao:  "bh", gasolina:  6.39, alcool:  4.59, atualizado:  "2026-12-15", cnpj:  "18696690000120", lat:  -19.81194, lon:  -43.90981},
+          {nome:  "Posto Allgas", local:  "Ale · Av. Saramenha, 1632 — Guarani, Belo Horizonte", regiao:  "bh", gasolina:  6.41, alcool:  4.28, atualizado:  "2026-12-15", cnpj:  "05351360000151", lat:  -19.84053, lon:  -43.92453},
+          {nome:  "Companhia Brasileira de Distribuição", local:  "Ipiranga · Rua Maria Luiza Santiago, 110 — Santa Lúcia, Belo Horizonte", regiao:  "bh", gasolina:  6.45, alcool:  4.59, atualizado:  "2026-11-30", cnpj:  "47508411068540", lat:  -19.97433, lon:  -43.94773},
+          {nome:  "Auto Posto Mendonça", local:  "Vibra · Av. Cristiano Machado, 2506 — Cidade Nova, Belo Horizonte", regiao:  "bh", gasolina:  6.49, alcool:  4.49, atualizado:  "2026-12-15", cnpj:  "18048230000196", lat:  -19.89007, lon:  -43.92881},
+          {nome:  "Castelo Empreendimentos", local:  "Vibra · Av. Heráclito Mourão de Miranda, 1851 — Santa Terezinha, Belo Horizonte", regiao:  "bh", gasolina:  6.49, alcool:  4.49, atualizado:  "2026-11-30", cnpj:  "57088904000138", lat:  -19.88952, lon:  -44.00717},
+          {nome:  "GNV Sete Belo", local:  "Vibra · Av. Cristiano Machado, 8898 — Minaslândia, Belo Horizonte", regiao:  "bh", gasolina:  6.49, alcool:  4.39, atualizado:  "2026-12-15", cnpj:  "04399544000129", lat:  -19.89007, lon:  -43.92881},
+          {nome:  "Posto Arrudão", local:  "Vibra · Av. dos Andradas, 3650 — Paraíso, Belo Horizonte", regiao:  "bh", gasolina:  6.49, alcool:  4.49, atualizado:  "2026-12-15", cnpj:  "01413083000103", lat:  -19.90585, lon:  -43.91092},
+          {nome:  "Posto Atlântida", local:  "Vibra · Av. Distrito dos Engenheiros, 1620 — Castelo, Belo Horizonte", regiao:  "bh", gasolina:  6.49, alcool:  4.69, atualizado:  "2026-12-14", cnpj:  "00415374000178", lat:  -19.8793, lon:  -43.9996},
+          {nome:  "Posto Barbosa", local:  "Ale · Av. Pres. Carlos Luz, 2263 — São Francisco Assis, Belo Horizonte", regiao:  "bh", gasolina:  6.49, alcool:  4.49, atualizado:  "2026-12-15", cnpj:  "17160094000169", lat:  -19.85832, lon:  -43.97896},
+          {nome:  "Posto Bom Bom", local:  "Ipiranga · Av. Contorno, 2694 — Santa Efigênia, Belo Horizonte", regiao:  "bh", gasolina:  6.49, alcool:  4.49, atualizado:  "2026-12-15", cnpj:  "19902337000112", lat:  -19.92544, lon:  -43.95822},
+          {nome:  "Posto Bruna", local:  "Ipiranga · Rodovia Anel Rodoviário Celso Mello Azevedo, 11333 — Dom Bosco, Belo Horizonte", regiao:  "bh", gasolina:  6.49, alcool:  4.49, atualizado:  "2026-12-14", cnpj:  "00247861000179", lat:  -19.88351, lon:  -43.96401},
+          {nome:  "Posto Cachoeirinha", local:  "Ipiranga · Av. Bernardo de Vasconcelos, 2265 — Santa Cruz, Belo Horizonte", regiao:  "bh", gasolina:  6.49, alcool:  4.49, atualizado:  "2026-12-15", cnpj:  "04168447000125", lat:  -19.87579, lon:  -43.9294},
+          {nome:  "Posto Calafate", local:  "Raízen · Rua Desembargador Barcelos, 196 — Calafate, Belo Horizonte", regiao:  "bh", gasolina:  6.49, alcool:  4.49, atualizado:  "2026-12-14", cnpj:  "17187832000161", lat:  -19.93151, lon:  -43.97684},
+          {nome:  "Posto Cidade Nova", local:  "Raízen · Av. Cristiano Machado, 1383 — da Graça, Belo Horizonte", regiao:  "bh", gasolina:  6.49, alcool:  4.49, atualizado:  "2026-12-15", cnpj:  "07362678000163", lat:  -19.87291, lon:  -43.92777},
+          {nome:  "Posto Coelho", local:  "Vibra · Av. Presidente Antônio Carlos, 3550 — Cachoeirinha, Belo Horizonte", regiao:  "bh", gasolina:  6.49, alcool:  4.49, atualizado:  "2026-12-15", cnpj:  "17162629000130", lat:  -19.86337, lon:  -43.95771},
+          {nome:  "Posto Eco 2", local:  "Vibra · Rua Conceição do Mato Dentro, 335 — Ouro Preto, Belo Horizonte", regiao:  "bh", gasolina:  6.49, alcool:  4.49, atualizado:  "2026-12-15", cnpj:  "00194032000256", lat:  -19.8715, lon:  -43.97976},
+          {nome:  "Posto Extra", local:  "Ipiranga · Av. Cristiano Machado, 3800 — União, Belo Horizonte", regiao:  "bh", gasolina:  6.49, alcool:  4.49, atualizado:  "2026-12-15", cnpj:  "03139761004457", lat:  -19.89007, lon:  -43.92881},
+          {nome:  "Posto Itapoã", local:  "Ipiranga · Av. Amazonas, 2994 — Barroca, Belo Horizonte", regiao:  "bh", gasolina:  6.49, alcool:  4.49, atualizado:  "2026-12-14", cnpj:  "17488693000106", lat:  -19.94635, lon:  -44.0059},
+          {nome:  "Posto Leste", local:  "Vibra · Av. dos Andradas, 3300 — Santa Efigênia, Belo Horizonte", regiao:  "bh", gasolina:  6.49, alcool:  4.49, atualizado:  "2026-12-15", cnpj:  "04038996000185", lat:  -19.91808, lon:  -43.93489},
+          {nome:  "Posto Minas Shopping", local:  "Vibra · Av. Cristiano Machado, 3400 — União, Belo Horizonte", regiao:  "bh", gasolina:  6.49, alcool:  4.49, atualizado:  "2026-12-15", cnpj:  "06980628000187", lat:  -19.89007, lon:  -43.92881},
+          {nome:  "Posto Mário Werneck", local:  "Ipiranga · Av. Cristiano Machado, 9292 — Minaslândia, Belo Horizonte", regiao:  "bh", gasolina:  6.49, alcool:  4.39, atualizado:  "2026-12-15", cnpj:  "03665115000193", lat:  -19.89007, lon:  -43.92881},
+          {nome:  "Posto Nancy", local:  "Ipiranga · Rua Izabel Bueno, 20 — Universitário, Belo Horizonte", regiao:  "bh", gasolina:  6.49, alcool:  4.69, atualizado:  "2026-12-15", cnpj:  "17968553000135", lat:  -19.86339, lon:  -43.95012},
+          {nome:  "Posto Ouro Fino II", local:  "Vibra · Av. Dom Pedro I, 2177 — São João Batista, Belo Horizonte", regiao:  "bh", gasolina:  6.49, alcool:  4.49, atualizado:  "2026-12-15", cnpj:  "01830179000177", lat:  -19.83536, lon:  -43.96456},
+          {nome:  "Posto Passarela", local:  "Ipiranga · Av. Cristiano Machado, 2525 — Silveira, Belo Horizonte", regiao:  "bh", gasolina:  6.49, alcool:  4.49, atualizado:  "2026-12-01", cnpj:  "42915694000137", lat:  -19.89007, lon:  -43.92881},
+          {nome:  "Posto Phoenix", local:  "Raízen · Rua Platina, 999 — Prado, Belo Horizonte", regiao:  "bh", gasolina:  6.49, alcool:  4.39, atualizado:  "2026-11-30", cnpj:  "71155998000141", lat:  -19.9261, lon:  -43.97252},
+          {nome:  "Posto Pio XII", local:  "Raízen · Av. do Contorno, 9008 — Santo Agostinho, Belo Horizonte", regiao:  "bh", gasolina:  6.49, alcool:  4.28, atualizado:  "2026-12-14", cnpj:  "05020360000179", lat:  -19.91365, lon:  -43.94445},
+          {nome:  "Posto Poeta", local:  "Vibra · Av. Dom Pedro I, 2355 — São João Batista, Belo Horizonte", regiao:  "bh", gasolina:  6.49, alcool:  4.49, atualizado:  "2026-12-15", cnpj:  "05577012000105", lat:  -19.82762, lon:  -43.95972},
+          {nome:  "Posto São Bernardo", local:  "Ipiranga · Av. Cristiano Machado, 9505 — Dona Clara, Belo Horizonte", regiao:  "bh", gasolina:  6.49, alcool:  4.39, atualizado:  "2026-12-15", cnpj:  "10673246000188", lat:  -19.87291, lon:  -43.92777},
+          {nome:  "Posto Trancoso", local:  "Vibra · Rua José Cleto, 1232 — Santa Cruz, Belo Horizonte", regiao:  "bh", gasolina:  6.49, alcool:  4.49, atualizado:  "2026-12-15", cnpj:  "03911603000133", lat:  -19.87654, lon:  -43.93152},
+          {nome:  "Posto da Mamãe", local:  "Vibra · Av. do Contorno, 1955 — Floresta, Belo Horizonte", regiao:  "bh", gasolina:  6.49, alcool:  4.49, atualizado:  "2026-12-15", cnpj:  "17462474000158", lat:  -19.91609, lon:  -43.92707},
+          {nome:  "São Luís Combustíveis", local:  "Raízen · Av. Presidente Antônio Carlos, 7412 — Aeroporto, Belo Horizonte", regiao:  "bh", gasolina:  6.49, alcool:  4.49, atualizado:  "2026-12-01", cnpj:  "41214699000170", lat:  -19.89993, lon:  -43.94652},
+          {nome:  "Macedo & Macedo Postos e Serviços", local:  "Raízen · Rua Dom João Antônio dos Santos, 195 — Coração Eucarístico, Belo Horizonte", regiao:  "bh", gasolina:  6.59, alcool:  4.59, atualizado:  "2026-12-14", cnpj:  "11410126000150", lat:  -19.92097, lon:  -43.98759},
+          {nome:  "Posto Barão", local:  "Raízen · Av. Barão Homem de Melo, 1469 — Nova Granada, Belo Horizonte", regiao:  "bh", gasolina:  6.59, alcool:  4.69, atualizado:  "2026-11-30", cnpj:  "25266113000164", lat:  -19.93638, lon:  -43.97234},
+          {nome:  "Posto Mustang", local:  "Vibra · Rua Joaquim Murtinho, 9 — Santo Antônio, Belo Horizonte", regiao:  "bh", gasolina:  6.59, alcool:  4.69, atualizado:  "2026-12-15", cnpj:  "17333899000167", lat:  -19.9386, lon:  -43.94491},
+          {nome:  "Posto Barão VPP", local:  "Raízen · Av. Barão Homem de Melo, 3000 — Estoril, Belo Horizonte", regiao:  "bh", gasolina:  6.69, alcool:  4.69, atualizado:  "2026-11-30", cnpj:  "30166678000100", lat:  -19.93452, lon:  -43.97193},
+          {nome:  "Posto CJ", local:  "Ale · Av. Prudente de Morais, 581 — Cidade Jardim, Belo Horizonte", regiao:  "bh", gasolina:  6.69, alcool:  4.89, atualizado:  "2026-12-15", cnpj:  "04783903000147", lat:  -19.93731, lon:  -43.94723},
+          {nome:  "Posto Grajaú", local:  "Ipiranga · Av. Nossa Senhora do Carmo, 756 — São Pedro, Belo Horizonte", regiao:  "bh", gasolina:  6.69, alcool:  4.89, atualizado:  "2026-11-30", cnpj:  "20828299000184", lat:  -19.94747, lon:  -43.93519},
+          {nome:  "Posto Hugo Werneck", local:  "Vibra · Av. Nossa Senhora do Carmo, 1925 — Carmo Sion, Belo Horizonte", regiao:  "bh", gasolina:  6.69, alcool:  4.89, atualizado:  "2026-11-30", cnpj:  "25723479000115", lat:  -19.9556, lon:  -43.94011},
+          {nome:  "Posto Jardim Eldorado", local:  "Ipiranga · Av. Raja Gabaglia, 2461 — São Bento, Belo Horizonte", regiao:  "bh", gasolina:  6.69, alcool:  4.69, atualizado:  "2026-12-14", cnpj:  "18699439000209", lat:  -19.9445, lon:  -43.95672},
+          {nome:  "Posto Mauritânia", local:  "Vibra · Rua do Uruguai, 86 — Sion, Belo Horizonte", regiao:  "bh", gasolina:  6.69, alcool:  4.69, atualizado:  "2026-12-15", cnpj:  "16525008000101", lat:  -19.95016, lon:  -43.93256},
+          {nome:  "Posto Ponte Nova", local:  "Raízen · Av. Nossa Senhora do Carmo, 450 — São Pedro, Belo Horizonte", regiao:  "bh", gasolina:  6.69, alcool:  4.69, atualizado:  "2026-12-15", cnpj:  "17159880000146", lat:  -19.94747, lon:  -43.93519},
+          {nome:  "Posto Sigma", local:  "Vibra · Rua Haiti, 55 — Sion, Belo Horizonte", regiao:  "bh", gasolina:  6.69, alcool:  4.69, atualizado:  "2026-12-15", cnpj:  "03733135000154", lat:  -19.9585, lon:  -43.93944},
+          {nome:  "Posto Sky 1", local:  "Vibra · Av. Raja Gabaglia, 5001 — Santa Lúcia, Belo Horizonte", regiao:  "bh", gasolina:  6.69, alcool:  4.69, atualizado:  "2026-12-14", cnpj:  "00584033000126", lat:  -19.9445, lon:  -43.95672},
+          {nome:  "Posto Vila Paris", local:  "Ipiranga · Av. Prudente de Morais, 1133 — Santo Antônio, Belo Horizonte", regiao:  "bh", gasolina:  6.69, alcool:  4.69, atualizado:  "2026-11-30", cnpj:  "37164909000195", lat:  -19.94247, lon:  -43.94911},
+          {nome:  "Posto Belvedere", local:  "Ipiranga · Av. Paulo Camilo Pena, 780 — Belvedere, Belo Horizonte", regiao:  "bh", gasolina:  6.99, alcool:  4.99, atualizado:  "2026-12-15", cnpj:  "02898537000146", lat:  -19.96851, lon:  -43.94278},
+          {nome:  "Auto Posto Arrudão", local:  "Vibra · Av. Teresa Cristina, 9793 — Betânia, Barreiro, Belo Horizonte", regiao:  "barreiro", gasolina:  6.29, alcool:  4.19, atualizado:  "2026-11-30", cnpj:  "20704176000131", lat:  -19.92264, lon:  -43.98445},
+          {nome:  "Auto Posto Barreiro", local:  "Ipiranga · Av. Afonso Vaz de Melo, 435 — Barreiro, Belo Horizonte", regiao:  "barreiro", gasolina:  0, alcool:  0, atualizado:  "", lat:  -19.97955, lon:  -44.02795},
+          {nome:  "Auto Posto Maquiné", local:  "Vibra · Rodovia Anel Rodoviário Celso Mello Azevedo, 3605 — Bonsucesso, Barreiro, Belo Horizonte", regiao:  "barreiro", gasolina:  0, alcool:  0, atualizado:  "", lat:  -19.89074, lon:  -43.97347},
+          {nome:  "Auto Posto Nota 1000", local:  "Raízen · Av. Olinto Meireles, 1000 — Barreiro de Baixo, Belo Horizonte", regiao:  "barreiro", gasolina:  0, alcool:  0, atualizado:  "", lat:  -19.97417, lon:  -44.01314},
+          {nome:  "Comércio de Derivados de Petróleo Major", local:  "Ipiranga · Av. Sinfrônio Brochado, 506 — Barreiro de Baixo, Belo Horizonte", regiao:  "barreiro", gasolina:  0, alcool:  0, atualizado:  "", lat:  -19.97723, lon:  -44.02121},
+          {nome:  "Gaslub Comércio de Derivados de Petróleo", local:  "Raízen · Av. Júlio de Mesquita, 63 — Itaipu, Barreiro, Belo Horizonte", regiao:  "barreiro", gasolina:  0, alcool:  0, atualizado:  "", lat:  -19.99018, lon:  -44.04984},
+          {nome:  "KZ Empreendimentos Comerciais", local:  "Raízen · Av. Waldyr Soeiro Emrich, 3250 — Novo das Indústrias, Barreiro, Belo Horizonte", regiao:  "barreiro", gasolina:  0, alcool:  0, atualizado:  "", lat:  -19.98278, lon:  -44.00686},
+          {nome:  "Novo Posto Canal do Barreiro", local:  "Ipiranga · Av. do Canal, 299 — Átila de Paiva, Barreiro, Belo Horizonte", regiao:  "barreiro", gasolina:  0, alcool:  0, atualizado:  "", lat:  -19.98459, lon:  -44.03564},
+          {nome:  "Petroprime Comércio de Combustíveis", local:  "Sem bandeira · Rua Caetano de Vasconcelos, 22 — Tirol, Barreiro, Belo Horizonte", regiao:  "barreiro", gasolina:  0, alcool:  0, atualizado:  "", lat:  -19.98669, lon:  -44.03931},
+          {nome:  "Posto Abasteça Aqui Barreiro", local:  "Raízen · Av. Olinto Meireles, 540 — Barreiro, Belo Horizonte", regiao:  "barreiro", gasolina:  0, alcool:  0, atualizado:  "", lat:  -19.97636, lon:  -44.01213},
+          {nome:  "Posto Batistão", local:  "Raízen · Rua Desembargador Reis Alves, 880 — Bairro das Indústrias, Barreiro, Belo Horizonte", regiao:  "barreiro", gasolina:  0, alcool:  0, atualizado:  "", lat:  -19.96576, lon:  -43.9979},
+          {nome:  "Posto Calango-Tango", local:  "Raízen · Av. Olinto Meireles, 1487 — Milionários, Barreiro, Belo Horizonte", regiao:  "barreiro", gasolina:  0, alcool:  0, atualizado:  "", lat:  -19.97636, lon:  -44.01213},
+          {nome:  "Posto Macedo", local:  "Raízen · Av. Olinto Meireles, 2375 — Milionários, Barreiro, Belo Horizonte", regiao:  "barreiro", gasolina:  0, alcool:  0, atualizado:  "", lat:  -19.9846, lon:  -44.00943},
+          {nome:  "Posto Miramar", local:  "Vibra · Av. Olinto Meireles, 2570 — Milionários, Barreiro, Belo Horizonte", regiao:  "barreiro", gasolina:  0, alcool:  0, atualizado:  "", lat:  -19.97636, lon:  -44.01213},
+          {nome:  "Posto Via do Minério", local:  "Raízen · Av. Waldyr Soeiro Emrich, 3441 — Santa Helena, Barreiro, Belo Horizonte", regiao:  "barreiro", gasolina:  0, alcool:  0, atualizado:  "", lat:  -19.98278, lon:  -44.00686},
+          {nome:  "Posto Vila Sukata", local:  "Ipiranga · Rua Presidente Costa e Silva, 290 — Bairro das Indústrias, Barreiro, Belo Horizonte", regiao:  "barreiro", gasolina:  0, alcool:  0, atualizado:  "", lat:  -19.95803, lon:  -44.00897},
+          {nome:  "Posto de Abastecimento Jatobá", local:  "Vibra · Av. Senador Levindo Coelho, 1800 — Jatobá, Barreiro, Belo Horizonte", regiao:  "barreiro", gasolina:  0, alcool:  0, atualizado:  "", lat:  -19.99205, lon:  -44.03484},
+          {nome:  "Posto de Combustíveis Aqui Via", local:  "Raízen · Av. Waldyr Soeiro Emrich, 1991 — Milionários, Barreiro, Belo Horizonte", regiao:  "barreiro", gasolina:  0, alcool:  0, atualizado:  "", lat:  -19.98278, lon:  -44.00686},
+          {nome:  "Posto de Combustível Tirol", local:  "Vibra · Av. Nélio Cerqueira, 876 — Tirol, Barreiro, Belo Horizonte", regiao:  "barreiro", gasolina:  0, alcool:  0, atualizado:  "", lat:  -19.99191, lon:  -44.03979},
+          {nome:  "São Pedro Combustíveis", local:  "Raízen · Av. Waldyr Soeiro Emrich, 5260 — Olaria, Barreiro, Belo Horizonte", regiao:  "barreiro", gasolina:  0, alcool:  0, atualizado:  "", lat:  -19.98278, lon:  -44.00686},
+          {nome:  "Posto Alterosa", local:  "Vibra · Avenida Campos de Ourique, 1265 — Jardim das Alterosas - 1a Secao, Betim", regiao:  "betim", gasolina:  6.29, alcool:  4.27, atualizado:  "2026-12-02", cnpj:  "08077863000179", lat:  -19.94935, lon:  -44.15793},
+          {nome:  "Posto Ponto Chic de Betim Ii", local:  "Sem bandeira · Rua Rio Madeira, 890 — Santa Cruz, Betim", regiao:  "betim", gasolina:  6.27, alcool:  4.49, atualizado:  "2026-12-02", cnpj:  "01346852000106", lat:  -19.93546, lon:  -44.17593},
+          {nome:  "Posto Barra Sete", local:  "Vibra · Rodovia Br-381 Fernao Dias, s/n — Santo Antonio, Betim", regiao:  "betim", gasolina:  6.49, alcool:  4.49, atualizado:  "2026-11-24", cnpj:  "14719755000155", lat:  -19.95239, lon:  -44.10661},
+          {nome:  "Acelera Auto Posto", local:  "Vibra · Rodovia Br-381 Fernao Dias, s/n — Jardim Teresopolis, Betim", regiao:  "betim", gasolina:  6.49, alcool:  4.49, atualizado:  "2026-11-24", cnpj:  "40138320000127", lat:  -19.95176, lon:  -44.11851},
+          {nome:  "Posto Vila Dallas", local:  "Ipiranga · Rodovia Br-381 Fernao Dias, s/n — Distrito Industrial Jardim Piemont Norte, Betim", regiao:  "betim", gasolina:  6.49, alcool:  4.49, atualizado:  "2026-12-02", cnpj:  "46366000000100", lat:  -19.95389, lon:  -44.07322},
+          {nome:  "Tne Combustiveis Refinaria", local:  "Sem bandeira · Estrada Contorno da Petrobras, 1436 — Distrito Industrial Paulo Camilo Sul, Betim", regiao:  "betim", gasolina:  6.37, alcool:  4.47, atualizado:  "2026-12-02", cnpj:  "38143064000114", lat:  -19.96227, lon:  -44.09429},
+          {nome:  "Gas Station", local:  "Sem bandeira · Rua Inconfidencia, 111 — Centro, Betim", regiao:  "betim", gasolina:  5.98, alcool:  4.18, atualizado:  "2026-12-02", cnpj:  "66397852000172", lat:  -19.96669, lon:  -44.19611},
+          {nome:  "Posto Jr de Betim", local:  "Sem bandeira · Avenida Juiz Marco Tulio Isaac, 5605 — Jd das Alterosas, Betim", regiao:  "betim", gasolina:  6.27, alcool:  4.49, atualizado:  "2026-12-02", cnpj:  "03250119000100", lat:  -19.95931, lon:  -44.18437},
+          {nome:  "Tapajos Posto de Combustivel", local:  "Vibra · Avenida Tapajos, 2586 — Amarante, Betim", regiao:  "betim", gasolina:  6.39, alcool:  4.35, atualizado:  "2026-12-02", cnpj:  "32633099000155", lat:  -19.94614, lon:  -44.13721},
+          {nome:  "Posto Ptb", local:  "Raízen · Rodovia Br-381 Fernao Dias, s/n — Santa Cruz, Betim", regiao:  "betim", gasolina:  6.49, alcool:  4.48, atualizado:  "2026-12-10", cnpj:  "65298747000113", lat:  -19.96091, lon:  -44.14012},
+          {nome:  "Rede Dom Pedro de Postos", local:  "Ipiranga · Rodovia Br-381 Fernao Dias, s/n — Brasileia, Betim", regiao:  "betim", gasolina:  6.39, alcool:  4.59, atualizado:  "2026-12-10", cnpj:  "20415295001570", lat:  -19.97563, lon:  -44.2105}
         ];
         var ordenarPor = 'gasolina';
         function precoFmt(v) {
@@ -2021,8 +2334,15 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
         }
         function desenharListaPostos(container, postos, aoTocar, tocavelTodos, rotuloData) {
           container.innerHTML = '';
-          var campo = ordenarPor;
+          var porDistancia = ordenarPor === 'perto' && !!locPos;
+          var campo = porDistancia ? (locRec ? locRec.combustivel : 'gasolina') : (ordenarPor === 'perto' ? 'gasolina' : ordenarPor);
           var ordenados = postos.slice().sort(function (a, b) {
+            if (porDistancia) {
+              var ta = a[campo] > 0 ? 0 : 1, tb = b[campo] > 0 ? 0 : 1;
+              if (ta !== tb) return ta - tb;
+              var da = distanciaAte(a), db = distanciaAte(b);
+              if (da !== db) return (da === null ? Infinity : da) - (db === null ? Infinity : db);
+            }
             var pa = a[campo] > 0 ? a[campo] : Infinity;
             var pb = b[campo] > 0 ? b[campo] : Infinity;
             if (pa !== pb) return pa - pb;
@@ -2032,7 +2352,8 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
             if (oa !== ob) return oa - ob;
             return a.nome < b.nome ? -1 : 1;
           });
-          var menorPreco = ordenados.length && ordenados[0][campo] > 0 ? ordenados[0][campo] : null;
+          var menorPreco = null;
+          ordenados.forEach(function (p) { if (p[campo] > 0 && (menorPreco === null || p[campo] < menorPreco)) menorPreco = p[campo]; });
           ordenados.forEach(function (posto, i) {
             var ehBarato = menorPreco !== null && posto[campo] === menorPreco;
             var semPreco = !(posto.gasolina > 0) && !(posto.alcool > 0);
@@ -2046,7 +2367,8 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
             el.innerHTML =
               '<span class="posto-posicao num">' + (i + 1) + 'º</span>' +
               '<div class="principal">' +
-                '<div class="titulo">' + escapar(posto.nome) + (ehBarato ? '<span class="selo-barato">★ MAIS BARATO</span>' : '') + '</div>' +
+                '<div class="titulo">' + escapar(posto.nome) + (ehBarato ? '<span class="selo-barato">★ MAIS BARATO</span>' : '') +
+                  (distanciaAte(posto) !== null ? '<span class="distancia">' + distTexto(distanciaAte(posto)) + '</span>' : '') + '</div>' +
                 '<div class="sub">' + (posto.local ? escapar(posto.local) + '<br>' : '') + (semPreco
                   ? '<span class="sem-preco-aviso">Sem preço na pesquisa da ANP · toque para lançar o preço da placa</span>'
                   : 'Preço ' + (rotuloData || 'coletado') + ' em ' + dataCurta(posto.atualizado) + idadePreco(posto.atualizado) +
@@ -2071,14 +2393,25 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
           POSTOS_ANP.forEach(function (p) {
             if (p.atualizado && (!ultimaColeta || p.atualizado > ultimaColeta)) ultimaColeta = p.atualizado;
           });
+          var avisoDiario = document.querySelector('.atualizacao-diaria .aviso-diario');
+          if (avisoDiario && anpInfo && anpInfo.buscadoEm) {
+            var em = new Date(anpInfo.buscadoEm);
+            avisoDiario.innerHTML = '✅ Os preços são <strong>buscados sozinhos</strong> na pesquisa semanal da ANP. Última busca: ' +
+              em.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) + ' às ' + String(em.getHours()).padStart(2, '0') + 'h' + String(em.getMinutes()).padStart(2, '0') +
+              '. Preço com mais de 7 dias aparece com aviso. <strong>Confira sempre na placa.</strong>';
+          }
           $('postos-ultima-anp').innerHTML = ultimaColeta
             ? '🏛️ Última pesquisa da ANP nesta lista: coleta mais recente em <strong class="num">' + dataCurta(ultimaColeta) + '</strong>'
             : '🏛️ Última pesquisa da ANP nesta lista: ainda sem coleta com preço.';
         }
         function desenharPostos() {
           desenharAtualizacaoDiaria();
+          desenharAnpCartao();
+          if (ordenarPor === 'perto' && !locPos) ordenarPor = 'gasolina';
           $('ordenar-gasolina').className = ordenarPor === 'gasolina' ? 'ativa-gasolina' : '';
           $('ordenar-alcool').className = ordenarPor === 'alcool' ? 'ativa-alcool' : '';
+          $('ordenar-perto').className = ordenarPor === 'perto' ? 'ativa-perto' : '';
+          $('ordenar-perto').hidden = !locPos;
 
           document.querySelectorAll('.regioes-postos button').forEach(function (b) {
             b.classList.toggle('ativa', b.getAttribute('data-regiao') === regiaoPostos);
@@ -2097,7 +2430,7 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
           });
           $('postos-contagem').textContent = mostrados.length +
             (mostrados.length === 1 ? ' posto' : ' postos') +
-            (termo ? ' encontrados na busca' : ' nesta lista') + ' · do mais barato para o mais caro';
+            (termo ? ' encontrados na busca' : ' nesta lista') + (ordenarPor === 'perto' ? ' · do mais perto para o mais longe' : ' · do mais barato para o mais caro');
           var comPreco = daRegiao.filter(function (p) { return p.gasolina > 0 || p.alcool > 0; });
           $('anp-resumo').innerHTML = comPreco.length
             ? resumoPostos(daRegiao, false)
@@ -2210,6 +2543,10 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
         function limiteAlcool() {
           var c = estado.config || {};
           if (c.kmlGasolina > 0 && c.kmlAlcool > 0) return c.kmlAlcool / c.kmlGasolina;
+          if (Array.isArray(estado.abastecimentos)) {
+            var cons = consumoReal();
+            if (cons.gasolina && cons.alcool) return cons.alcool / cons.gasolina;
+          }
           return 0.70;
         }
         /* Escolhe o que recomendar na região: qual combustível compensa e em
@@ -2320,14 +2657,15 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
           return numeroPorExtenso(reais) + ' e ' + numeroPorExtenso(centavos);
         }
         function fraseDoAviso(regiao, rec) {
-          var posto = rec.posto;
+          var posto = rec.perto ? rec.perto.posto : rec.posto;
           var bairro = bairroDoPosto(posto);
           var preco = rec.combustivel === 'alcool' ? posto.alcool : posto.gasolina;
           var frase = 'Você está ' + regiao.onde + '. ';
           if (rec.postoGasolina && rec.postoAlcool) {
             frase += rec.combustivel === 'alcool' ? 'Compensa álcool. ' : 'Compensa gasolina. ';
           }
-          frase += nomeCurto(posto.nome) + (bairro ? ', no bairro ' + bairro : '') + ', ' +
+          if (rec.perto) frase += 'Melhor opção perto: ';
+          frase += nomeCurto(posto.nome) + (rec.perto ? ', a ' + distFala(rec.perto.dist) : (bairro ? ', no bairro ' + bairro : '')) + ', ' +
             (rec.combustivel === 'alcool' ? 'álcool a ' : 'gasolina a ') + precoPorExtenso(preco) + '.';
           var dias = idadeDias(posto.atualizado);
           if (dias > DIAS_PRECO_FRESCO && dias < 999) frase += ' Preço de ' + dias + ' dias atrás, confira na placa.';
@@ -2403,7 +2741,10 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
             caixa.innerHTML =
               '<div class="loc-onde">📍 Você está ' + escapar(locRegiao.onde) + '</div>' +
               veredito +
-              '<div class="loc-posto-nome">★ ' + escapar(nomeCurto(posto.nome)) + '</div>' +
+              blocoPertoHTML(rec) +
+              (rec.perto ? '<p class="loc-regiao"><strong>Mais barato de toda a região:</strong></p>' : '') +
+              '<div class="loc-posto-nome">★ ' + escapar(nomeCurto(posto.nome)) +
+                (distanciaAte(posto) !== null ? ' <span class="distancia">' + distTexto(distanciaAte(posto)) + '</span>' : '') + '</div>' +
               '<div class="loc-posto-local">' + escapar(posto.local || '') + '</div>' +
               '<div class="loc-precos">' +
                 '<div class="loc-preco loc-preco-gasolina' + (!ehAlcool ? ' recomendado' : '') + '"><div class="rotulo">⛽ GASOLINA</div>' +
@@ -2484,6 +2825,7 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
           }
         }
         function aoLocalizar(pos) {
+          locPos = { lat: pos.coords.latitude, lon: pos.coords.longitude };
           var regiao = regiaoPorPosicao(pos.coords.latitude, pos.coords.longitude, locEstado === 'detectado' ? locRegiao : null);
           if (!regiao) {
             /* longe de todas as regiões: não avisa nada nem filtra a lista */
@@ -2505,7 +2847,14 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
             antes.nome !== resultado.posto.nome ||
             antes.gasolina !== resultado.posto.gasolina ||
             antes.alcool !== resultado.posto.alcool);
+          resultado.perto = melhorPerto(resultado.combustivel);
           if (jaDetectado && !mudou && !postoMudou && !locForcarFiltro) {
+            /* andou dentro da mesma região: só atualiza o posto perto e as distâncias */
+            var pertoAntes = locRec && locRec.perto ? locRec.perto.posto : null;
+            var pertoAgora = resultado.perto ? resultado.perto.posto : null;
+            locRec.perto = resultado.perto;
+            if (pertoAntes !== pertoAgora || abaAtual === 'postos') desenharLocalizacao();
+            if (ordenarPor === 'perto' && abaAtual === 'postos') desenharPostos();
             /* a mudança já tinha sido detectada com a página escondida
                atrás do Uber: o aviso ficou pendente e toca agora */
             if (avisoPendenteChave && avisoPendenteChave !== ultimoAvisoChave) {
@@ -2655,7 +3004,9 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
         var editandoDiaId = null;
         function abrirDia(dia) {
           editandoDiaId = dia ? dia.id : null;
+          turnoEncerrando = null;
           $('titulo-dia').textContent = dia ? 'Editar dia' : 'Lançar dia';
+          document.querySelector('#fundo-dia .subtitulo').textContent = 'O lucro do dia é o ganho menos a gasolina.';
           mostrarErro('erro-dia', '');
           $('dia-data').value = dia ? dia.data : hojeISO();
           $('dia-ganho').value = dia ? String(dia.ganho).replace('.', ',') : '';
@@ -2663,6 +3014,13 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
           $('dia-km').value = dia ? String(dia.km).replace('.', ',') : '';
           $('dia-horas').value = dia ? String(dia.horas).replace('.', ',') : '';
           $('dia-corridas').value = dia && dia.corridas > 0 ? String(dia.corridas) : '';
+          if (!dia) {
+            var gasHoje = gasolinaNaoSomada(hojeISO());
+            if (gasHoje > 0) {
+              $('dia-gasolina').value = String(gasHoje).replace('.', ',');
+              document.querySelector('#fundo-dia .subtitulo').textContent = 'A gasolina já veio dos abastecimentos de hoje (' + real(gasHoje) + ').';
+            }
+          }
           var ultimo = estado.dias.slice().sort(function (a, b) { return a.data < b.data ? 1 : -1; })[0];
           $('dia-app').value = dia ? appDoDia(dia) : (ultimo ? appDoDia(ultimo) : 'Uber');
           $('btn-excluir-dia').hidden = !dia;
@@ -2699,6 +3057,8 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
             estado.dias.push({ id: novoId(), data: data, ganho: ganho, gasolina: gasolina, km: km, horas: horas, app: app, corridas: corridas });
             toast('Dia lançado ✔ Lucro de ' + real(ganho - gasolina));
           }
+          marcarSomados(data);
+          if (turnoEncerrando) { estado.turno = null; turnoEncerrando = null; }
           /* pula para o mês do lançamento para ele ver o resultado */
           var p = data.split('-');
           mesSel = { ano: +p[0], mes: +p[1] - 1 };
@@ -2858,7 +3218,8 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
             'Todos os dados de exemplo serão apagados: dias, gastos do carro, troca de pneus, quilometragem e postos. Aí você lança só os seus números de verdade.',
             'Sim, apagar tudo',
             function () {
-              estado = { exemplo: false, dias: [], gastos: [], trocas: [], kmAtual: null, postos: [], config: configPadrao() };
+              estado = { exemplo: false, dias: [], gastos: [], trocas: [], kmAtual: null, postos: [], config: configPadrao(),
+                abastecimentos: [], manutencoes: manutPadrao(), turno: null, tema: estado.tema || null };
               diaGraficoSel = null;
               salvar();
               desenhar();
@@ -2990,6 +3351,743 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
           document.body.removeChild(ta);
         }
 
+        /* ================= FUNÇÕES PARA O DIA A DIA DO MOTORISTA ================= */
+
+        /* ---------------- dados novos (versões antigas não tinham) ---------------- */
+        function manutPadrao() {
+          return [
+            { id: novoId(), nome: 'Troca de óleo e filtro', intervalo: 10000, ultimaKm: null, ultimaData: null },
+            { id: novoId(), nome: 'Filtro de ar e do ar-condicionado', intervalo: 15000, ultimaKm: null, ultimaData: null },
+            { id: novoId(), nome: 'Alinhamento e balanceamento', intervalo: 10000, ultimaKm: null, ultimaData: null },
+            { id: novoId(), nome: 'Pastilhas de freio', intervalo: 30000, ultimaKm: null, ultimaData: null },
+            { id: novoId(), nome: 'Correia dentada', intervalo: 50000, ultimaKm: null, ultimaData: null }
+          ];
+        }
+        (function migrar() {
+          var mudou = false;
+          if (!Array.isArray(estado.abastecimentos)) { estado.abastecimentos = []; mudou = true; }
+          if (!Array.isArray(estado.manutencoes)) { estado.manutencoes = manutPadrao(); mudou = true; }
+          if (estado.turno === undefined) { estado.turno = null; mudou = true; }
+          if (mudou) salvar();
+        })();
+        function diaDaData(iso) { return estado.dias.filter(function (d) { return d.data === iso; })[0] || null; }
+        function isoDe(dt) {
+          return dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0');
+        }
+        function arred(v) { return Math.round(v * 100) / 100; }
+
+        /* ---------------- tema claro / escuro ---------------- */
+        function temaEscuro() {
+          if (estado.tema) return estado.tema === 'escuro';
+          return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        }
+        function aplicarTema() {
+          var escuro = temaEscuro();
+          document.documentElement.classList.toggle('escuro', escuro);
+          $('btn-tema').textContent = escuro ? '☀️' : '🌙';
+          $('btn-tema').setAttribute('aria-label', escuro ? 'Usar tema claro' : 'Usar tema escuro');
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', escuro ? '#111827' : '#0e9f5a');
+          var esquema = document.querySelector('meta[name="color-scheme"]');
+          if (esquema) esquema.setAttribute('content', escuro ? 'dark' : 'light');
+        }
+        $('btn-tema').addEventListener('click', function () {
+          estado.tema = temaEscuro() ? 'claro' : 'escuro';
+          salvar();
+          aplicarTema();
+          toast(estado.tema === 'escuro' ? '🌙 Tema escuro ligado' : '☀️ Tema claro ligado');
+        });
+        if (window.matchMedia) {
+          try {
+            window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () { if (!estado.tema) aplicarTema(); });
+          } catch (e) { /* navegador antigo */ }
+        }
+        aplicarTema();
+
+        /* ---------------- custo do carro por km (últimos 30 dias) ---------------- */
+        function precoMedio(combustivel) {
+          var precos = POSTOS_ANP.filter(function (p) { return p[combustivel] > 0 && idadeDias(p.atualizado) <= 30; })
+            .map(function (p) { return p[combustivel]; });
+          if (!precos.length) return combustivel === 'alcool' ? 4.3 : 6.3;
+          return precos.reduce(function (s, v) { return s + v; }, 0) / precos.length;
+        }
+        function custoKmAtual() {
+          var limite = dataDeISO(hojeISO());
+          limite.setDate(limite.getDate() - 30);
+          var km = 0, gasolina = 0, gastos = 0;
+          estado.dias.forEach(function (d) { if (dataDeISO(d.data) > limite) { km += d.km; gasolina += d.gasolina; } });
+          estado.gastos.forEach(function (g) { if (!g.trocaId && dataDeISO(g.data) > limite) gastos += g.valor; });
+          var cfg = estado.config, cons = consumoReal();
+          var gasKm, estimado = false;
+          if (km > 0 && gasolina > 0) gasKm = gasolina / km;
+          else if (cons.gasolina) gasKm = precoMedio('gasolina') / cons.gasolina;
+          else { gasKm = precoMedio('gasolina') / 11; estimado = true; }
+          var kmMes = km > 0 ? km : 4000;
+          var total = gasKm + pneuPorKm() + (cfg.reservaKm || 0) + (km > 0 ? gastos / km : 0) + (cfg.fixosMes || 0) / kmMes;
+          return { total: total, gasKm: gasKm, estimado: estimado };
+        }
+
+        /* ---------------- 1. calculadora: vale a pena essa corrida? ---------------- */
+        function abrirCorrida() {
+          var min = estado.config.minimoKm > 0 ? estado.config.minimoKm : 2;
+          $('corrida-minimo').value = min.toFixed(2).replace('.', ',');
+          calcularCorrida();
+          abrirFolha('fundo-corrida');
+          setTimeout(function () { try { $('corrida-valor').focus(); } catch (e) { /* ok */ } }, 250);
+        }
+        function calcularCorrida() {
+          var valor = parseNum($('corrida-valor').value);
+          var busca = parseNum($('corrida-busca').value);
+          var km = parseNum($('corrida-km').value);
+          var minutos = parseNum($('corrida-min').value);
+          var minimo = parseNum($('corrida-minimo').value);
+          if (isNaN(minimo) || minimo <= 0) minimo = 2;
+          var caixa = $('corrida-resultado');
+          if (isNaN(valor) || valor <= 0 || isNaN(km) || km <= 0) {
+            caixa.innerHTML = '<p class="corrida-dica" style="margin:0 0 14px">Preencha o valor e os km da corrida para ver a conta.</p>';
+            return;
+          }
+          if (isNaN(busca) || busca < 0) busca = 0;
+          var c = custoKmAtual();
+          var kmTotal = busca + km;
+          var custo = kmTotal * c.total;
+          var sobra = valor - custo;
+          var porKm = valor / kmTotal;
+          var classe = sobra <= 0 ? 'vermelho' : (porKm >= minimo ? 'verde' : 'amarelo');
+          var veredito = classe === 'verde' ? '✅ Vale a pena' : (classe === 'amarelo' ? '⚠️ Paga, mas abaixo do seu mínimo' : '❌ Não paga o carro');
+          function linha(rotulo, valorTxt) { return '<div class="corrida-linha"><span>' + rotulo + '</span><strong class="num">' + valorTxt + '</strong></div>'; }
+          caixa.innerHTML = '<div class="corrida-res ' + classe + '">' +
+            '<div class="veredito">' + veredito + '</div>' +
+            linha('Você recebe por km rodado', real(porKm) + '/km') +
+            linha('Km no total (com a busca)', String(kmTotal).replace('.', ',') + ' km') +
+            linha('Custo do carro nessa corrida', real(custo)) +
+            linha('Sobra para você', real(sobra)) +
+            (minutos > 0 ? linha('Sobra por hora', real(sobra / (minutos / 60)) + '/h') : '') +
+            '<p class="corrida-dica">' + (c.estimado
+              ? 'Custo do carro estimado em ' + real(c.total) + '/km. Lance alguns dias de trabalho para a conta usar o custo real do seu carro.'
+              : 'Seu carro custa ' + real(c.total) + ' por km, pela conta dos seus últimos 30 dias.') + '</p>' +
+            '</div>';
+        }
+        ['corrida-valor', 'corrida-busca', 'corrida-km', 'corrida-min'].forEach(function (id) {
+          $(id).addEventListener('input', calcularCorrida);
+        });
+        $('corrida-minimo').addEventListener('change', function () {
+          var v = parseNum($('corrida-minimo').value);
+          if (v > 0 && v < 50) { estado.config.minimoKm = v; salvar(); }
+          calcularCorrida();
+        });
+        $('corrida-minimo').addEventListener('input', calcularCorrida);
+        $('btn-corrida-limpar').addEventListener('click', function () {
+          ['corrida-valor', 'corrida-busca', 'corrida-km', 'corrida-min'].forEach(function (id) { $(id).value = ''; });
+          calcularCorrida();
+          $('corrida-valor').focus();
+        });
+        $('btn-calc').addEventListener('click', abrirCorrida);
+
+        /* ---------------- 2 e 5. cartão Hoje e turno ---------------- */
+        var turnoEncerrando = null;
+        function horasDesde(ts) { return Math.max(0, (Date.now() - ts) / 3600000); }
+        function horaCurta(ts) { var d = new Date(ts); return String(d.getHours()).padStart(2, '0') + 'h' + String(d.getMinutes()).padStart(2, '0'); }
+        function metaDoDia() {
+          var cfg = estado.config;
+          if (!(cfg.metaMes > 0)) return null;
+          var hoje = hojeISO(), mes = hoje.slice(0, 7);
+          var antes = estado.dias.filter(function (d) { return d.data.slice(0, 7) === mes && d.data !== hoje; });
+          var gastosMes = estado.gastos.filter(function (g) { return g.data.slice(0, 7) === mes; })
+            .reduce(function (s, g) { return s + g.valor; }, 0);
+          var lucroAntes = antes.reduce(function (s, d) { return s + d.ganho - d.gasolina; }, 0) - gastosMes;
+          var planejados = Math.max(1, Math.round(cfg.diasPlanejados || 22));
+          var restantes = Math.max(1, planejados - antes.length);
+          return Math.max(0, (cfg.metaMes - lucroAntes) / restantes);
+        }
+        function desenharHoje() {
+          var caixa = $('resumo-hoje');
+          var d = diaDaData(hojeISO());
+          var t = estado.turno;
+          var ganho = d ? d.ganho : 0, lucro = d ? d.ganho - d.gasolina : 0;
+          var horas = (d ? d.horas : 0) + (t ? horasDesde(t.inicio) : 0);
+          var meta = metaDoDia();
+          var metaHtml = '';
+          if (meta !== null) {
+            if (meta <= 0) {
+              metaHtml = '<p class="hoje-meta batida">🏆 A meta do mês já está batida. O que vier hoje é extra.</p>';
+            } else {
+              var pct = Math.max(0, Math.min(100, lucro / meta * 100));
+              metaHtml = '<div class="hoje-barra"><div style="width:' + pct + '%"></div></div>' +
+                (lucro >= meta
+                  ? '<p class="hoje-meta batida">✅ Meta de hoje batida (' + real(meta) + ')</p>'
+                  : '<p class="hoje-meta">🎯 Meta de hoje: <strong>' + real(meta) + '</strong> · faltam <strong>' + real(meta - lucro) + '</strong></p>');
+            }
+          }
+          caixa.innerHTML = '<div class="cartao hoje-cartao">' +
+            '<div class="hoje-topo"><h2>📅 Hoje</h2>' +
+              (t ? '<span class="turno-relogio"><span class="ponto"></span>Turno: ' + horasFmt(horasDesde(t.inicio)) + '</span>' : '') + '</div>' +
+            '<div class="hoje-numeros">' +
+              '<div><div class="rotulo">💰 Ganho</div><div class="valor num">' + real(ganho) + '</div></div>' +
+              '<div><div class="rotulo">🌟 Lucro</div><div class="valor num' + (lucro < 0 ? ' negativo' : '') + '">' + real(lucro) + '</div></div>' +
+              '<div><div class="rotulo">⏰ Horas</div><div class="valor num">' + horasFmt(horas) + '</div></div>' +
+            '</div>' + metaHtml +
+            '<div class="hoje-acoes">' +
+              (t
+                ? '<button class="btn btn-vermelho" id="btn-turno">⏹ Encerrar turno</button>'
+                : '<button class="btn btn-verde" id="btn-turno">▶️ Começar turno</button>') +
+              '<button class="btn btn-fantasma" id="btn-hoje-calc">🧮 Vale a pena?</button>' +
+            '</div>' +
+            (t ? '<p class="meta-legenda">Começou às ' + horaCurta(t.inicio) + (t.kmInicial ? ' com ' + kmFmt(t.kmInicial) + ' no painel' : '') + '. Pode fechar o aplicativo: o turno continua contando.</p>' : '') +
+            '</div>';
+          $('btn-turno').addEventListener('click', function () { abrirTurno(estado.turno ? 'encerrar' : 'comecar'); });
+          $('btn-hoje-calc').addEventListener('click', abrirCorrida);
+        }
+        var modoTurno = null;
+        function abrirTurno(modo) {
+          modoTurno = modo;
+          mostrarErro('erro-turno', '');
+          var t = estado.turno;
+          $('turno-km').value = '';
+          if (modo === 'comecar') {
+            $('titulo-turno').textContent = '▶️ Começar turno';
+            $('subtitulo-turno').textContent = 'O aplicativo conta as horas sozinho. Pode fechar e abrir à vontade.';
+            $('turno-km').value = estado.kmAtual ? fmtNum.format(estado.kmAtual) : '';
+            $('ajuda-turno-km').textContent = 'Com o km do começo e do fim, o aplicativo calcula sozinho quantos km você rodou.';
+            $('btn-turno-ok').textContent = 'Começar agora';
+            $('btn-turno-ok').className = 'btn btn-verde btn-grande';
+            $('btn-turno-descartar').hidden = true;
+          } else {
+            $('titulo-turno').textContent = '⏹ Encerrar turno';
+            $('subtitulo-turno').textContent = 'Turno de ' + horasFmt(horasDesde(t.inicio)) + ', desde as ' + horaCurta(t.inicio) + '. Depois é só lançar quanto você ganhou.';
+            $('ajuda-turno-km').textContent = t.kmInicial
+              ? 'Você começou com ' + kmFmt(t.kmInicial) + ' no painel.'
+              : 'Sem o km do começo, você lança os km rodados na próxima tela.';
+            $('btn-turno-ok').textContent = 'Encerrar e lançar o dia';
+            $('btn-turno-ok').className = 'btn btn-vermelho btn-grande';
+            $('btn-turno-descartar').hidden = false;
+          }
+          abrirFolha('fundo-turno');
+        }
+        $('form-turno').addEventListener('submit', function (ev) {
+          ev.preventDefault();
+          var km = parseNum($('turno-km').value);
+          var temKm = !isNaN(km) && km > 0;
+          if (modoTurno === 'comecar') {
+            if (temKm) estado.kmAtual = km;
+            estado.turno = { inicio: Date.now(), kmInicial: temKm ? km : null };
+            salvar();
+            fecharFolha('fundo-turno');
+            desenhar();
+            toast('Turno começou ✔ Bom trabalho!');
+            return;
+          }
+          var t = estado.turno;
+          if (!t) { fecharFolha('fundo-turno'); return; }
+          var kmRodado = null;
+          if (temKm) {
+            if (t.kmInicial && km < t.kmInicial) return mostrarErro('erro-turno', 'O km de agora está menor que o do começo (' + kmFmt(t.kmInicial) + '). Confira o painel.');
+            if (t.kmInicial) kmRodado = km - t.kmInicial;
+            if (!estado.kmAtual || km > estado.kmAtual) estado.kmAtual = km;
+          }
+          var dataTurno = isoDe(new Date(t.inicio));
+          var horas = arred(horasDesde(t.inicio));
+          fecharFolha('fundo-turno');
+          var existente = diaDaData(dataTurno);
+          abrirDia(existente);
+          turnoEncerrando = { horas: horas, km: kmRodado };
+          $('dia-data').value = dataTurno;
+          $('dia-horas').value = String(arred((existente ? existente.horas : 0) + horas)).replace('.', ',');
+          if (kmRodado !== null) $('dia-km').value = String(arred((existente ? existente.km : 0) + kmRodado)).replace('.', ',');
+          if (!existente) {
+            var gas = gasolinaNaoSomada(dataTurno);
+            if (gas > 0) $('dia-gasolina').value = String(gas).replace('.', ',');
+          }
+          $('titulo-dia').textContent = existente ? 'Fechar o dia' : 'Lançar o dia';
+          document.querySelector('#fundo-dia .subtitulo').textContent = 'Turno de ' + horasFmt(horas) +
+            (kmRodado !== null ? ' e ' + kmFmt(kmRodado) : '') + (existente ? ' somados ao que já estava lançado' : '') +
+            '. Agora lance quanto você ganhou' + (existente ? ' no dia todo.' : '.');
+          setTimeout(function () { try { $('dia-ganho').focus(); } catch (e) { /* ok */ } }, 250);
+        });
+        $('btn-turno-descartar').addEventListener('click', function () {
+          fecharFolha('fundo-turno');
+          pedirConfirmacao('Descartar este turno?', 'As horas contadas somem e nada é lançado no dia.', 'Sim, descartar', function () {
+            estado.turno = null;
+            salvar();
+            desenhar();
+            toast('Turno descartado');
+          });
+        });
+        setInterval(function () { if (estado.turno && abaAtual === 'resumo' && !document.hidden) desenharHoje(); }, 30000);
+
+        /* ---------------- 3. abastecimentos e consumo real ---------------- */
+        function gasolinaNaoSomada(iso) {
+          return arred(estado.abastecimentos.filter(function (a) { return a.data === iso && !a.somadoNoDia; })
+            .reduce(function (s, a) { return s + a.valor; }, 0));
+        }
+        function marcarSomados(iso) {
+          estado.abastecimentos.forEach(function (a) { if (a.data === iso) a.somadoNoDia = true; });
+        }
+        function desfazNoDia(a) {
+          if (!a.somadoNoDia) return;
+          var d = diaDaData(a.data);
+          if (d) d.gasolina = Math.max(0, arred(d.gasolina - a.valor));
+          a.somadoNoDia = false;
+        }
+        function aplicaNoDia(a) {
+          var d = diaDaData(a.data);
+          if (d) { d.gasolina = arred(d.gasolina + a.valor); a.somadoNoDia = true; } else a.somadoNoDia = false;
+        }
+        /* consumo pelo método do tanque cheio: km entre dois tanques cheios
+           dividido pelos litros colocados nesse meio tempo */
+        function consumoReal() {
+          var lista = estado.abastecimentos.filter(function (a) { return a.km > 0 && a.litros > 0; })
+            .sort(function (a, b) { return a.km !== b.km ? a.km - b.km : (a.data < b.data ? -1 : 1); });
+          var soma = { gasolina: { km: 0, l: 0 }, alcool: { km: 0, l: 0 } };
+          var ultimoCheio = -1;
+          for (var i = 0; i < lista.length; i++) {
+            if (!lista[i].cheio) continue;
+            if (ultimoCheio >= 0) {
+              var trecho = lista.slice(ultimoCheio + 1, i + 1);
+              var comb = trecho[0].combustivel;
+              var mesmo = trecho.every(function (x) { return x.combustivel === comb; });
+              var km = lista[i].km - lista[ultimoCheio].km;
+              var l = trecho.reduce(function (s, x) { return s + x.litros; }, 0);
+              if (mesmo && km > 0 && l > 0 && km / l > 3 && km / l < 30 && soma[comb]) { soma[comb].km += km; soma[comb].l += l; }
+            }
+            ultimoCheio = i;
+          }
+          return {
+            gasolina: soma.gasolina.km >= 50 ? soma.gasolina.km / soma.gasolina.l : null,
+            alcool: soma.alcool.km >= 50 ? soma.alcool.km / soma.alcool.l : null
+          };
+        }
+        function kmlTexto(v) { return v ? v.toFixed(1).replace('.', ',') + ' km/l' : '—'; }
+        function litrosTexto(v) { return (Math.round(v * 10) / 10).toFixed(1).replace('.', ',') + ' L'; }
+        function desenharAbastecimentos() {
+          var p = prefixoMes();
+          var doMes = estado.abastecimentos.filter(function (a) { return a.data.slice(0, 7) === p; })
+            .sort(function (a, b) { return a.data < b.data ? 1 : (a.data > b.data ? -1 : (b.km || 0) - (a.km || 0)); });
+          var cons = consumoReal();
+          var gastoMes = doMes.reduce(function (s, a) { return s + a.valor; }, 0);
+          var litrosMes = doMes.reduce(function (s, a) { return s + a.litros; }, 0);
+          var temAlgum = estado.abastecimentos.length > 0;
+          $('consumo-cartao').innerHTML = '<div class="cartao consumo-cartao"><h2>⛽ Consumo real do seu carro</h2>' +
+            (temAlgum
+              ? '<div class="consumo-numeros">' +
+                  '<div><div class="rotulo">Com gasolina</div><div class="valor num">' + kmlTexto(cons.gasolina) + '</div></div>' +
+                  '<div><div class="rotulo">Com álcool</div><div class="valor num">' + kmlTexto(cons.alcool) + '</div></div>' +
+                  '<div><div class="rotulo">Abastecido no mês</div><div class="valor num">' + real(gastoMes) + '</div></div>' +
+                  '<div><div class="rotulo">Litros no mês</div><div class="valor num">' + litrosTexto(litrosMes) + '</div></div>' +
+                '</div>' +
+                (!cons.gasolina && !cons.alcool
+                  ? '<p class="meta-legenda">O consumo aparece depois de dois abastecimentos de tanque cheio com o km do painel.</p>'
+                  : '<p class="meta-legenda">Conta feita entre tanques cheios. Lance o km do painel em todos os abastecimentos para ficar certinho.' +
+                    (cons.gasolina && cons.alcool ? ' Com esses números, o aviso dos postos usa o consumo do seu carro para dizer se o álcool compensa.' : '') + '</p>')
+              : '<p class="meta-texto">Toque em <strong>⛽ Abasteci</strong> sempre que abastecer. O valor já entra na gasolina do dia e, com o km do painel, o aplicativo descobre quantos km por litro o seu carro faz de verdade.</p>') +
+            '</div>';
+          var lista = $('lista-abastecimentos');
+          lista.innerHTML = '';
+          if (!doMes.length) return;
+          var titulo = document.createElement('h2');
+          titulo.className = 'secao-pequena';
+          titulo.textContent = '⛽ Abastecimentos do mês';
+          lista.appendChild(titulo);
+          doMes.forEach(function (a) {
+            var btn = document.createElement('button');
+            btn.className = 'item';
+            btn.innerHTML = '<div class="principal">' +
+                '<div class="titulo">' + litrosTexto(a.litros) + ' de ' + (a.combustivel === 'alcool' ? 'álcool' : 'gasolina') + '</div>' +
+                '<div class="sub">' + dataCurta(a.data) + (a.posto ? ' · ' + escapar(a.posto) : '') + (a.km ? ' · ' + kmFmt(a.km) : '') +
+                  ' · R$ ' + a.preco.toFixed(2).replace('.', ',') + '/L' + (a.cheio ? ' · tanque cheio' : '') + '</div>' +
+              '</div>' +
+              '<div class="direita"><div class="valor-grande vermelho num">' + real(a.valor) + '</div></div>';
+            btn.addEventListener('click', function () { abrirAbastecimento(a); });
+            lista.appendChild(btn);
+          });
+        }
+        var editandoAbastId = null;
+        var datalistPronto = false;
+        function abrirAbastecimento(a) {
+          editandoAbastId = a ? a.id : null;
+          $('titulo-abastecer').textContent = a ? 'Editar abastecimento' : '⛽ Registrar abastecimento';
+          mostrarErro('erro-abastecer', '');
+          var ultimo = estado.abastecimentos.slice().sort(function (x, y) { return x.data < y.data ? 1 : -1; })[0];
+          var comb = a ? a.combustivel : (ultimo ? ultimo.combustivel : (locRec ? locRec.combustivel : 'gasolina'));
+          $('abast-data').value = a ? a.data : hojeISO();
+          $('abast-comb').value = comb;
+          $('abast-valor').value = a ? String(a.valor).replace('.', ',') : '';
+          var precoSug = a ? a.preco : null;
+          if (!a && locRec && locRec.posto && locRec.posto[comb] > 0) precoSug = locRec.posto[comb];
+          else if (!a && ultimo && ultimo.combustivel === comb) precoSug = ultimo.preco;
+          $('abast-preco').value = precoSug ? precoSug.toFixed(2).replace('.', ',') : '';
+          $('abast-km').value = a && a.km ? fmtNum.format(a.km) : '';
+          $('abast-km').placeholder = estado.kmAtual ? 'Último: ' + fmtNum.format(estado.kmAtual) : 'Ex.: 119700';
+          $('abast-cheio').checked = a ? !!a.cheio : true;
+          $('abast-posto').value = a ? (a.posto || '') : '';
+          if (!datalistPronto) {
+            var nomes = {};
+            POSTOS_ANP.concat(estado.postos).forEach(function (p) { nomes[nomeCurto(p.nome)] = true; });
+            $('lista-nomes-postos').innerHTML = Object.keys(nomes).sort().map(function (n) { return '<option value="' + escapar(n) + '">'; }).join('');
+            datalistPronto = true;
+          }
+          $('btn-excluir-abast').hidden = !a;
+          atualizarLitros();
+          abrirFolha('fundo-abastecer');
+        }
+        function atualizarLitros() {
+          var v = parseNum($('abast-valor').value), p = parseNum($('abast-preco').value);
+          $('abast-litros-texto').textContent = v > 0 && p > 0 ? '= ' + litrosTexto(v / p) : '';
+        }
+        $('abast-valor').addEventListener('input', atualizarLitros);
+        $('abast-preco').addEventListener('input', atualizarLitros);
+        $('btn-novo-abastecimento').addEventListener('click', function () { abrirAbastecimento(null); });
+        $('form-abastecer').addEventListener('submit', function (ev) {
+          ev.preventDefault();
+          var data = $('abast-data').value;
+          var valor = parseNum($('abast-valor').value);
+          var preco = parseNum($('abast-preco').value);
+          var km = parseNum($('abast-km').value);
+          if (!data) return mostrarErro('erro-abastecer', 'Escolha a data do abastecimento.');
+          if (isNaN(valor) || valor <= 0) return mostrarErro('erro-abastecer', 'Lance quanto você pagou. Ex.: 150');
+          if (isNaN(preco) || preco <= 0 || preco > 30) return mostrarErro('erro-abastecer', 'Lance o preço de 1 litro, como está na bomba. Ex.: 6,19');
+          if (isNaN(km) || km <= 0) km = null;
+          var dados = {
+            data: data, combustivel: $('abast-comb').value, valor: arred(valor), preco: preco,
+            litros: Math.round(valor / preco * 100) / 100, km: km, cheio: $('abast-cheio').checked,
+            posto: $('abast-posto').value.trim()
+          };
+          var alvo;
+          if (editandoAbastId) {
+            alvo = estado.abastecimentos.filter(function (a) { return a.id === editandoAbastId; })[0];
+            desfazNoDia(alvo);
+            Object.keys(dados).forEach(function (k) { alvo[k] = dados[k]; });
+          } else {
+            alvo = dados;
+            alvo.id = novoId();
+            estado.abastecimentos.push(alvo);
+          }
+          aplicaNoDia(alvo);
+          if (km && (!estado.kmAtual || km > estado.kmAtual)) estado.kmAtual = km;
+          var p = data.split('-');
+          mesSel = { ano: +p[0], mes: +p[1] - 1 };
+          salvar();
+          fecharFolha('fundo-abastecer');
+          desenhar();
+          toast(alvo.somadoNoDia ? 'Abastecimento salvo ✔ Somado na gasolina do dia' : 'Abastecimento salvo ✔ Entra na gasolina quando você lançar o dia');
+        });
+        $('btn-excluir-abast').addEventListener('click', function () {
+          var id = editandoAbastId;
+          pedirConfirmacao('Excluir este abastecimento?', 'Se ele já estava somado na gasolina do dia, o valor sai de lá também.', 'Sim, excluir', function () {
+            var a = estado.abastecimentos.filter(function (x) { return x.id === id; })[0];
+            if (a) desfazNoDia(a);
+            estado.abastecimentos = estado.abastecimentos.filter(function (x) { return x.id !== id; });
+            salvar();
+            fecharFolha('fundo-abastecer');
+            desenhar();
+            toast('Abastecimento excluído');
+          });
+        });
+
+        /* ---------------- 4. manutenção por km ---------------- */
+        function situacaoManut(m) {
+          if (!(m.ultimaKm > 0) || !(m.intervalo > 0)) return { nivel: 'semdado' };
+          if (!(estado.kmAtual > 0)) return { nivel: 'semdado', semKm: true };
+          var rodados = estado.kmAtual - m.ultimaKm;
+          var faltam = m.intervalo - rodados;
+          var nivel = faltam <= 0 ? 'vencido' : (faltam <= Math.max(500, m.intervalo * 0.1) ? 'perto' : 'ok');
+          return { nivel: nivel, faltam: faltam, pct: rodados / m.intervalo * 100, proxima: m.ultimaKm + m.intervalo };
+        }
+        function desenharManutencoes() {
+          var caixa = $('manutencoes');
+          var html = '<h2 class="secao-pequena" style="margin-top:18px">🔧 Outras manutenções</h2>';
+          estado.manutencoes.forEach(function (m, i) {
+            var s = situacaoManut(m);
+            var chip = { ok: 'Em dia', perto: 'Perto', vencido: 'Vencida', semdado: 'Sem dado' }[s.nivel];
+            var sub;
+            if (s.nivel === 'semdado') {
+              sub = s.semKm ? 'Lance a quilometragem atual lá em cima.' : 'Toque e lance com quantos km foi feita a última vez · a cada ' + kmFmt(m.intervalo);
+            } else {
+              sub = 'Última em ' + kmFmt(m.ultimaKm) + ' · próxima em ' + kmFmt(s.proxima) +
+                (s.faltam > 0 ? ' (faltam ' + kmFmt(s.faltam) + ')' : ' (passou ' + kmFmt(-s.faltam) + ')');
+            }
+            html += '<button class="manut-item" data-i="' + i + '">' +
+              '<div class="linha1"><span class="nome">' + escapar(m.nome) + '</span><span class="estado ' + s.nivel + '">' + chip + '</span></div>' +
+              '<div class="sub">' + sub + '</div>' +
+              (s.nivel !== 'semdado' ? '<div class="barrinha"><div class="' + (s.nivel === 'ok' ? '' : s.nivel) + '" style="width:' + Math.max(3, Math.min(100, s.pct)) + '%"></div></div>' : '') +
+              '</button>';
+          });
+          html += '<button class="btn btn-fantasma btn-grande" id="btn-nova-manut">+ Outro item de manutenção</button>' +
+            '<p class="dica" style="margin-top:10px">Toque em um item quando fizer o serviço. Os prazos são sugestões: confira no manual do seu carro.</p>';
+          caixa.innerHTML = html;
+          caixa.querySelectorAll('.manut-item').forEach(function (b) {
+            b.addEventListener('click', function () { abrirManut(estado.manutencoes[+b.getAttribute('data-i')]); });
+          });
+          $('btn-nova-manut').addEventListener('click', function () { abrirManut(null); });
+        }
+        function desenharAvisosManut() {
+          var caixa = $('resumo-aviso-manut');
+          caixa.innerHTML = '';
+          estado.manutencoes.forEach(function (m) {
+            var s = situacaoManut(m);
+            if (s.nivel !== 'perto' && s.nivel !== 'vencido') return;
+            var btn = document.createElement('button');
+            btn.className = 'aviso ' + (s.nivel === 'vencido' ? 'aviso-vermelho' : 'aviso-amarelo');
+            btn.innerHTML = '<span class="icone" aria-hidden="true">🔧</span><span><strong>' + escapar(m.nome) +
+              (s.nivel === 'vencido' ? ': passou da hora' : ': está chegando') + '</strong>' +
+              (s.nivel === 'vencido' ? 'Já passou ' + kmFmt(-s.faltam) + ' do prazo.' : 'Faltam só ' + kmFmt(s.faltam) + '.') +
+              ' Toque para ver na aba Manutenção.</span>';
+            btn.addEventListener('click', function () { trocarAba('pneus'); });
+            caixa.appendChild(btn);
+          });
+        }
+        var editandoManut = null;
+        function abrirManut(m) {
+          editandoManut = m;
+          mostrarErro('erro-manut', '');
+          $('titulo-manut').textContent = m ? '🔧 ' + m.nome : '🔧 Novo item de manutenção';
+          $('campo-manut-nome').hidden = !!m;
+          $('manut-nome').value = '';
+          $('subtitulo-manut').textContent = m && m.ultimaKm
+            ? 'Última registrada: ' + kmFmt(m.ultimaKm) + (m.ultimaData ? ' em ' + dataCurta(m.ultimaData) : '') + '. Fez de novo? Lance o km de agora.'
+            : 'Lance quando foi feita a última vez. O aplicativo avisa quando estiver perto da próxima.';
+          var kmSug = estado.kmAtual || (m && m.ultimaKm) || null;
+          $('manut-km').value = kmSug ? fmtNum.format(kmSug) : '';
+          $('manut-intervalo').value = m ? fmtNum.format(m.intervalo) : '10.000';
+          $('manut-data').value = hojeISO();
+          $('manut-valor').value = '';
+          $('btn-excluir-manut').hidden = !m;
+          abrirFolha('fundo-manut');
+        }
+        $('form-manut').addEventListener('submit', function (ev) {
+          ev.preventDefault();
+          var nome = $('manut-nome').value.trim();
+          var km = parseNum($('manut-km').value);
+          var intervalo = parseNum($('manut-intervalo').value);
+          var data = $('manut-data').value || hojeISO();
+          var valor = parseNum($('manut-valor').value);
+          if (!editandoManut && !nome) return mostrarErro('erro-manut', 'Escreva o que é. Ex.: Troca do fluido de freio');
+          if (isNaN(km) || km <= 0) return mostrarErro('erro-manut', 'Lance a quilometragem do carro quando o serviço foi feito. Ex.: 110000');
+          if (isNaN(intervalo) || intervalo < 500) return mostrarErro('erro-manut', 'Lance de quantos em quantos km precisa fazer. Ex.: 10000');
+          var m = editandoManut;
+          if (!m) { m = { id: novoId(), nome: nome }; estado.manutencoes.push(m); }
+          m.ultimaKm = km; m.ultimaData = data; m.intervalo = intervalo;
+          if (valor > 0) {
+            estado.gastos.push({ id: novoId(), data: data, descricao: m.nome, valor: arred(valor), categoria: 'Manutenção' });
+          }
+          if (!estado.kmAtual || km > estado.kmAtual) estado.kmAtual = km;
+          salvar();
+          fecharFolha('fundo-manut');
+          desenhar();
+          toast('Salvo ✔ Próxima em ' + kmFmt(km + intervalo) + (valor > 0 ? ' · gasto lançado na aba Carro' : ''));
+        });
+        $('btn-excluir-manut').addEventListener('click', function () {
+          var m = editandoManut;
+          pedirConfirmacao('Tirar "' + m.nome + '" da lista?', 'O item sai da lista de manutenção. Os gastos já lançados continuam na aba Carro.', 'Sim, tirar', function () {
+            estado.manutencoes = estado.manutencoes.filter(function (x) { return x.id !== m.id; });
+            salvar();
+            fecharFolha('fundo-manut');
+            desenhar();
+          });
+        });
+
+        /* ---------------- 6. resumo do mês para o WhatsApp ---------------- */
+        function textoRelatorio() {
+          var t = totaisDoMes();
+          var nomeMes = new Date(mesSel.ano, mesSel.mes, 1).toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
+          nomeMes = nomeMes.charAt(0).toUpperCase() + nomeMes.slice(1);
+          var cfg = estado.config;
+          var lucroReal = t.ganho - t.gasolina - t.gastosSemPneuJogo - t.km * pneuPorKm() - t.km * (cfg.reservaKm || 0) -
+            (cfg.fixosMes || 0) * (ehMesAtual() ? agora.getDate() / new Date(mesSel.ano, mesSel.mes + 1, 0).getDate() : 1);
+          var l = [];
+          l.push('🚗 *Resumo do mês — ' + nomeMes + '*');
+          l.push('');
+          l.push('📅 Dias trabalhados: ' + t.dias);
+          l.push('⏰ Horas online: ' + horasFmt(t.horas));
+          l.push('🛣️ Km rodados: ' + kmFmt(t.km));
+          l.push('');
+          l.push('💰 Ganho total: ' + real(t.ganho));
+          l.push('⛽ Combustível: ' + real(t.gasolina));
+          l.push('🔧 Gastos do carro: ' + real(t.gastos));
+          l.push('✅ *Lucro líquido: ' + real(t.liquido) + '*');
+          if (t.km > 0 && (cfg.fixosMes > 0 || cfg.reservaKm > 0)) l.push('💵 Lucro real (com o desgaste do carro): ' + real(lucroReal));
+          l.push('');
+          if (t.dias) l.push('📊 Média: ' + real(t.liquido / t.dias) + ' por dia' + (t.horas > 0 ? ' · ' + real(t.liquido / t.horas) + ' por hora' : '') + (t.km > 0 ? ' · ' + real(t.liquido / t.km) + ' por km' : ''));
+          var apps = {};
+          diasDoMes().forEach(function (d) { var a = appDoDia(d); apps[a] = apps[a] || { dias: 0, ganho: 0 }; apps[a].dias++; apps[a].ganho += d.ganho; });
+          var nomesApps = Object.keys(apps);
+          if (nomesApps.length > 1) {
+            l.push('📱 ' + nomesApps.map(function (a) { return a + ': ' + real(apps[a].ganho) + ' em ' + apps[a].dias + (apps[a].dias === 1 ? ' dia' : ' dias'); }).join(' · '));
+          }
+          if (cfg.metaMes > 0) l.push('🎯 Meta do mês: ' + real(cfg.metaMes) + ' — ' + Math.max(0, Math.round(t.liquido / cfg.metaMes * 100)) + '% alcançada');
+          l.push('');
+          l.push('_Feito no app Motorista: ' + enderecoApp() + '_');
+          return l.join('\n');
+        }
+        function desenharRelatorio() {
+          var caixa = $('resumo-relatorio');
+          if (!diasDoMes().length) { caixa.innerHTML = ''; return; }
+          caixa.innerHTML = '<div class="cartao relatorio-cartao"><h2>📤 Resumo do mês</h2>' +
+            '<p>Mande o resumo para você mesmo, para a família ou guarde como comprovante do que ganhou no mês.</p>' +
+            '<div class="acoes-linha">' +
+              '<button class="btn btn-whats" id="btn-relatorio-whats">💬 WhatsApp</button>' +
+              '<button class="btn btn-fantasma" id="btn-relatorio-copiar">📋 Copiar</button>' +
+            '</div></div>';
+          $('btn-relatorio-whats').addEventListener('click', function () {
+            window.open('https://wa.me/?text=' + encodeURIComponent(textoRelatorio()), '_blank', 'noopener');
+          });
+          $('btn-relatorio-copiar').addEventListener('click', function () {
+            var texto = textoRelatorio();
+            function pronto() { toast('Resumo copiado ✔ É só colar onde quiser'); }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(texto).then(pronto, function () { copiarManual(texto, pronto); });
+            } else copiarManual(texto, pronto);
+          });
+        }
+
+        /* ---------------- 8. posto mais barato perto de você ---------------- */
+        var locPos = null;
+        var RAIO_PERTO_KM = 5;
+        function distanciaAte(p) {
+          if (!locPos || !(typeof p.lat === 'number') || !(typeof p.lon === 'number')) return null;
+          return distanciaKm(locPos.lat, locPos.lon, p.lat, p.lon);
+        }
+        function distTexto(d) {
+          if (d < 1) return Math.max(50, Math.round(d * 1000 / 50) * 50) + ' m';
+          return d.toFixed(1).replace('.', ',') + ' km';
+        }
+        function distFala(d) {
+          if (d < 1) return Math.max(50, Math.round(d * 1000 / 50) * 50) + ' metros';
+          var km = Math.round(d * 10) / 10;
+          return (km % 1 === 0 ? String(km) : String(km).replace('.', ' vírgula ')) + ' quilômetros';
+        }
+        function litrosTipicos() {
+          var l = estado.abastecimentos.slice(-5).map(function (a) { return a.litros; }).filter(function (x) { return x > 0; });
+          return l.length ? Math.round(l.reduce(function (s, x) { return s + x; }, 0) / l.length) : 40;
+        }
+        /* Entre os postos até 5 km, o melhor é o que sai mais barato contando
+           o abastecimento inteiro e o caminho de ida e volta até ele. */
+        function melhorPerto(combustivel) {
+          if (!locPos) return null;
+          var custoKm = custoKmAtual().total, litros = litrosTipicos();
+          var cands = [];
+          POSTOS_ANP.forEach(function (p) {
+            if (!(p[combustivel] > 0) || idadeDias(p.atualizado) > DIAS_PRECO_FRESCO * 2) return;
+            var d = distanciaAte(p);
+            if (d === null || d > RAIO_PERTO_KM) return;
+            cands.push({ posto: p, dist: d, custo: p[combustivel] * litros + 2 * d * custoKm });
+          });
+          if (!cands.length) return null;
+          var maisPerto = cands.slice().sort(function (a, b) { return a.dist - b.dist; })[0];
+          var melhor = cands.slice().sort(function (a, b) { return a.custo - b.custo; })[0];
+          var economia = maisPerto.custo - melhor.custo;
+          if (economia < 1) { melhor = maisPerto; economia = 0; }
+          return { posto: melhor.posto, dist: melhor.dist, maisPerto: maisPerto.posto, distPerto: maisPerto.dist,
+            economia: economia, litros: litros, combustivel: combustivel, total: cands.length };
+        }
+        function linkMapa(p) {
+          return 'https://www.google.com/maps/dir/?api=1&destination=' + p.lat + ',' + p.lon + '&travelmode=driving';
+        }
+        function blocoPertoHTML(rec) {
+          var pe = rec.perto;
+          if (!pe) {
+            return locPos ? '<p class="loc-regiao">Nenhum posto com preço recente até ' + RAIO_PERTO_KM + ' km daqui. Veja o mais barato da região abaixo.</p>' : '';
+          }
+          var p = pe.posto, ehAlcool = pe.combustivel === 'alcool';
+          var econ;
+          if (pe.posto === pe.maisPerto) econ = '👍 É também o posto com preço mais perto de você.';
+          else if (pe.economia >= 1) econ = '💰 Compensa o desvio: abastecendo ' + pe.litros + ' L você economiza ' + real(pe.economia) +
+            ' em relação ao mais perto (' + escapar(nomeCurto(pe.maisPerto.nome)) + ', ' + distTexto(pe.distPerto) + '), já contando o caminho.';
+          else econ = '';
+          return '<div class="loc-perto"><div class="rotulo">★ MELHOR ESCOLHA PERTO DE VOCÊ</div>' +
+            '<div class="nome">' + escapar(nomeCurto(p.nome)) + ' <span class="distancia">' + distTexto(pe.dist) + '</span></div>' +
+            '<div class="detalhe">' + (ehAlcool ? '🌽 Álcool ' : '⛽ Gasolina ') + precoFmt(ehAlcool ? p.alcool : p.gasolina) +
+              (bairroDoPosto(p) ? ' · ' + escapar(bairroDoPosto(p)) : '') + ' · preço' + idadePreco(p.atualizado).replace(' · ', ' ') + '</div>' +
+            (econ ? '<div class="economia">' + econ + '</div>' : '') +
+            '<a class="btn btn-azul" href="' + linkMapa(p) + '" target="_blank" rel="noopener">🗺️ Ir até lá pelo mapa</a>' +
+            '</div>';
+        }
+        $('ordenar-perto').addEventListener('click', function () { ordenarPor = 'perto'; desenharPostos(); });
+
+        /* ---------------- 9. preços da ANP buscados sozinhos ---------------- */
+        var CHAVE_ANP = 'motorista-uber-anp';
+        var anpInfo = null;
+        function aplicarPrecosAnp(dados) {
+          if (!dados || !Array.isArray(dados.postos)) return;
+          var porCnpj = {};
+          POSTOS_ANP.forEach(function (p) { if (p.cnpj) porCnpj[p.cnpj] = p; });
+          dados.postos.forEach(function (n) {
+            if (!n || !n.cnpj) return;
+            var p = porCnpj[n.cnpj];
+            if (p) {
+              if (n.atualizado && (!p.atualizado || n.atualizado >= p.atualizado)) {
+                if (n.gasolina > 0) p.gasolina = n.gasolina;
+                if (n.alcool > 0) p.alcool = n.alcool;
+                p.atualizado = n.atualizado;
+              }
+            } else {
+              var novo = { nome: n.nome, local: n.local, regiao: n.regiao, gasolina: n.gasolina || 0, alcool: n.alcool || 0, atualizado: n.atualizado || '', cnpj: n.cnpj };
+              POSTOS_ANP.push(novo);
+              porCnpj[n.cnpj] = novo;
+            }
+          });
+          anpInfo = { semanas: dados.semanas || [], buscadoEm: dados.atualizadoEm || null };
+        }
+        function semanaTexto(cod) {
+          var m = String(cod || '').match(/(\d{4})[_-](\d{2})[_-](\d{2})-(\d{4})[_-](\d{2})[_-](\d{2})/);
+          return m ? m[3] + '/' + m[2] + ' a ' + m[6] + '/' + m[5] + '/' + m[4] : '';
+        }
+        function buscarPrecosAnp() {
+          var guardado = null;
+          try { guardado = JSON.parse(localStorage.getItem(CHAVE_ANP) || 'null'); } catch (e) { guardado = null; }
+          if (guardado && guardado.dados) aplicarPrecosAnp(guardado.dados);
+          var velho = !guardado || (Date.now() - (guardado.em || 0)) > 6 * 3600000;
+          if (!velho || !window.fetch || location.protocol === 'file:') return;
+          fetch('/api/anp-postos', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (dados) {
+            if (!dados || !Array.isArray(dados.postos) || !dados.postos.length) return;
+            try { localStorage.setItem(CHAVE_ANP, JSON.stringify({ em: Date.now(), dados: dados })); } catch (e) { /* sem espaço */ }
+            aplicarPrecosAnp(dados);
+            if (locEstado === 'detectado' && locRegiao) {
+              locRec = recomendacaoDaRegiao(locRegiao);
+              locRec.perto = melhorPerto(locRec.combustivel);
+              desenharLocalizacao();
+            }
+            desenharPostos();
+            datalistPronto = false;
+          }).catch(function () { /* sem internet: fica com a lista guardada */ });
+        }
+        function desenharAnpCartao() {
+          var grupos = [
+            { nome: 'Belo Horizonte', ids: ['bh', 'barreiro'] },
+            { nome: 'Contagem', ids: ['contagem', 'eldorado'] },
+            { nome: 'Betim', ids: ['betim'] }
+          ];
+          var semanas = anpInfo && anpInfo.semanas && anpInfo.semanas.length ? anpInfo.semanas : null;
+          $('anp-semana').innerHTML = semanas
+            ? 'Pesquisa da ANP da semana de ' + semanaTexto(semanas[0]) + ', juntando as últimas ' + semanas.length + ' semanas · <span class="anp-fonte">atualizado sozinho</span>'
+            : 'Pesquisa da ANP das últimas 4 semanas · médias por cidade';
+          var compensa = [], htmlCidades = '';
+          grupos.forEach(function (g) {
+            var lista = POSTOS_ANP.filter(function (p) { return g.ids.indexOf(p.regiao) >= 0; });
+            function media(campo) {
+              var v = lista.filter(function (p) { return p[campo] > 0 && idadeDias(p.atualizado) <= 30; }).map(function (p) { return p[campo]; });
+              return v.length ? v.reduce(function (s, x) { return s + x; }, 0) / v.length : null;
+            }
+            var mg = media('gasolina'), ma = media('alcool');
+            if (mg && ma && ma / mg <= limiteAlcool()) compensa.push(g.nome);
+            htmlCidades += '<div class="anp-cidade"><span class="nome">' + g.nome + '</span><span class="precos">' +
+              '<span class="preco-pilula preco-gasolina num">⛽ ' + (mg ? precoFmt(mg) : '—') + '</span>' +
+              '<span class="preco-pilula preco-alcool num">🌽 ' + (ma ? precoFmt(ma) : '—') + '</span></span></div>';
+          });
+          $('anp-cidades').innerHTML = htmlCidades;
+          var comPreco = POSTOS_ANP.filter(function (p) { return p.gasolina > 0 || p.alcool > 0; }).length;
+          $('anp-nota').innerHTML = 'São <strong>' + comPreco + ' postos com preço</strong> na pesquisa da ANP, mais os postos do cadastro oficial sem preço: toque neles e lance o preço da placa. ' +
+            (compensa.length ? '🌽 <strong>Pela média, o álcool compensa em ' + compensa.join(' e ') + '.</strong> ' : '⛽ <strong>Pela média, a gasolina compensa nas três cidades.</strong> ') +
+            'Confira sempre o preço na placa. Fonte: <a href="https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/levantamento-de-precos-de-combustiveis-ultimas-semanas-pesquisadas" target="_blank" rel="noopener">Levantamento de Preços da ANP</a>.';
+          var contar = function (ids) { return POSTOS_ANP.filter(function (p) { return ids.indexOf(p.regiao) >= 0; }).length; };
+          var rotulos = { todos: 'Todos (' + POSTOS_ANP.length + ')', eldorado: 'Eldorado (' + contar(['eldorado']) + ')', barreiro: 'Barreiro (' + contar(['barreiro']) + ')',
+            bh: 'Belo Horizonte (' + contar(['bh', 'barreiro']) + ')', betim: 'Betim (' + contar(['betim']) + ')', contagem: 'Contagem (' + contar(['contagem', 'eldorado']) + ')' };
+          document.querySelectorAll('.regioes-postos button').forEach(function (b) {
+            var r = b.getAttribute('data-regiao');
+            if (rotulos[r]) b.textContent = rotulos[r];
+          });
+        }
+
         /* ---------------- instalar como aplicativo ----------------
            Android (Chrome, Samsung, Edge): o navegador oferece a instalação
            e o botão abre a janela dele. iPhone: a Apple não deixa um botão
@@ -3083,6 +4181,7 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
         }
         atualizarDataTopo();
         desenhar();
+        buscarPrecosAnp();
         /* se o aplicativo ficar aberto virando o dia, a data troca sozinha */
         var diaMostrado = hojeISO();
         setInterval(function () {

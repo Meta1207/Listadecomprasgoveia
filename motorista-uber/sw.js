@@ -1,7 +1,7 @@
 /* Guarda o Motorista Uber no aparelho para abrir rápido e até sem internet.
    Com internet, sempre busca a versão nova primeiro (assim as atualizações
    chegam sozinhas); sem internet, usa a cópia guardada. */
-const CACHE = 'motorista-uber-v1';
+const CACHE = 'motorista-uber-v2';
 const ARQUIVOS = [
   './', './index.html', './manifest.webmanifest',
   './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './favicon-32.png'

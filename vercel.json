@@ -51,5 +51,10 @@
         }
       ]
     }
-  ]
+  ],
+  "functions": {
+    "api/anp-postos.js": {
+      "maxDuration": 60
+    }
+  }
 }
