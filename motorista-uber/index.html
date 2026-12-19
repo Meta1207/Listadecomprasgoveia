@@ -639,7 +639,7 @@
       .hoje-meta.batida { color: var(--green-dark); }
       .hoje-barra { height: 12px; border-radius: 999px; background: #fff; border: 2px solid var(--line); overflow: hidden; margin: 0 0 6px; }
       .hoje-barra > div { height: 100%; background: linear-gradient(90deg, #17c46c, #0d9488); border-radius: 999px; }
-      .hoje-acoes { display: grid; grid-template-columns: 1fr; gap: 10px; }
+      .hoje-acoes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
       .hoje-acoes .btn { min-height: 52px; padding: 8px 10px; }
       .btn-vermelho { background: linear-gradient(135deg, #f0527a, #e63b4e); color: #fff; }
       /* ---------- abastecimento, consumo, manutenção ---------- */
@@ -682,6 +682,29 @@
       .loc-regiao { font-size: 13.5px; margin: 0 0 12px; }
       .distancia { display: inline-block; font-size: 12px; font-weight: 900; color: #1859b8; background: var(--blue-soft); border-radius: 999px; padding: 1px 8px; margin-left: 4px; }
       .anp-fonte { font-size: 12.5px; font-weight: 800; color: var(--green-dark); }
+
+      /* ---------- emergência, documentos, pausa, painel ---------- */
+      .btn-sos { background: linear-gradient(135deg, #f0527a, #dc2626); box-shadow: 0 6px 16px rgba(220, 38, 38, .35); font-size: 21px; }
+      .btn-sos-grande { background: linear-gradient(135deg, #ef4444, #b91c1c); color: #fff; min-height: 72px; font-size: 18.5px; }
+      .titulo-sos { color: #dc2626 !important; }
+      .pausa-aviso { background: var(--amber-soft); border: 2px solid #ffd97a; border-radius: 14px; padding: 10px 12px; margin: 0 0 12px; }
+      .pausa-aviso p { margin: 0 0 8px; font-weight: 800; color: var(--amber-strong); font-size: 14.5px; }
+      .pausa-aviso .btn { width: 100%; min-height: 44px; }
+      .painel { position: fixed; inset: 0; z-index: 90; background: #05080f; color: #fff; padding: 18px 18px calc(18px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; overflow-y: auto; }
+      .painel[hidden] { display: none !important; }
+      .painel-topo { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+      .painel-hora { font-size: 26px; font-weight: 900; color: #94a3b8; }
+      .painel-fechar { background: #1e293b; color: #e2e8f0; border: 0; border-radius: 999px; padding: 12px 20px; font-size: 18px; font-weight: 800; }
+      .painel-bloco { border-radius: 22px; padding: 16px 18px; margin-bottom: 14px; background: #0f172a; border: 2px solid #1e293b; }
+      .painel-rotulo { font-size: 18px; font-weight: 800; color: #94a3b8; text-transform: uppercase; letter-spacing: .03em; }
+      .painel-valor { font-size: clamp(46px, 15vw, 84px); font-weight: 900; line-height: 1.05; letter-spacing: -.02em; }
+      .painel-valor.verde { color: #34d399; } .painel-valor.amarelo { color: #fbbf24; } .painel-valor.vermelho { color: #f87171; }
+      .painel-medio { font-size: clamp(26px, 8vw, 40px); font-weight: 900; line-height: 1.15; }
+      .painel-sub { font-size: 20px; font-weight: 700; color: #cbd5e1; margin-top: 4px; }
+      .painel-barra { height: 16px; border-radius: 999px; background: #1e293b; overflow: hidden; margin-top: 10px; }
+      .painel-barra > div { height: 100%; background: linear-gradient(90deg, #10b981, #34d399); border-radius: 999px; }
+      .painel-rodape { margin-top: auto; text-align: center; color: #64748b; font-size: 14px; }
+      .btn-painel { background: linear-gradient(135deg, #1e293b, #0f172a); color: #fff; }
 
       /* ---------- modo escuro ---------- */
       :root.escuro {
@@ -727,6 +750,7 @@
           <div class="hoje" id="hoje-texto"></div>
         </div>
         <div class="topo-botoes">
+          <button class="btn-qr btn-sos" id="btn-sos" aria-label="Emergência: mandar minha localização">🆘</button>
           <button class="btn-qr btn-tema" id="btn-tema" aria-label="Trocar entre tema claro e escuro">🌙</button>
           <button class="btn-qr" id="btn-qr" aria-label="Mostrar QR Code do aplicativo para compartilhar">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/></svg>
@@ -755,6 +779,7 @@
         <div id="resumo-hoje"></div>
         <div id="resumo-aviso-pneu"></div>
         <div id="resumo-aviso-manut"></div>
+        <div id="resumo-aviso-docs"></div>
         <div class="cartao hero">
           <div class="rotulo">🌟 Lucro líquido do mês</div>
           <div class="valor num" id="resumo-liquido">R$ 0,00</div>
@@ -825,6 +850,7 @@
         <button class="btn btn-amarelo btn-grande" id="btn-nova-troca" style="margin-bottom:16px">+ Registrar troca de pneus</button>
         <div id="historico-pneus"></div>
         <div id="manutencoes"></div>
+        <div id="documentos"></div>
       </section>
 
       <!-- ============ POSTOS ============ -->
@@ -1260,6 +1286,68 @@
       </div>
     </div>
 
+    <!-- ============ FOLHA: DOCUMENTO ============ -->
+    <div class="fundo" id="fundo-doc">
+      <div class="folha" role="dialog" aria-modal="true" aria-labelledby="titulo-doc">
+        <h2 id="titulo-doc">📄 Documento</h2>
+        <p class="subtitulo">O aplicativo avisa 30 dias antes de vencer e de novo na última semana.</p>
+        <div class="erro" id="erro-doc"></div>
+        <form id="form-doc">
+          <div class="campo" id="campo-doc-nome">
+            <label for="doc-nome">Nome do documento</label>
+            <input id="doc-nome" type="text" placeholder="Ex.: Curso de condutor de passageiros" />
+          </div>
+          <div class="campo">
+            <label for="doc-vence">Vence em</label>
+            <input id="doc-vence" type="date" />
+            <div class="ajuda" id="ajuda-doc"></div>
+          </div>
+          <div class="acoes">
+            <button type="submit" class="btn btn-verde btn-grande">Salvar</button>
+            <div class="acoes-linha">
+              <button type="button" class="btn btn-fantasma" data-fechar="fundo-doc">Cancelar</button>
+              <button type="button" class="btn btn-perigo" id="btn-excluir-doc" hidden>Tirar da lista</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ============ FOLHA: EMERGÊNCIA ============ -->
+    <div class="fundo" id="fundo-sos">
+      <div class="folha" role="dialog" aria-modal="true" aria-labelledby="titulo-sos">
+        <h2 id="titulo-sos" class="titulo-sos">🆘 Emergência</h2>
+        <p class="subtitulo" id="sos-texto">Manda a sua localização pelo WhatsApp para a pessoa de confiança. No WhatsApp, é só tocar em enviar.</p>
+        <button class="btn btn-sos-grande btn-grande" id="btn-sos-enviar">📍 Mandar minha localização no WhatsApp</button>
+        <a class="btn btn-fantasma btn-grande" href="tel:190" id="btn-sos-190" style="margin-top:10px">📞 Ligar para a polícia (190)</a>
+        <h3 class="config-secao" style="margin-top:20px">Pessoa de confiança</h3>
+        <div class="dois-campos">
+          <div class="campo">
+            <label for="sos-nome">Nome</label>
+            <input id="sos-nome" type="text" placeholder="Ex.: Priscila" />
+          </div>
+          <div class="campo">
+            <label for="sos-tel">WhatsApp com DDD</label>
+            <input id="sos-tel" type="tel" inputmode="tel" placeholder="Ex.: 31 99999-9999" />
+          </div>
+        </div>
+        <div class="ajuda">Fica guardado só neste celular.</div>
+        <div class="acoes">
+          <button class="btn btn-fantasma" data-fechar="fundo-sos">Fechar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ MODO PAINEL ============ -->
+    <div class="painel" id="painel" hidden role="dialog" aria-modal="true" aria-label="Modo painel">
+      <div class="painel-topo">
+        <span class="painel-hora num" id="painel-hora"></span>
+        <button class="painel-fechar" id="btn-painel-fechar">✕ Sair</button>
+      </div>
+      <div id="painel-conteudo"></div>
+      <p class="painel-rodape" id="painel-rodape"></p>
+    </div>
+
     <!-- ============ FOLHA: INSTALAR ============ -->
     <div class="fundo" id="fundo-instalar">
       <div class="folha" role="dialog" aria-modal="true" aria-labelledby="titulo-instalar">
@@ -1508,6 +1596,7 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
           desenharResumo();
           desenharHoje();
           desenharAvisosManut();
+          desenharAvisosDocs();
           desenharMeta();
           desenharCustoReal();
           desenharApps();
@@ -1515,6 +1604,8 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
           desenharRelatorio();
           desenharAbastecimentos();
           desenharManutencoes();
+          desenharDocumentos();
+          desenharPainel();
           desenharDias();
           desenharCarro();
           desenharPneus();
@@ -3164,7 +3255,8 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
             'Sim, apagar tudo',
             function () {
               estado = { exemplo: false, dias: [], gastos: [], trocas: [], kmAtual: null, postos: [], config: configPadrao(),
-                abastecimentos: [], manutencoes: manutPadrao(), turno: null, tema: estado.tema || null };
+                abastecimentos: [], manutencoes: manutPadrao(), turno: null, tema: estado.tema || null,
+                documentos: docsPadrao(), sos: estado.sos || { nome: '', tel: '' } };
               diaGraficoSel = null;
               salvar();
               desenhar();
@@ -3415,15 +3507,18 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
               '<div><div class="rotulo">💰 Ganho</div><div class="valor num">' + real(ganho) + '</div></div>' +
               '<div><div class="rotulo">🌟 Lucro</div><div class="valor num' + (lucro < 0 ? ' negativo' : '') + '">' + real(lucro) + '</div></div>' +
               '<div><div class="rotulo">⏰ Horas</div><div class="valor num">' + horasFmt(horas) + '</div></div>' +
-            '</div>' + metaHtml +
+            '</div>' + metaHtml + pausaHTML() +
             '<div class="hoje-acoes">' +
               (t
                 ? '<button class="btn btn-vermelho" id="btn-turno">⏹ Encerrar turno</button>'
                 : '<button class="btn btn-verde" id="btn-turno">▶️ Começar turno</button>') +
+              '<button class="btn btn-painel" id="btn-painel">🖥️ Modo painel</button>' +
             '</div>' +
             (t ? '<p class="meta-legenda">Começou às ' + horaCurta(t.inicio) + (t.kmInicial ? ' com ' + kmFmt(t.kmInicial) + ' no painel' : '') + '. Pode fechar o aplicativo: o turno continua contando.</p>' : '') +
             '</div>';
           $('btn-turno').addEventListener('click', function () { abrirTurno(estado.turno ? 'encerrar' : 'comecar'); });
+          $('btn-painel').addEventListener('click', abrirPainel);
+          ligarPausa();
         }
         var modoTurno = null;
         function abrirTurno(modo) {
@@ -3974,6 +4069,257 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
             if (rotulos[r]) b.textContent = rotulos[r];
           });
         }
+
+        /* ================= DOCUMENTOS, EMERGÊNCIA, PAUSA E MODO PAINEL ================= */
+        function docsPadrao() {
+          return [
+            { id: novoId(), nome: 'CNH (com EAR)', vence: null },
+            { id: novoId(), nome: 'Licenciamento do carro (CRLV)', vence: null },
+            { id: novoId(), nome: 'Seguro do carro', vence: null },
+            { id: novoId(), nome: 'Vistoria do aplicativo (Uber/99)', vence: null }
+          ];
+        }
+        if (!Array.isArray(estado.documentos)) { estado.documentos = docsPadrao(); salvar(); }
+        if (!estado.sos || typeof estado.sos !== 'object') { estado.sos = { nome: '', tel: '' }; salvar(); }
+
+        /* ---------------- documentos com vencimento ---------------- */
+        function situacaoDoc(d) {
+          if (!d.vence) return { nivel: 'semdado' };
+          var dias = Math.round((dataDeISO(d.vence) - dataDeISO(hojeISO())) / 86400000);
+          return { nivel: dias < 0 ? 'vencido' : (dias <= 30 ? 'perto' : 'ok'), dias: dias };
+        }
+        function diasTexto(n) { return n === 0 ? 'hoje' : (n === 1 ? 'amanhã' : 'em ' + n + ' dias'); }
+        function desenharDocumentos() {
+          var caixa = $('documentos');
+          var html = '<h2 class="secao-pequena" style="margin-top:18px">📄 Documentos</h2>';
+          estado.documentos.forEach(function (d, i) {
+            var s = situacaoDoc(d);
+            var chip = { ok: 'Em dia', perto: 'Vence logo', vencido: 'Vencido', semdado: 'Sem data' }[s.nivel];
+            var sub = s.nivel === 'semdado' ? 'Toque e lance a data de vencimento.'
+              : (s.nivel === 'vencido' ? 'Venceu em ' + dataCurta(d.vence) + ' (há ' + (-s.dias) + (s.dias === -1 ? ' dia' : ' dias') + ')'
+                : 'Vence em ' + dataCurta(d.vence) + ' (' + diasTexto(s.dias) + ')');
+            html += '<button class="manut-item" data-doc="' + i + '">' +
+              '<div class="linha1"><span class="nome">' + escapar(d.nome) + '</span><span class="estado ' + s.nivel + '">' + chip + '</span></div>' +
+              '<div class="sub">' + sub + '</div></button>';
+          });
+          html += '<button class="btn btn-fantasma btn-grande" id="btn-novo-doc">+ Outro documento</button>' +
+            '<p class="dica" style="margin-top:10px">Com o documento vencido, o Uber e a 99 bloqueiam a conta. O aplicativo avisa antes.</p>';
+          caixa.innerHTML = html;
+          caixa.querySelectorAll('[data-doc]').forEach(function (b) {
+            b.addEventListener('click', function () { abrirDoc(estado.documentos[+b.getAttribute('data-doc')]); });
+          });
+          $('btn-novo-doc').addEventListener('click', function () { abrirDoc(null); });
+        }
+        function desenharAvisosDocs() {
+          var caixa = $('resumo-aviso-docs');
+          caixa.innerHTML = '';
+          estado.documentos.forEach(function (d) {
+            var s = situacaoDoc(d);
+            if (s.nivel !== 'perto' && s.nivel !== 'vencido') return;
+            var btn = document.createElement('button');
+            btn.className = 'aviso ' + (s.nivel === 'vencido' || s.dias <= 7 ? 'aviso-vermelho' : 'aviso-amarelo');
+            btn.innerHTML = '<span class="icone" aria-hidden="true">📄</span><span><strong>' + escapar(d.nome) +
+              (s.nivel === 'vencido' ? ' está vencido' : ' vence ' + diasTexto(s.dias)) + '</strong>' +
+              (s.nivel === 'vencido' ? 'Venceu em ' + dataCurta(d.vence) + '. Renove para não ter a conta bloqueada.' : 'Vence em ' + dataCurta(d.vence) + '. Já dá para ir renovando.') +
+              ' Toque para ver.</span>';
+            btn.addEventListener('click', function () {
+              trocarAba('pneus');
+              setTimeout(function () { $('documentos').scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80);
+            });
+            caixa.appendChild(btn);
+          });
+        }
+        var editandoDoc = null;
+        function abrirDoc(d) {
+          editandoDoc = d;
+          mostrarErro('erro-doc', '');
+          $('titulo-doc').textContent = d ? '📄 ' + d.nome : '📄 Novo documento';
+          $('campo-doc-nome').hidden = !!d;
+          $('doc-nome').value = '';
+          $('doc-vence').value = d && d.vence ? d.vence : '';
+          $('ajuda-doc').textContent = d && /CNH/.test(d.nome) ? 'É a data de validade que está na CNH. A observação EAR (exerce atividade remunerada) é obrigatória para motorista de aplicativo.'
+            : (d && /Vistoria/.test(d.nome) ? 'A data em que vence a vistoria anual pedida pelo aplicativo.' : '');
+          $('btn-excluir-doc').hidden = !d;
+          abrirFolha('fundo-doc');
+        }
+        $('form-doc').addEventListener('submit', function (ev) {
+          ev.preventDefault();
+          var nome = $('doc-nome').value.trim();
+          var vence = $('doc-vence').value;
+          if (!editandoDoc && !nome) return mostrarErro('erro-doc', 'Escreva o nome do documento.');
+          if (!vence) return mostrarErro('erro-doc', 'Escolha a data de vencimento.');
+          var d = editandoDoc;
+          if (!d) { d = { id: novoId(), nome: nome }; estado.documentos.push(d); }
+          d.vence = vence;
+          salvar();
+          fecharFolha('fundo-doc');
+          desenhar();
+          var s = situacaoDoc(d);
+          toast(s.nivel === 'vencido' ? 'Salvo ✔ Atenção: já está vencido' : 'Salvo ✔ Vence ' + diasTexto(s.dias));
+        });
+        $('btn-excluir-doc').addEventListener('click', function () {
+          var d = editandoDoc;
+          pedirConfirmacao('Tirar "' + d.nome + '" da lista?', 'O aplicativo para de avisar o vencimento dele.', 'Sim, tirar', function () {
+            estado.documentos = estado.documentos.filter(function (x) { return x.id !== d.id; });
+            salvar();
+            fecharFolha('fundo-doc');
+            desenhar();
+          });
+        });
+
+        /* ---------------- botão de emergência ---------------- */
+        function abrirSos() {
+          $('sos-nome').value = estado.sos.nome || '';
+          $('sos-tel').value = estado.sos.tel || '';
+          $('sos-texto').textContent = estado.sos.tel
+            ? 'Manda a sua localização para ' + (estado.sos.nome || 'a sua pessoa de confiança') + ' pelo WhatsApp. Lá, é só tocar em enviar.'
+            : 'Primeiro, lance aqui embaixo o WhatsApp de uma pessoa de confiança. Depois, um toque manda a sua localização para ela.';
+          $('btn-sos-enviar').disabled = false;
+          $('btn-sos-enviar').textContent = '📍 Mandar minha localização no WhatsApp';
+          abrirFolha('fundo-sos');
+        }
+        function guardarSos() {
+          estado.sos = { nome: $('sos-nome').value.trim(), tel: $('sos-tel').value.trim() };
+          salvar();
+        }
+        $('sos-nome').addEventListener('change', guardarSos);
+        $('sos-tel').addEventListener('change', guardarSos);
+        $('btn-sos').addEventListener('click', abrirSos);
+        function telWhats(tel) {
+          var n = String(tel || '').replace(/\D/g, '');
+          if (n.length === 10 || n.length === 11) n = '55' + n;
+          return n.length >= 12 ? n : '';
+        }
+        $('btn-sos-enviar').addEventListener('click', function () {
+          guardarSos();
+          var numero = telWhats(estado.sos.tel);
+          if (!numero) {
+            toast('Lance o WhatsApp da pessoa de confiança, com DDD');
+            $('sos-tel').focus();
+            return;
+          }
+          var btn = this;
+          btn.disabled = true;
+          btn.textContent = '📍 Pegando a sua localização…';
+          var enviado = false;
+          function mandar(lat, lon) {
+            if (enviado) return;
+            enviado = true;
+            var agoraTxt = horaCurta(Date.now());
+            var msg = '🆘 Preciso de ajuda! Estou trabalhando como motorista de aplicativo. ' +
+              (lat !== null ? 'Minha localização agora (' + agoraTxt + '): https://maps.google.com/?q=' + lat.toFixed(6) + ',' + lon.toFixed(6)
+                : 'Não consegui pegar a localização (' + agoraTxt + '). Me liga assim que puder.');
+            location.href = 'https://wa.me/' + numero + '?text=' + encodeURIComponent(msg);
+            setTimeout(function () { btn.disabled = false; btn.textContent = '📍 Mandar minha localização no WhatsApp'; }, 2500);
+          }
+          if (locPos && locEstado === 'detectado') { mandar(locPos.lat, locPos.lon); return; }
+          if (!navigator.geolocation) { mandar(null, null); return; }
+          setTimeout(function () { mandar(locPos ? locPos.lat : null, locPos ? locPos.lon : null); }, 9000);
+          navigator.geolocation.getCurrentPosition(function (pos) {
+            mandar(pos.coords.latitude, pos.coords.longitude);
+          }, function () {
+            mandar(locPos ? locPos.lat : null, locPos ? locPos.lon : null);
+          }, { enableHighAccuracy: true, timeout: 8000, maximumAge: 60000 });
+        });
+
+        /* ---------------- aviso de pausa ---------------- */
+        var HORAS_PAUSA = 4;
+        function horasSemPausa() {
+          var t = estado.turno;
+          return t ? horasDesde(t.ultimaPausa || t.inicio) : 0;
+        }
+        function pausaHTML() {
+          if (!estado.turno || horasSemPausa() < HORAS_PAUSA) return '';
+          return '<div class="pausa-aviso"><p>☕ Você está rodando há ' + horasFmt(horasSemPausa()) +
+            ' sem pausa. Pare uns 15 minutos: o cansaço aumenta o risco de acidente.</p>' +
+            '<button class="btn btn-amarelo" id="btn-fiz-pausa">✔ Fiz uma pausa</button></div>';
+        }
+        function ligarPausa() {
+          var b = $('btn-fiz-pausa');
+          if (b) b.addEventListener('click', function () {
+            estado.turno.ultimaPausa = Date.now();
+            salvar();
+            desenharHoje();
+            toast('Boa! O próximo lembrete vem daqui a ' + HORAS_PAUSA + ' horas');
+          });
+        }
+        setInterval(function () {
+          var t = estado.turno;
+          if (!t || horasSemPausa() < HORAS_PAUSA) return;
+          var ref = t.ultimaPausa || t.inicio;
+          if (t.pausaAvisadaRef === ref || document.hidden) return;
+          t.pausaAvisadaRef = ref;
+          salvar();
+          try { if (navigator.vibrate) navigator.vibrate([300, 150, 300]); } catch (e) { /* sem vibração */ }
+          if (avisoSonoro) tocarAlerta();
+          toast('☕ Hora de uma pausa: ' + horasFmt(horasSemPausa()) + ' rodando sem parar');
+          if (abaAtual === 'resumo') desenharHoje();
+        }, 60000);
+
+        /* ---------------- modo painel: números grandes para o suporte ---------------- */
+        var travaTela = null;
+        function manterTelaAcesa() {
+          try {
+            if ('wakeLock' in navigator && !travaTela) {
+              navigator.wakeLock.request('screen').then(function (t) {
+                travaTela = t;
+                t.addEventListener('release', function () { travaTela = null; });
+              }).catch(function () { /* sem suporte */ });
+            }
+          } catch (e) { /* sem suporte */ }
+        }
+        function desenharPainel() {
+          if ($('painel').hidden) return;
+          var d = diaDaData(hojeISO());
+          var lucro = d ? d.ganho - d.gasolina : 0;
+          var meta = metaDoDia();
+          var agoraDt = new Date();
+          $('painel-hora').textContent = String(agoraDt.getHours()).padStart(2, '0') + ':' + String(agoraDt.getMinutes()).padStart(2, '0');
+          var html = '<div class="painel-bloco"><div class="painel-rotulo">Lucro de hoje</div>' +
+            '<div class="painel-valor num ' + (meta !== null && meta > 0 && lucro >= meta ? 'verde' : (lucro < 0 ? 'vermelho' : 'amarelo')) + '">' + real(lucro) + '</div>';
+          if (meta !== null && meta > 0) {
+            html += '<div class="painel-barra"><div style="width:' + Math.max(0, Math.min(100, lucro / meta * 100)) + '%"></div></div>' +
+              '<div class="painel-sub">' + (lucro >= meta ? '✅ Meta de hoje batida' : 'Faltam ' + real(meta - lucro) + ' para a meta de ' + real(meta)) + '</div>';
+          } else if (meta === 0) {
+            html += '<div class="painel-sub">🏆 Meta do mês batida</div>';
+          }
+          html += '</div>';
+          if (estado.turno) {
+            html += '<div class="painel-bloco"><div class="painel-rotulo">Turno</div><div class="painel-medio num">' + horasFmt(horasDesde(estado.turno.inicio)) + '</div>' +
+              (horasSemPausa() >= HORAS_PAUSA ? '<div class="painel-sub">☕ Hora de uma pausa</div>' : '') + '</div>';
+          }
+          var pe = locRec && locRec.perto;
+          if (pe) {
+            var ehAlc = pe.combustivel === 'alcool';
+            html += '<div class="painel-bloco"><div class="painel-rotulo">' + (ehAlc ? '🌽 Álcool' : '⛽ Gasolina') + ' mais em conta perto</div>' +
+              '<div class="painel-medio">' + escapar(nomeCurto(pe.posto.nome)) + '</div>' +
+              '<div class="painel-sub num">' + precoFmt(ehAlc ? pe.posto.alcool : pe.posto.gasolina) + ' · ' + distTexto(pe.dist) + '</div></div>';
+          } else if (locRec && locRec.posto) {
+            var ehA = locRec.combustivel === 'alcool';
+            html += '<div class="painel-bloco"><div class="painel-rotulo">' + (ehA ? '🌽 Álcool' : '⛽ Gasolina') + ' mais barato da região</div>' +
+              '<div class="painel-medio">' + escapar(nomeCurto(locRec.posto.nome)) + '</div>' +
+              '<div class="painel-sub num">' + precoFmt(ehA ? locRec.posto.alcool : locRec.posto.gasolina) + '</div></div>';
+          }
+          $('painel-conteudo').innerHTML = html;
+          $('painel-rodape').textContent = travaTela ? 'A tela fica acesa enquanto o painel estiver aberto.' :
+            (pe || (locRec && locRec.posto) ? '' : 'Para ver o posto aqui, toque em "Usar minha localização" na aba Postos.');
+        }
+        function abrirPainel() {
+          $('painel').hidden = false;
+          manterTelaAcesa();
+          desenharPainel();
+          setTimeout(desenharPainel, 600);
+        }
+        function fecharPainel() {
+          $('painel').hidden = true;
+          try { if (travaTela) travaTela.release(); } catch (e) { /* ok */ }
+          travaTela = null;
+        }
+        $('btn-painel-fechar').addEventListener('click', fecharPainel);
+        document.addEventListener('visibilitychange', function () {
+          if (document.visibilityState === 'visible' && !$('painel').hidden) { manterTelaAcesa(); desenharPainel(); }
+        });
+        setInterval(desenharPainel, 20000);
 
         /* ---------------- instalar como aplicativo ----------------
            Android (Chrome, Samsung, Edge): o navegador oferece a instalação
