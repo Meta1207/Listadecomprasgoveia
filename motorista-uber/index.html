@@ -683,10 +683,7 @@
       .distancia { display: inline-block; font-size: 12px; font-weight: 900; color: #1859b8; background: var(--blue-soft); border-radius: 999px; padding: 1px 8px; margin-left: 4px; }
       .anp-fonte { font-size: 12.5px; font-weight: 800; color: var(--green-dark); }
 
-      /* ---------- emergência, documentos, pausa, painel ---------- */
-      .btn-sos { background: linear-gradient(135deg, #f0527a, #dc2626); box-shadow: 0 6px 16px rgba(220, 38, 38, .35); font-size: 21px; }
-      .btn-sos-grande { background: linear-gradient(135deg, #ef4444, #b91c1c); color: #fff; min-height: 72px; font-size: 18.5px; }
-      .titulo-sos { color: #dc2626 !important; }
+      /* ---------- documentos, pausa, painel ---------- */
       .pausa-aviso { background: var(--amber-soft); border: 2px solid #ffd97a; border-radius: 14px; padding: 10px 12px; margin: 0 0 12px; }
       .pausa-aviso p { margin: 0 0 8px; font-weight: 800; color: var(--amber-strong); font-size: 14.5px; }
       .pausa-aviso .btn { width: 100%; min-height: 44px; }
@@ -750,7 +747,6 @@
           <div class="hoje" id="hoje-texto"></div>
         </div>
         <div class="topo-botoes">
-          <button class="btn-qr btn-sos" id="btn-sos" aria-label="Emergência: mandar minha localização">🆘</button>
           <button class="btn-qr btn-tema" id="btn-tema" aria-label="Trocar entre tema claro e escuro">🌙</button>
           <button class="btn-qr" id="btn-qr" aria-label="Mostrar QR Code do aplicativo para compartilhar">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/></svg>
@@ -1310,31 +1306,6 @@
             </div>
           </div>
         </form>
-      </div>
-    </div>
-
-    <!-- ============ FOLHA: EMERGÊNCIA ============ -->
-    <div class="fundo" id="fundo-sos">
-      <div class="folha" role="dialog" aria-modal="true" aria-labelledby="titulo-sos">
-        <h2 id="titulo-sos" class="titulo-sos">🆘 Emergência</h2>
-        <p class="subtitulo" id="sos-texto">Manda a sua localização pelo WhatsApp para a pessoa de confiança. No WhatsApp, é só tocar em enviar.</p>
-        <button class="btn btn-sos-grande btn-grande" id="btn-sos-enviar">📍 Mandar minha localização no WhatsApp</button>
-        <a class="btn btn-fantasma btn-grande" href="tel:190" id="btn-sos-190" style="margin-top:10px">📞 Ligar para a polícia (190)</a>
-        <h3 class="config-secao" style="margin-top:20px">Pessoa de confiança</h3>
-        <div class="dois-campos">
-          <div class="campo">
-            <label for="sos-nome">Nome</label>
-            <input id="sos-nome" type="text" placeholder="Ex.: Priscila" />
-          </div>
-          <div class="campo">
-            <label for="sos-tel">WhatsApp com DDD</label>
-            <input id="sos-tel" type="tel" inputmode="tel" placeholder="Ex.: 31 99999-9999" />
-          </div>
-        </div>
-        <div class="ajuda">Fica guardado só neste celular.</div>
-        <div class="acoes">
-          <button class="btn btn-fantasma" data-fechar="fundo-sos">Fechar</button>
-        </div>
       </div>
     </div>
 
@@ -3256,7 +3227,7 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
             function () {
               estado = { exemplo: false, dias: [], gastos: [], trocas: [], kmAtual: null, postos: [], config: configPadrao(),
                 abastecimentos: [], manutencoes: manutPadrao(), turno: null, tema: estado.tema || null,
-                documentos: docsPadrao(), sos: estado.sos || { nome: '', tel: '' } };
+                documentos: docsPadrao() };
               diaGraficoSel = null;
               salvar();
               desenhar();
@@ -4080,7 +4051,6 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
           ];
         }
         if (!Array.isArray(estado.documentos)) { estado.documentos = docsPadrao(); salvar(); }
-        if (!estado.sos || typeof estado.sos !== 'object') { estado.sos = { nome: '', tel: '' }; salvar(); }
 
         /* ---------------- documentos com vencimento ---------------- */
         function situacaoDoc(d) {
@@ -4165,61 +4135,6 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
             fecharFolha('fundo-doc');
             desenhar();
           });
-        });
-
-        /* ---------------- botão de emergência ---------------- */
-        function abrirSos() {
-          $('sos-nome').value = estado.sos.nome || '';
-          $('sos-tel').value = estado.sos.tel || '';
-          $('sos-texto').textContent = estado.sos.tel
-            ? 'Manda a sua localização para ' + (estado.sos.nome || 'a sua pessoa de confiança') + ' pelo WhatsApp. Lá, é só tocar em enviar.'
-            : 'Primeiro, lance aqui embaixo o WhatsApp de uma pessoa de confiança. Depois, um toque manda a sua localização para ela.';
-          $('btn-sos-enviar').disabled = false;
-          $('btn-sos-enviar').textContent = '📍 Mandar minha localização no WhatsApp';
-          abrirFolha('fundo-sos');
-        }
-        function guardarSos() {
-          estado.sos = { nome: $('sos-nome').value.trim(), tel: $('sos-tel').value.trim() };
-          salvar();
-        }
-        $('sos-nome').addEventListener('change', guardarSos);
-        $('sos-tel').addEventListener('change', guardarSos);
-        $('btn-sos').addEventListener('click', abrirSos);
-        function telWhats(tel) {
-          var n = String(tel || '').replace(/\D/g, '');
-          if (n.length === 10 || n.length === 11) n = '55' + n;
-          return n.length >= 12 ? n : '';
-        }
-        $('btn-sos-enviar').addEventListener('click', function () {
-          guardarSos();
-          var numero = telWhats(estado.sos.tel);
-          if (!numero) {
-            toast('Lance o WhatsApp da pessoa de confiança, com DDD');
-            $('sos-tel').focus();
-            return;
-          }
-          var btn = this;
-          btn.disabled = true;
-          btn.textContent = '📍 Pegando a sua localização…';
-          var enviado = false;
-          function mandar(lat, lon) {
-            if (enviado) return;
-            enviado = true;
-            var agoraTxt = horaCurta(Date.now());
-            var msg = '🆘 Preciso de ajuda! Estou trabalhando como motorista de aplicativo. ' +
-              (lat !== null ? 'Minha localização agora (' + agoraTxt + '): https://maps.google.com/?q=' + lat.toFixed(6) + ',' + lon.toFixed(6)
-                : 'Não consegui pegar a localização (' + agoraTxt + '). Me liga assim que puder.');
-            location.href = 'https://wa.me/' + numero + '?text=' + encodeURIComponent(msg);
-            setTimeout(function () { btn.disabled = false; btn.textContent = '📍 Mandar minha localização no WhatsApp'; }, 2500);
-          }
-          if (locPos && locEstado === 'detectado') { mandar(locPos.lat, locPos.lon); return; }
-          if (!navigator.geolocation) { mandar(null, null); return; }
-          setTimeout(function () { mandar(locPos ? locPos.lat : null, locPos ? locPos.lon : null); }, 9000);
-          navigator.geolocation.getCurrentPosition(function (pos) {
-            mandar(pos.coords.latitude, pos.coords.longitude);
-          }, function () {
-            mandar(locPos ? locPos.lat : null, locPos ? locPos.lon : null);
-          }, { enableHighAccuracy: true, timeout: 8000, maximumAge: 60000 });
         });
 
         /* ---------------- aviso de pausa ---------------- */
