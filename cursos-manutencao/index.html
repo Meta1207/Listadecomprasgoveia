@@ -54,6 +54,9 @@ h2{font-size:18px;margin:22px 2px 12px;color:#fff;text-transform:uppercase;lette
 .ferr{background:#2a1c05;border:2px solid #f59e0b;color:#fde68a;border-radius:18px;padding:14px 16px;margin-top:14px;font-size:15px;line-height:1.45}
 .botoes{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
 .botoes button{flex:1;border:0;border-radius:16px;padding:14px 10px;font-size:15px;font-weight:800;cursor:pointer;min-width:140px}
+.btn-pdf{display:block;text-align:center;text-decoration:none;background:linear-gradient(135deg,#fb923c,#ea580c);color:#fff;border-radius:16px;padding:16px 12px;font-size:17px;font-weight:900;margin:0 0 16px;box-shadow:0 4px 16px rgba(234,88,12,.45)}
+.btn-pdf:active{transform:scale(.98)}
+.botoes a{flex:1;border-radius:16px;padding:14px 10px;font-size:15px;font-weight:800;cursor:pointer;min-width:140px;text-align:center;text-decoration:none;background:linear-gradient(135deg,#fb923c,#ea580c);color:#fff;display:flex;align-items:center;justify-content:center}
 .btn-fav{background:#2a121f;color:#f9a8d4;border:1px solid #831843!important}.btn-ok{background:#0f2a18;color:#86efac;border:1px solid #166534!important}.btn-share{background:linear-gradient(135deg,#fb923c,#ea580c);color:#fff}
 .qr{text-align:center}.qr svg{width:210px;height:210px;background:#fff;border-radius:16px;padding:8px}
 .vazio{text-align:center;color:#a8a29e;padding:30px 10px;font-size:16px}
@@ -86,6 +89,23 @@ const $=s=>document.querySelector(s);
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const catDe=id=>D.cats.find(c=>c.id===id);
+const PDFSLUG={lavar:'maquina-de-lavar',micro:'micro-ondas',fogao:'fogao',forno:'forno-eletrico',chaleira:'chaleira-eletrica',ventilador:'ventilador',ar:'ar-condicionado',geladeira:'geladeira',airfryer:'air-fryer',cafeteira:'cafeteira',liquidificador:'liquidificador',chuveiro:'chuveiro-eletrico',tv:'tv',tanquinho:'tanquinho',freezer:'freezer',cooktop:'cooktop',panela:'panela-eletrica',ferro:'ferro-de-passar',aspirador:'aspirador-de-po',batedeira:'batedeira',sanduicheira:'sanduicheira',secador:'secador-de-cabelo',costura:'maquina-de-costura'};
+const pdfDe=id=>'pdfs-data/conserta-ai-'+PDFSLUG[id]+'.txt';
+async function baixarPDF(id,btn){
+ const nome='conserta-ai-'+PDFSLUG[id]+'.pdf';
+ const original=btn.innerHTML;btn.innerHTML='⏳ Preparando o PDF...';btn.disabled=true;
+ try{
+  const r=await fetch(pdfDe(id));if(!r.ok)throw 0;
+  const b64=(await r.text()).trim();
+  const bin=atob(b64),bytes=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  const url=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));
+  const a=document.createElement('a');a.href=url;a.download=nome;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),4000);
+  toast('📄 PDF baixado: '+nome);
+ }catch(e){toast('Não consegui baixar. Confira a internet e tente de novo.')}
+ btn.innerHTML=original;btn.disabled=false;
+}
 function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');setTimeout(()=>el.classList.remove('on'),2400)}
 function salvar(){localStorage.setItem('ca-favs',JSON.stringify([...favs]));localStorage.setItem('ca-feitas',JSON.stringify([...feitas]))}
 function aulaCard(l,mostrarCat){
@@ -116,7 +136,8 @@ function home(){
 function abrirCat(id){
  const c=catDe(id),ls=D.lessons.filter(l=>l.cat===id);
  $('#app').innerHTML=`<button class="voltar" onclick="home()">← Voltar</button>
- <h2>${c.nome} — escolha o defeito</h2>`+ls.map(aulaCard).join('');
+ <h2>${c.nome} — escolha o defeito</h2>
+ <button class="btn-pdf" style="width:100%;border:0;cursor:pointer" onclick="baixarPDF('${c.id}',this)">📄 Baixar PDF completo — ${c.nome} (${ls.length} aulas)</button>`+ls.map(aulaCard).join('');
  scrollTo(0,0);
 }
 function abrirAula(vid){
@@ -132,6 +153,7 @@ function abrirAula(vid){
  <button class="btn-fav" onclick="toggleFav('${vid}')">${favs.has(vid)?'⭐ Favoritado':'☆ Favoritar'}</button>
  <button class="btn-ok" onclick="toggleFeita('${vid}')">${feitas.has(vid)?'✅ Assistida':'✔️ Marcar assistida'}</button>
  <button class="btn-share" onclick="compartilharAula('${vid}')">📤 Compartilhar aula</button>
+ <button class="btn-share" onclick="baixarPDF('${c.id}',this)">📄 Baixar PDF completo</button>
  </div>`;
  scrollTo(0,0);
 }
