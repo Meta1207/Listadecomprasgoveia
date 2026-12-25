@@ -1,1 +1,1 @@
-{"name": "Conserta Aí! Cursos de Manutenção", "short_name": "Conserta Aí", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#1e1b4b", "theme_color": "#7c3aed", "icons": [{"src": "icone.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}]}
+{"name": "Conserta Aí! Cursos de Manutenção", "short_name": "Conserta Aí", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#0a0a0b", "theme_color": "#0a0a0b", "icons": [{"src": "icone.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}]}
