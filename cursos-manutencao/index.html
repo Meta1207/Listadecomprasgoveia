@@ -15,6 +15,11 @@ header h1{margin:0;font-size:30px;line-height:1.1}
 header p{margin:6px 0 14px;opacity:.92;font-size:15px}
 .busca{display:flex;gap:8px}
 .busca input{flex:1;border:0;border-radius:16px;padding:14px 16px;font-size:16px;outline:none;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.busca button{border:0;border-radius:16px;padding:14px 18px;font-size:16px;font-weight:800;cursor:pointer;background:#f59e0b;color:#451a03;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.busca button:active{transform:scale(.97)}
+.aparelho{display:block;font-size:12px;font-weight:800;color:#7c3aed;margin-bottom:2px}
+.sugestoes{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.sugestoes button{border:0;border-radius:999px;padding:10px 14px;font-size:14px;font-weight:700;cursor:pointer;background:#ede9fe;color:#6d28d9}
 .acoes{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
 .acoes button{border:0;border-radius:999px;padding:10px 16px;font-size:14px;font-weight:700;cursor:pointer;background:rgba(255,255,255,.18);color:#fff;backdrop-filter:blur(4px)}
 .acoes button:active{transform:scale(.97)}
@@ -56,7 +61,7 @@ h2{font-size:19px;margin:20px 2px 10px}
 <header>
 <h1>🔧 Conserta Aí!</h1>
 <p>Cursos de manutenção de eletrodomésticos: vídeo-aula + passo a passo simples, direto no celular.</p>
-<div class="busca"><input id="busca" type="search" placeholder="🔎 Qual o defeito? Ex.: não esquenta, não centrifuga"></div>
+<div class="busca"><input id="busca" type="search" enterkeyhint="search" placeholder="🔎 Aparelho + defeito. Ex.: micro-ondas não liga"><button onclick="buscarAgora()">Buscar</button></div>
 <div class="acoes">
 <button onclick="mostrarFavs()">⭐ Meus favoritos</button>
 <button onclick="compartilhar()">📤 Compartilhar</button>
@@ -78,11 +83,11 @@ const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const catDe=id=>D.cats.find(c=>c.id===id);
 function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');setTimeout(()=>el.classList.remove('on'),2400)}
 function salvar(){localStorage.setItem('ca-favs',JSON.stringify([...favs]));localStorage.setItem('ca-feitas',JSON.stringify([...feitas]))}
-function aulaCard(l){
+function aulaCard(l,mostrarCat){
  const c=catDe(l.cat);
  return `<button class="aula" onclick="abrirAula('${l.vid}')">
  <img loading="lazy" src="https://i.ytimg.com/vi/${l.vid}/hqdefault.jpg" alt="">
- <span><span class="defeito">${esc(l.defeito)}</span><b>${esc(l.titulo)}</b>
+ <span>${mostrarCat?`<span class="aparelho">🔧 ${esc(c.nome)}</span>`:''}<span class="defeito">${esc(l.defeito)}</span><b>${esc(l.titulo)}</b>
  <span class="canal">▶️ ${esc(l.canal||'YouTube')}</span></span>
  <span class="marcas">${favs.has(l.vid)?'⭐':''}${feitas.has(l.vid)?'✅':''}</span></button>`;
 }
@@ -130,7 +135,7 @@ function toggleFeita(v){feitas.has(v)?feitas.delete(v):feitas.add(v);salvar();ab
 function mostrarFavs(){
  const ls=D.lessons.filter(l=>favs.has(l.vid));
  $('#app').innerHTML=`<button class="voltar" onclick="home()">← Voltar</button><h2>⭐ Meus favoritos</h2>`+
- (ls.length?ls.map(aulaCard).join(''):'<div class="vazio">Nenhum favorito ainda.<br>Abra uma aula e toque em ☆ Favoritar.</div>');
+ (ls.length?ls.map(l=>aulaCard(l,true)).join(''):'<div class="vazio">Nenhum favorito ainda.<br>Abra uma aula e toque em ☆ Favoritar.</div>');
  scrollTo(0,0);
 }
 async function compartilhar(){
@@ -148,12 +153,84 @@ async function instalar(){
  if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;return}
  toast('Toque nos ⋮ do navegador → Adicionar à tela inicial 📲');
 }
-$('#busca').addEventListener('input',e=>{
- const q=norm(e.target.value.trim());
- if(q.length<2){if(!q)home();return}
- const ls=D.lessons.filter(l=>norm(l.defeito+' '+l.titulo+' '+catDe(l.cat).nome).includes(q));
- $('#app').innerHTML=`<h2>🔎 Resultado para “${esc(e.target.value)}”</h2>`+
- (ls.length?ls.map(aulaCard).join(''):'<div class="vazio">Não achei aula com esse defeito ainda.<br>Tente outra palavra, tipo “não liga”.</div>');
-});
+// Busca do jeito que a pessoa digita: sem acento, sem hífen, palavra por palavra
+const STOP=new Set(['de','da','do','das','dos','o','a','os','as','e','meu','minha','ta','esta','com','para','pra','que','um','uma','no','na','conserto','consertar','curso','aula','aulas','como','fazer','arrumar']);
+const ALIAS={micro:'microondas',lavar:'lavadora roupa',ar:'split arcondicionado',tv:'televisao televisor',airfryer:'fritadeira',geladeira:'refrigerador',chuveiro:'ducha',costura:'overlock',aspirador:'po',panela:'pressao',forno:'forninho',chaleira:'jarra',cafeteira:'cafe',ferro:'passar roupa',freezer:'congelador',tanquinho:'lavar roupa'};
+const SIN={
+ funciona:['funcion','liga','acend','parte','gira','esquenta','gela','centrifuga','ventila'],
+ funcionando:['funcion','liga','acend','parte','gira','esquenta','gela'],
+ quebrou:['liga','acend','parte','funcion','esquenta','gela','gira','centrifuga'],
+ quebrado:['liga','acend','parte','funcion','esquenta','gela','gira'],
+ quebrada:['liga','acend','parte','funcion','esquenta','gela','gira'],
+ parou:['parou','parado','liga','acend','parte','gira','esquenta','gela','centrifuga'],
+ parado:['parado','parou','liga','gira','parte'],
+ morto:['liga','acend','parte','funcion'],morreu:['liga','acend','parte','funcion'],
+ pifou:['liga','acend','funcion'],estragou:['liga','acend','funcion'],
+ liga:['liga','acend','parte','funcion'],ligar:['liga','acend','parte'],
+ acende:['acend','chama','faisca'],acender:['acend','chama','faisca'],
+ esquenta:['esquenta','aquece','quente','calor'],esquentar:['esquenta','aquece','quente'],
+ aquece:['aquece','esquenta','quente'],aquecer:['aquece','esquenta'],
+ gela:['gela','gelar','gelando','resfria','frio','congela'],gelar:['gela','gelar','resfria'],
+ resfria:['resfria','gela','frio'],
+ centrifuga:['centrifug'],centrifugar:['centrifug'],
+ vaza:['vaza','vazando','vazamento','pinga','pingando'],
+ vazando:['vazando','vaza','vazamento','pingando'],
+ vazamento:['vazamento','vaza','vazando','pingando'],
+ gira:['gira','girando','roda','rodando'],girar:['gira','girando','roda'],
+ barulho:['barulho','ruido','ronco'],ruido:['ruido','barulho','ronco'],
+ fraco:['fraco','fraca'],fraca:['fraca','fraco'],
+ ventila:['ventila','ventilando','vento','gira'],
+ congela:['congela','congelando','gelo','gela'],
+ agua:['agua'],gas:['gas']};
+const stem=t=>t.length>4&&t.endsWith('oes')?t.slice(0,-3)+'ao':(t.length>3&&t.endsWith('s')?t.slice(0,-1):t);
+const tokens=s=>norm(s).replace(/[^a-z0-9]+/g,' ').split(' ').filter(Boolean).map(stem);
+function casaToken(t,hay,joined){
+ return (SIN[t]||[t]).some(a=>hay.some(h=>(h.startsWith(a)&&h.length-a.length<=4)||(a.length>=4&&h.length>=4&&a.startsWith(h)&&a.length-h.length<=4))||(a.length>=7&&joined.includes(a)));
+}
+function buscarAulas(qRaw){
+ const qt=tokens(qRaw).filter(t=>!STOP.has(t));
+ if(!qt.length)return{ls:[],exato:false};
+ const frase=qt.join(' ');
+ const pontuadas=D.lessons.map(l=>{
+  const c=catDe(l.cat);
+  const tCat=tokens(c.nome+' '+(ALIAS[l.cat]||''));
+  const tDef=tokens(l.defeito),tTit=tokens(l.titulo);
+  const hay=[...tCat,...tDef,...tTit],joined=hay.join('');
+  let casou=0,pontos=0;
+  for(const t of qt){
+   const naCat=casaToken(t,tCat,tCat.join('')),noDef=casaToken(t,tDef,tDef.join('')),noTit=casaToken(t,tTit,tTit.join(''));
+   if(naCat||noDef||noTit){casou++;pontos+=10+(naCat?6:0)+(noDef?5:0)+(noTit?2:0)}
+  }
+  if(tokens(l.defeito).join(' ').includes(frase))pontos+=25;
+  if(tokens(c.nome+' '+l.defeito).join(' ').includes(frase))pontos+=25;
+  return{l,casou,pontos};
+ }).filter(x=>x.casou>0).sort((a,b)=>b.casou-a.casou||b.pontos-a.pontos);
+ const exatas=pontuadas.filter(x=>x.casou===qt.length);
+ if(exatas.length)return{ls:exatas.slice(0,40).map(x=>x.l),exato:true};
+ const parecidas=pontuadas.filter(x=>x.casou>=Math.ceil(qt.length/2));
+ return{ls:parecidas.slice(0,12).map(x=>x.l),exato:false};
+}
+function sugestao(q){$('#busca').value=q;buscarAgora()}
+function buscarAgora(){
+ const valor=$('#busca').value.trim();
+ if(valor.length<2){home();return}
+ const r=buscarAulas(valor);
+ const sug=`<div class="sugestoes">
+  <button onclick="sugestao('micro-ondas não liga')">micro-ondas não liga</button>
+  <button onclick="sugestao('geladeira não gela')">geladeira não gela</button>
+  <button onclick="sugestao('máquina não centrifuga')">máquina não centrifuga</button>
+  <button onclick="sugestao('fogão boca não acende')">fogão boca não acende</button></div>`;
+ if(r.exato){
+  $('#app').innerHTML=`<h2>🔎 ${r.ls.length} aula${r.ls.length>1?'s':''} para “${esc(valor)}”</h2>`+r.ls.map(l=>aulaCard(l,true)).join('');
+ }else if(r.ls.length){
+  $('#app').innerHTML=`<h2>🔎 Não achei exatamente “${esc(valor)}”</h2>
+  <p>Mas olha essas aulas parecidas 👇</p>`+r.ls.map(l=>aulaCard(l,true)).join('')+sug;
+ }else{
+  $('#app').innerHTML=`<h2>🔎 Resultado para “${esc(valor)}”</h2>
+  <div class="vazio">Não achei aula assim ainda 😕<br>Tente aparelho + defeito, por exemplo:</div>`+sug;
+ }
+}
+$('#busca').addEventListener('input',buscarAgora);
+$('#busca').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();buscarAgora()}});
 home();
 </script></body></html>
