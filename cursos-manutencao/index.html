@@ -17,9 +17,11 @@ header h1{margin:0;font-size:32px;line-height:1.1;font-weight:900;text-transform
 header h1 .laranja{color:#fb923c}
 header p{margin:6px 0 14px;color:#d6d3d1;font-size:15px}
 .busca{display:flex;gap:8px}
-.busca input{flex:1;border:2px solid #44403c;border-radius:16px;padding:14px 16px;font-size:16px;outline:none;background:#1c1917;color:#fff}
-.busca input::placeholder{color:#a8a29e}
-.busca input:focus{border-color:#f97316}
+.busca input{flex:1;min-width:0;border:2px solid #78716c;border-radius:16px;padding:14px 16px;font-size:17px;font-weight:600;outline:none;background:#292524!important;color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;caret-color:#fb923c;opacity:1;-webkit-appearance:none;appearance:none}
+.busca input::placeholder{color:#d6d3d1!important;-webkit-text-fill-color:#d6d3d1!important;opacity:1;font-weight:400}
+.busca input:focus{border-color:#f97316;background:#292524!important;color:#ffffff!important;-webkit-text-fill-color:#ffffff!important}
+.busca input:-webkit-autofill,.busca input:-webkit-autofill:focus{-webkit-box-shadow:0 0 0 1000px #292524 inset!important;-webkit-text-fill-color:#ffffff!important;caret-color:#fb923c}
+input,textarea,select{color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;caret-color:#fb923c}
 .busca button{border:0;border-radius:16px;padding:14px 18px;font-size:16px;font-weight:900;text-transform:uppercase;cursor:pointer;background:linear-gradient(135deg,#fb923c,#ea580c);color:#fff;box-shadow:0 4px 16px rgba(234,88,12,.45)}
 .busca button:active{transform:scale(.97)}
 .aparelho{display:block;font-size:12px;font-weight:800;color:#fb923c;margin-bottom:2px;text-transform:uppercase;letter-spacing:.4px}
@@ -69,7 +71,7 @@ h2{font-size:18px;margin:22px 2px 12px;color:#fff;text-transform:uppercase;lette
 <header>
 <h1>🔧 Conserta <span class="laranja">Aí!</span></h1>
 <p>Cursos de manutenção de eletrodomésticos: vídeo-aula + passo a passo simples, direto no celular.</p>
-<div class="busca"><input id="busca" type="search" enterkeyhint="search" placeholder="🔎 Aparelho + defeito. Ex.: micro-ondas não liga"><button onclick="buscarAgora()">Buscar</button></div>
+<div class="busca"><input id="busca" type="text" inputmode="search" autocomplete="off" autocapitalize="none" enterkeyhint="search" placeholder="🔎 Aparelho + defeito. Ex.: micro-ondas não liga"><button onclick="buscarAgora()">Buscar</button></div>
 <div class="acoes">
 <button onclick="mostrarFavs()">⭐ Meus favoritos</button>
 <button onclick="compartilhar()">📤 Compartilhar</button>
