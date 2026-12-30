@@ -38,6 +38,8 @@ header{background:var(--azul);color:#fff;padding:calc(12px + env(safe-area-inset
 .busca input::placeholder{color:var(--suave);opacity:1}
 #limpar{position:absolute;right:4px;top:4px;width:44px;height:44px;border:0;background:none;font-size:22px;color:var(--suave)}
 .dentro .busca{display:none}
+#busca{padding-right:148px;text-overflow:ellipsis}#busca:placeholder-shown{padding-right:104px}.busca #limpar{right:98px}
+.busca #ir{position:absolute;right:5px;top:5px;width:92px;height:42px;border:0;border-radius:9px;background:var(--amarelo);color:#0b1640;font:inherit;font-weight:800;font-size:16px;cursor:pointer}
 /* Abertura */
 .hero{background:var(--azul);color:#fff;overflow:hidden}
 .hero .larg{padding-top:22px}
@@ -91,7 +93,7 @@ h3{font-size:16px;font-weight:700;color:var(--suave);margin:20px 0 10px}
 .peca{border:2px solid var(--linha);border-radius:12px;padding:12px;margin-bottom:10px}.peca b{display:block;font-size:17px;line-height:1.25;margin-bottom:10px}.peca .bt{min-height:48px;font-size:15px;background:var(--ceu);border-color:var(--ceu);padding:6px}
 .lojas summary{display:flex;align-items:center;justify-content:center;min-height:52px;border:2px solid var(--linha);border-radius:12px;font-weight:700;cursor:pointer;margin:16px 0 12px;list-style:none;gap:8px}.lojas summary::-webkit-details-marker{display:none}
 @media(hover:hover){.peca .bt:hover{border-color:var(--azul)}}
-.procura{background:var(--ceu);border-radius:12px;padding:14px;margin:16px 0 20px}.procura label{font-weight:700;font-size:18px}.procura .campo{margin:8px 0 10px}.procura .bt{min-height:52px;padding:6px}.procura .nota{margin:10px 0 0}
+.procura{background:var(--ceu);border-radius:12px;padding:14px;margin:16px 0 20px}.procura label{font-weight:700;font-size:18px}.procura .campo{margin:8px 0 10px}.procura .bt{min-height:52px;padding:6px}.procura .bt{background:var(--azul);border-color:var(--azul);color:#fff;line-height:1.2;text-align:center}.procura .nota{margin:10px 0 0}
 .falta{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--suave);margin:12px 0 0}.falta svg{color:var(--azul)}
 .campo{width:100%;min-height:52px;border:2px solid var(--linha);border-radius:12px;padding:0 14px;font-size:17px;margin:6px 0 14px;background:#fff}
 .cont{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:#fff;color:var(--tinta);border:3px solid var(--amarelo);border-radius:14px;padding:12px;margin-bottom:20px}
@@ -136,7 +138,7 @@ dialog h2{margin:0 0 10px}dialog ol{padding-left:22px;margin:0 0 16px}dialog li{
 </style></head><body>
 <header><div class="larg">
 <div class="marca"><a href="#/" onclick="irPara('#/');return false"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#ffc91f"/><path d="M28 74L54 47" stroke="#0b1b45" stroke-width="16" stroke-linecap="round"/><path d="M79.500 31.700A17.500 17.500 0 1 1 68.300 20.500" fill="none" stroke="#0b1b45" stroke-width="13"/></svg>Conserta Aí!</a><button onclick="abrirCompartilhar()"><svg class="i"><use href="#i-env"/></svg>Compartilhar</button></div>
-<div class="busca"><svg class="i"><use href="#i-lupa"/></svg><input id="busca" type="text" inputmode="search" autocomplete="off" autocapitalize="none" enterkeyhint="search" aria-label="Buscar por aparelho e defeito" placeholder="Ex.: geladeira não gela"><button id="limpar" aria-label="Limpar busca" hidden>✕</button></div>
+<div class="busca"><svg class="i"><use href="#i-lupa"/></svg><input id="busca" type="text" inputmode="search" autocomplete="off" autocapitalize="none" enterkeyhint="search" aria-label="Buscar por aparelho e defeito" placeholder="Ex.: geladeira não gela"><button id="limpar" aria-label="Limpar busca" hidden>✕</button><button id="ir" type="button">Buscar</button></div>
 </div></header>
 <div id="hero"></div>
 <main id="app" class="larg"></main>
@@ -298,7 +300,7 @@ async function enviarCert(id){
 const LOJAS=[['Shopee',q=>'https://shopee.com.br/search?keyword='+encodeURIComponent(q)],['Mercado Livre',q=>'https://lista.mercadolivre.com.br/'+norm(q).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')]];
 // Produto livre: a pessoa escreve o nome completo e a busca da loja sai exatamente com ele
 function produtoHtml(v=''){
- return `<div class="procura"><label for="produto">Buscar produto nas lojas</label><input class="campo" id="produto" maxlength="120" autocomplete="off" enterkeyhint="done" placeholder="Nome completo do produto" value="${esc(v)}" oninput="mudaProduto()" onkeydown="if(event.key==='Enter')this.blur()"><div class="dois">${LOJAS.map(([loja,url],k)=>`<a class="bt" target="_blank" rel="noopener" data-loja="${k}" href="${esc(url(v.trim()))}" onclick="return temProduto()" aria-label="Buscar o produto em ${loja}">${loja}</a>`).join('')}</div><p class="nota" id="produto-aviso" role="status">Exemplo: copo liquidificador Mondial Turbo 2,2 litros</p></div>`;
+ return `<div class="procura"><label for="produto">Buscar produto nas lojas</label><input class="campo" id="produto" maxlength="120" autocomplete="off" enterkeyhint="done" placeholder="Nome completo do produto" value="${esc(v)}" oninput="mudaProduto()" onkeydown="if(event.key==='Enter')this.blur()"><div class="dois">${LOJAS.map(([loja,url],k)=>`<a class="bt" target="_blank" rel="noopener" data-loja="${k}" href="${esc(url(v.trim()))}" onclick="return temProduto()" >Buscar ${k?'no':'na'} ${loja}</a>`).join('')}</div><p class="nota" id="produto-aviso" role="status">Exemplo: copo liquidificador Mondial Turbo 2,2 litros</p></div>`;
 }
 function mudaProduto(){$('#produto-aviso').textContent='Exemplo: copo liquidificador Mondial Turbo 2,2 litros';const v=$('#produto').value.trim();document.querySelectorAll('.procura a').forEach(a=>a.href=LOJAS[a.dataset.loja][1](v))}
 function temProduto(){if(norm($('#produto').value).replace(/[^a-z0-9]/g,''))return true;$('#produto-aviso').textContent='Escreva o nome do produto primeiro.';$('#produto').focus();return false}
@@ -471,12 +473,13 @@ function mostrarBusca(valor){
  const r=buscarAulas(valor),q=esc(valor);
  $('#app').innerHTML=r.exato?`<h1 tabindex="-1">${r.ls.length} aula${r.ls.length>1?'s':''} para “${q}”</h1><div style="height:12px"></div>`+r.ls.map(l=>aulaCard(l,true)).join('')
  :r.ls.length?`<h1 tabindex="-1">Não achei exatamente “${q}”</h1><p class="sub">Estas aulas são parecidas:</p>`+r.ls.map(l=>aulaCard(l,true)).join('')+sug
- :`<h1 tabindex="-1">Nada para “${q}”</h1><p class="sub">Tente o nome do aparelho e o defeito, por exemplo:</p>${sug}`;
+ :`<h1 tabindex="-1">Nenhuma aula para “${q}”</h1><p class="sub">Tente o nome do aparelho e o defeito, por exemplo:</p>${sug}`;
  // Sem aula exata, a pessoa pode estar atrás de um produto: as lojas aparecem antes das aulas parecidas
  if(r.exato)$('#app').insertAdjacentHTML('beforeend',produtoHtml(valor));else $('#app .sub').insertAdjacentHTML('beforebegin',produtoHtml(valor));
 }
 $('#busca').addEventListener('input',buscarAgora);
 $('#busca').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();buscarAgora();e.target.blur()}});
+$('#ir').onclick=()=>{if($('#busca').value.trim().length<2){abrirBusca();return}buscarAgora();$('#busca').blur();scrollTo(0,0)};
 $('#limpar').onclick=()=>{$('#busca').value='';buscarAgora();$('#limpar').hidden=true;$('#busca').focus()};
 // Cada tela tem o seu endereço: o botão voltar do celular funciona e dá para mandar o link de uma aula
 history.scrollRestoration='manual';
