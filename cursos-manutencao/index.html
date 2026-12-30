@@ -91,6 +91,7 @@ h3{font-size:16px;font-weight:700;color:var(--suave);margin:20px 0 10px}
 .peca{border:2px solid var(--linha);border-radius:12px;padding:12px;margin-bottom:10px}.peca b{display:block;font-size:17px;line-height:1.25;margin-bottom:10px}.peca .bt{min-height:48px;font-size:15px;background:var(--ceu);border-color:var(--ceu);padding:6px}
 .lojas summary{display:flex;align-items:center;justify-content:center;min-height:52px;border:2px solid var(--linha);border-radius:12px;font-weight:700;cursor:pointer;margin:16px 0 12px;list-style:none;gap:8px}.lojas summary::-webkit-details-marker{display:none}
 @media(hover:hover){.peca .bt:hover{border-color:var(--azul)}}
+.procura{background:var(--ceu);border-radius:12px;padding:14px;margin:16px 0 20px}.procura label{font-weight:700;font-size:18px}.procura .campo{margin:8px 0 10px}.procura .bt{min-height:52px;padding:6px}.procura .nota{margin:10px 0 0}
 .falta{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--suave);margin:12px 0 0}.falta svg{color:var(--azul)}
 .campo{width:100%;min-height:52px;border:2px solid var(--linha);border-radius:12px;padding:0 14px;font-size:17px;margin:6px 0 14px;background:#fff}
 .cont{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:#fff;color:var(--tinta);border:3px solid var(--amarelo);border-radius:14px;padding:12px;margin-bottom:20px}
@@ -295,9 +296,15 @@ async function enviarCert(id){
 }
 // Peças: abre a busca da loja já preenchida; marca e modelo entram na busca se a pessoa escrever
 const LOJAS=[['Shopee',q=>'https://shopee.com.br/search?keyword='+encodeURIComponent(q)],['Mercado Livre',q=>'https://lista.mercadolivre.com.br/'+norm(q).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')]];
+// Produto livre: a pessoa escreve o nome completo e a busca da loja sai exatamente com ele
+function produtoHtml(v=''){
+ return `<div class="procura"><label for="produto">Buscar produto nas lojas</label><input class="campo" id="produto" maxlength="120" autocomplete="off" enterkeyhint="done" placeholder="Nome completo do produto" value="${esc(v)}" oninput="mudaProduto()" onkeydown="if(event.key==='Enter')this.blur()"><div class="dois">${LOJAS.map(([loja,url],k)=>`<a class="bt" target="_blank" rel="noopener" data-loja="${k}" href="${esc(url(v.trim()))}" onclick="return temProduto()" aria-label="Buscar o produto em ${loja}">${loja}</a>`).join('')}</div><p class="nota" id="produto-aviso" role="status">Exemplo: copo liquidificador Mondial Turbo 2,2 litros</p></div>`;
+}
+function mudaProduto(){$('#produto-aviso').textContent='Exemplo: copo liquidificador Mondial Turbo 2,2 litros';const v=$('#produto').value.trim();document.querySelectorAll('.procura a').forEach(a=>a.href=LOJAS[a.dataset.loja][1](v))}
+function temProduto(){if(norm($('#produto').value).replace(/[^a-z0-9]/g,''))return true;$('#produto-aviso').textContent='Escreva o nome do produto primeiro.';$('#produto').focus();return false}
 function pecasHtml(ps,cat){
  const m=ler('ca-modelos',{})[cat]||'';
- return `<label for="modelo">Marca e modelo do seu aparelho</label><input class="campo" id="modelo" maxlength="50" autocomplete="off" placeholder="Está na etiqueta do aparelho" value="${esc(m)}" oninput="mudaModelo('${cat}',this.value)">
+ return `${produtoHtml()}<h3 style="margin:0 0 10px">Ou escolha a peça</h3><label for="modelo">Marca e modelo do seu aparelho</label><input class="campo" id="modelo" maxlength="50" autocomplete="off" placeholder="Está na etiqueta do aparelho" value="${esc(m)}" oninput="mudaModelo('${cat}',this.value)">
  ${ps.map(([n,q,geral])=>`<div class="peca"><b>${esc(n)}</b><div class="dois">${LOJAS.map(([loja,url],k)=>`<a class="bt" target="_blank" rel="noopener" data-q="${esc(q)}"${geral?' data-geral':''} data-l="${k}" href="${esc(url(geral?q:(q+' '+m).trim()))}" aria-label="${esc(n)}: buscar em ${loja}">${loja}</a>`).join('')}</div></div>`).join('')}
  <p class="nota">Os botões abrem a busca da loja. Antes de pagar, confira modelo, voltagem e a nota do vendedor.</p>`;
 }
@@ -460,11 +467,13 @@ function buscarAgora(){
 }
 function mostrarBusca(valor){
  const sug=`<div class="chips">${['Micro-ondas não liga','Geladeira não gela','Máquina não centrifuga','Fogão boca não acende','Chuveiro não esquenta'].map(s=>`<button class="chip" onclick="sugestao('${s}')">${s}</button>`).join('')}</div>`;
- if(!valor){$('#app').innerHTML=`<h1 tabindex="-1">Buscar</h1><p class="sub">Escreva o aparelho e o defeito. Ou toque num exemplo:</p>${sug}`;return}
+ if(!valor){$('#app').innerHTML=`<h1 tabindex="-1">Buscar</h1><p class="sub">Escreva o aparelho e o defeito. Ou toque num exemplo:</p>${sug}${produtoHtml()}`;return}
  const r=buscarAulas(valor),q=esc(valor);
  $('#app').innerHTML=r.exato?`<h1 tabindex="-1">${r.ls.length} aula${r.ls.length>1?'s':''} para “${q}”</h1><div style="height:12px"></div>`+r.ls.map(l=>aulaCard(l,true)).join('')
  :r.ls.length?`<h1 tabindex="-1">Não achei exatamente “${q}”</h1><p class="sub">Estas aulas são parecidas:</p>`+r.ls.map(l=>aulaCard(l,true)).join('')+sug
  :`<h1 tabindex="-1">Nada para “${q}”</h1><p class="sub">Tente o nome do aparelho e o defeito, por exemplo:</p>${sug}`;
+ // Sem aula exata, a pessoa pode estar atrás de um produto: as lojas aparecem antes das aulas parecidas
+ if(r.exato)$('#app').insertAdjacentHTML('beforeend',produtoHtml(valor));else $('#app .sub').insertAdjacentHTML('beforebegin',produtoHtml(valor));
 }
 $('#busca').addEventListener('input',buscarAgora);
 $('#busca').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();buscarAgora();e.target.blur()}});
