@@ -67,8 +67,9 @@ h3{font-size:16px;font-weight:700;color:var(--suave);margin:20px 0 10px}
 .chip[aria-pressed=true]{background:var(--azul);border-color:var(--azul);color:#fff}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 @media(max-width:339px){.grid{grid-template-columns:1fr 1fr}}
-@media(min-width:600px){.grid{grid-template-columns:repeat(4,1fr);gap:12px}}
-@media(min-width:900px){.inicio .grid{grid-template-columns:repeat(6,1fr)}}
+@media(min-width:340px) and (max-width:599px){.cat:last-child:nth-child(3n+1){grid-column:1/-1;flex-direction:row;align-items:center}.cat:last-child:nth-child(3n+1) svg{width:33%;padding:6px 10px}.cat:last-child:nth-child(3n+1) b{font-size:17px}.cat:last-child:nth-child(3n+1) .barra{display:none}}
+@media(min-width:600px){.grid{grid-template-columns:repeat(5,1fr);gap:12px}}
+@media(min-width:900px){.inicio .grid{grid-template-columns:repeat(7,1fr)}}
 .cat{display:flex;flex-direction:column;text-align:left;background:var(--ceu);border:0;border-radius:12px;padding:0;overflow:hidden;min-width:0}
 .cat svg{width:100%;aspect-ratio:120/96;display:block;padding:10px 10px 2px}
 .cat span{display:block;padding:6px 10px 11px;font-size:14px;color:var(--suave)}
@@ -79,12 +80,16 @@ h3{font-size:16px;font-weight:700;color:var(--suave);margin:20px 0 10px}
 .cat .barra{height:6px;border-radius:0;margin-top:auto}
 .trilho{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -16px;padding:0 16px 8px;scroll-padding:16px;scrollbar-width:none}.trilho::-webkit-scrollbar{display:none}
 .vid{flex:0 0 min(70vw,250px);scroll-snap-align:start;text-align:left;border:0;background:none;padding:0}
-.vid .foto{display:block;width:100%}.vid b{display:block;font-size:17px;line-height:1.22;font-weight:750;margin-top:9px}.vid small{font-size:14px;color:var(--suave)}
-.play{position:absolute;left:10px;bottom:10px;width:42px;height:42px;border-radius:50%;background:var(--amarelo);display:grid;place-items:center}.play svg{width:18px;height:18px;margin-left:3px}
+.vid .capa{position:relative;display:block;background:var(--amarelo);border-radius:14px;overflow:hidden}.vid .capa>svg{display:block;width:100%;aspect-ratio:16/10;padding:14px 14px 10px}.vid .play{background:var(--azul)}.vid b{display:block;font-size:17px;line-height:1.22;font-weight:750;margin-top:9px}.vid small{font-size:14px;color:var(--suave)}
+.play{position:absolute;left:10px;bottom:10px;width:42px;height:42px;border-radius:50%;background:var(--amarelo);display:grid;place-items:center}.play{color:#fff}.play svg{width:18px;height:18px;margin-left:3px}
 .como{list-style:none;margin:0;padding:0;counter-reset:n;display:grid;gap:16px}.como li{counter-increment:n;display:grid;grid-template-columns:44px 1fr;column-gap:14px;color:var(--suave)}
 .como li:before{content:counter(n);grid-row:1/3;width:44px;height:44px;border-radius:10px;background:var(--amarelo);color:var(--tinta);font-weight:850;font-size:22px;display:grid;place-items:center}.como b{color:var(--tinta);font-size:18px;line-height:1.25}
 @media(min-width:820px){.como{grid-template-columns:repeat(3,1fr)}}
 .faixa{background:var(--amarelo);border-radius:16px;padding:22px 18px 18px;margin-top:28px}.faixa h2{margin:0 0 6px;font-size:25px}.faixa p{margin:0 0 16px;max-width:36em}.faixa .bt{border-color:var(--tinta)}.faixa .bt.forte{background:var(--tinta);border-color:var(--tinta)}.faixa .cta .bt:not(.forte){background:none}
+.diploma{background:var(--tinta);color:#fff;border-radius:16px;padding:22px 18px;margin-top:34px;display:grid;gap:18px}.diploma h2{margin:0 0 8px;font-size:26px}.diploma p{margin:0;color:#d5dff9;max-width:36em}.diploma canvas,#cert{display:block;width:100%;height:auto;border-radius:8px}
+@media(min-width:820px){.diploma{grid-template-columns:1fr 1.15fr;align-items:center;padding:34px;gap:34px}}
+.falta{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--suave);margin:12px 0 0}.falta svg{color:var(--azul)}
+.campo{width:100%;min-height:52px;border:2px solid var(--linha);border-radius:12px;padding:0 14px;font-size:17px;margin:6px 0 14px;background:#fff}
 .cont{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:#fff;color:var(--tinta);border:3px solid var(--amarelo);border-radius:14px;padding:12px;margin-bottom:20px}
 .hero .cont{margin:16px 0 0;max-width:620px}
 .cont img{width:112px;aspect-ratio:16/10;object-fit:cover;border-radius:8px;flex:none;background:var(--ceu)}
@@ -146,8 +151,9 @@ dialog h2{margin:0 0 10px}dialog ol{padding-left:22px;margin:0 0 16px}dialog li{
 <symbol id="i-estr" viewBox="0 0 24 24"><path d="M12 3l2.8 5.7 6.2.9-4.500 4.400 1.100 6.200L12 17.300 6.400 20.200l1.100-6.200L3 9.600l6.200-.9z"/></symbol>
 <symbol id="i-env" viewBox="0 0 24 24"><path d="M12 15V3M8 7l4-4 4 4M5 12v8h14v-8"/></symbol>
 <symbol id="i-som" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM17 9a4 4 0 010 6"/></symbol>
+<symbol id="i-cert" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.500 14L7 22l5-3 5 3-1.500-8"/></symbol>
 <symbol id="i-pdf" viewBox="0 0 24 24"><path d="M12 3v12M8 11l4 4 4-4M4 20h16"/></symbol>
-<symbol id="i-play" viewBox="0 0 18 18"><path d="M3 1l13 8-13 8z" fill="#0b1b45"/></symbol>
+<symbol id="i-play" viewBox="0 0 18 18"><path d="M3 1l13 8-13 8z" fill="currentColor"/></symbol>
 <symbol id="a-lavar" viewBox="0 0 120 96"><rect x="30" y="8" width="60" height="80" rx="7" fill="#ffffff"/><rect x="30" y="8" width="60" height="17" rx="7" fill="#0b1b45"/><rect x="30" y="18" width="60" height="7" rx="0" fill="#0b1b45"/><circle cx="41" cy="16.5" r="4" fill="#ffc91f"/><rect x="66" y="14" width="17" height="5" rx="2.5" fill="#b9ccff"/><circle cx="60" cy="55" r="23" fill="#b9ccff"/><circle cx="60" cy="55" r="17" fill="#0b1b45"/><path d="M44 57q8-6 16 0t16 0a16 16 0 0 1-32 0z" fill="#2b5bee"/><rect x="36" y="88" width="10" height="4" rx="1" fill="#0b1b45"/><rect x="74" y="88" width="10" height="4" rx="1" fill="#0b1b45"/></symbol>
 <symbol id="a-tanquinho" viewBox="0 0 120 96"><path d="M32 26h56l-5 62H37z" fill="#ffffff"/><rect x="27" y="16" width="66" height="12" rx="5" fill="#2b5bee"/><rect x="38" y="10" width="36" height="7" rx="3.5" fill="#0b1b45"/><circle cx="60" cy="52" r="13" fill="#b9ccff"/><circle cx="60" cy="52" r="9" fill="#0b1b45"/><path d="M60 52l5-5" fill="none" stroke="#ffc91f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="40" y="88" width="9" height="4" rx="1" fill="#0b1b45"/><rect x="71" y="88" width="9" height="4" rx="1" fill="#0b1b45"/><rect x="44" y="74" width="32" height="4" rx="2" fill="#b9ccff"/></symbol>
 <symbol id="a-ferro" viewBox="0 0 120 96"><path d="M14 74c4-22 20-34 44-34h34l10 34z" fill="#2b5bee"/><path d="M10 74h95v7a4 4 0 0 1-4 4H14q-6 0-4-11z" fill="#0b1b45"/><path d="M42 40c4-16 14-20 28-20h16q8 0 9 9l2 14" fill="none" stroke="#0b1b45" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="66" cy="57" r="8" fill="#ffffff"/><path d="M66 57l3-4" fill="none" stroke="#0b1b45" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="36" cy="62" r="3" fill="#ffc91f"/><path d="M97 38q14-6 12-22" fill="none" stroke="#8397c9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -214,7 +220,7 @@ async function baixarPDF(id,btn){
 let tt;function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),2600)}
 function salvar(){gravar('ca-favs',[...favs]);gravar('ca-feitas',[...feitas])}
 function aulaCard(l,mostrarCat){
- return `<button class="aula" onclick="irPara('#/aula/${l.vid}')"><span class="foto"><img loading="lazy" src="https://i.ytimg.com/vi/${l.vid}/mqdefault.jpg" alt="">${feitas.has(l.vid)?'<i>✓ Feita</i>':''}</span>
+ return `<button class="aula" onclick="irPara('#/aula/${l.vid}')"><span class="foto"><img loading="lazy" src="https://i.ytimg.com/vi/${l.vid}/mq2.jpg" alt="">${feitas.has(l.vid)?'<i>✓ Feita</i>':''}</span>
  <span>${mostrarCat?`<small class="ap">${esc(catDe(l.cat).nome)}</small>`:''}<b>${esc(l.defeito)}</b><small>${esc(l.titulo)}</small>${selo(l)}</span></button>`;
 }
 // Qual aula mostrar em "Continue": a última aberta ou, se já foi feita, a próxima do mesmo aparelho
@@ -222,7 +228,7 @@ function proximaDe(l){const ls=aulasDe(l.cat),i=ls.indexOf(l);return [...ls.slic
 function continuar(){
  const u=aulaDe(ler('ca-ultima',''));if(!u)return'';
  const l=feitas.has(u.vid)?proximaDe(u):u;if(!l)return'';
- return `<button class="cont" onclick="irPara('#/aula/${l.vid}')"><img src="https://i.ytimg.com/vi/${l.vid}/mqdefault.jpg" alt=""><span><small>${l===u?'Continue de onde parou':'Sua próxima aula'}</small><b>${esc(catDe(l.cat).nome)}: ${esc(l.defeito)}</b></span></button>`;
+ return `<button class="cont" onclick="irPara('#/aula/${l.vid}')"><img src="https://i.ytimg.com/vi/${l.vid}/mq2.jpg" alt=""><span><small>${l===u?'Continue de onde parou':'Sua próxima aula'}</small><b>${esc(catDe(l.cat).nome)}: ${esc(l.defeito)}</b></span></button>`;
 }
 function catCard(id){
  const c=catDe(id),ls=aulasDe(id),n=conta(ls);
@@ -235,25 +241,60 @@ function abertura(){
  const c=continuar();
  if(c)return `<section class="hero volta"><div class="larg"><h1 tabindex="-1">O que vamos consertar hoje?</h1>${c}</div></section>`;
  return `<section class="hero"><div class="larg"><div><h1 tabindex="-1">Quebrou em casa?<br>Aprenda a consertar.</h1>
- <p>${D.lessons.length} aulas em vídeo, com o passo a passo escrito em português simples. De graça e sem cadastro.</p>
+ <p>${D.lessons.length} aulas em vídeo, com passo a passo em português simples. De graça, sem cadastro e com certificado.</p>
  <div class="cta"><button class="bt forte" onclick="$('#aparelhos').scrollIntoView()">Escolher aparelho</button><button class="bt claro" onclick="$('#faceis').scrollIntoView()">Ver aulas fáceis</button></div></div>
  <div class="cena">${MAQUINA}${[['u15WNypJ0jQ','Não liga'],['5wGgHSiSbvQ','Não centrifuga'],['LlSxf2fC14I','Vazando']].map(([v,n],k)=>`<button class="ponto p${k+1}" aria-label="Máquina de lavar: ${n}. Abrir aula" onclick="irPara('#/aula/${v}')">${n}</button>`).join('')}</div></div></section>`;
 }
 function home(){
  $('#hero').innerHTML=abertura();
- $('#app').innerHTML=`<h2 id="faceis" style="margin-top:8px">Comece por uma aula fácil</h2><div class="trilho">${FACEIS.map(aulaDe).filter(Boolean).map(l=>`<button class="vid" onclick="irPara('#/aula/${l.vid}')"><span class="foto"><img loading="lazy" src="https://i.ytimg.com/vi/${l.vid}/mqdefault.jpg" alt=""><span class="play"><svg aria-hidden="true"><use href="#i-play"/></svg></span></span><b>${esc(l.titulo)}</b><small>${esc(catDe(l.cat).nome)}</small></button>`).join('')}</div>
+ $('#app').innerHTML=`<h2 id="faceis" style="margin-top:8px">Comece por uma aula fácil</h2><div class="trilho">${FACEIS.map(aulaDe).filter(Boolean).map(l=>`<button class="vid" onclick="irPara('#/aula/${l.vid}')"><span class="capa">${desenho(l.cat)}<span class="play"><svg aria-hidden="true"><use href="#i-play"/></svg></span></span><b>${esc(l.titulo)}</b><small>${esc(catDe(l.cat).nome)}</small></button>`).join('')}</div>
  <h2 id="aparelhos">Qual aparelho quebrou?</h2>`+GRUPOS.map(([g,ids])=>`<h3>${g}</h3><div class="grid">${ids.map(catCard).join('')}</div>`).join('')+
  `<h2>Ou comece pelo defeito</h2><div class="chips">${SINTOMAS.map(s=>`<button class="chip" onclick="sugestao('${s}')">${s}</button>`).join('')}</div>
  <h2>Como funciona</h2><ol class="como"><li><b>Escolha o aparelho e o defeito</b><span>Cada aula mostra se dá para fazer em casa ou se é só para técnico.</span></li><li><b>Veja o vídeo e separe as ferramentas</b><span>Os vídeos são de técnicos e canais do YouTube.</span></li><li><b>Siga o passo a passo</b><span>Marque cada passo que terminar ou ouça em voz alta.</span></li></ol>
  <div class="seg" style="margin-top:28px"><p><b>Conserto tem risco.</b> Tire da tomada antes de mexer. Na dúvida, chame um técnico.</p></div>
+ <section class="diploma"><div><h2>Terminou um aparelho? Leve o certificado.</h2><p>Conclua todas as aulas de um aparelho, escreva seu nome e guarde ou mande a imagem para quem quiser.</p></div><canvas id="exemplo" width="1200" height="850" role="img" aria-label="Exemplo do certificado de conclusão, com o nome da pessoa e o aparelho estudado"></canvas></section>
  <section class="faixa"><h2>Deixe o curso no seu celular</h2><p>Quando algo quebrar, a aula já está à mão. E mande para quem também precisa.</p><div class="cta">${instalado()?'':'<button class="bt forte" onclick="instalar()">Instalar no celular</button>'}<button class="bt" onclick="abrirCompartilhar()">Mostrar a um amigo</button></div></section>`;
+ desenharCert($('#exemplo'),'Seu nome aqui','lavar',false);
+}
+// Certificado: desenhado no próprio celular, o nome não sai do aparelho
+const completo=id=>aulasDe(id).every(l=>feitas.has(l.vid));
+const btCert=id=>`<button class="bt forte" style="margin-top:12px" onclick="abrirCert('${id}')">${ic('cert')}Pegar meu certificado</button>`;
+async function desenharCert(cv,nome,id,data=true){
+ const S=new XMLSerializer(),g=$('#a-'+id),svg=`<svg xmlns="http://www.w3.org/2000/svg" width="720" height="576" viewBox="0 0 120 96">${[...g.childNodes].map(n=>S.serializeToString(n)).join('')}</svg>`;
+ const im=new Image();im.src='data:image/svg+xml,'+encodeURIComponent(svg);
+ try{await Promise.all([im.decode(),document.fonts.load('800 40px Archivo'),document.fonts.load('500 30px Archivo')])}catch(e){}
+ const x=cv.getContext('2d'),F='Archivo,system-ui,sans-serif',c=catDe(id),L=470,W=660;
+ const t=(txt,y,peso,tam,cor)=>{x.fillStyle=cor;do{x.font=`${peso} ${tam}px ${F}`;tam-=2}while(x.measureText(txt).width>W&&tam>18);x.fillText(txt,L,y)};
+ x.fillStyle='#fff';x.fillRect(0,0,1200,850);x.fillStyle='#1440d8';x.fillRect(0,0,410,850);x.fillStyle='#ffc91f';x.fillRect(0,0,410,18);
+ x.beginPath();x.arc(205,400,172,0,7);x.fill();x.drawImage(im,45,272,320,256);
+ x.textAlign='center';x.fillStyle='#fff';x.font=`800 40px ${F}`;x.fillText('Conserta Aí!',205,750);x.textAlign='left';
+ t('Certificado de conclusão',150,800,54,'#1440d8');
+ t('Este certificado é de',262,500,30,'#4c5a80');t(nome,346,800,72,'#0b1b45');
+ x.fillStyle='#ffc91f';x.fillRect(L,378,120,8);
+ t(`que concluiu as ${aulasDe(id).length} aulas em vídeo do curso`,460,500,30,'#4c5a80');t('Conserto de '+c.nome,520,800,46,'#0b1b45');
+ if(data)t(new Date().toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'}),600,500,30,'#0b1b45');
+ t('Curso livre e gratuito, de conhecimentos básicos.',742,500,24,'#4c5a80');t('Não habilita para trabalhar como técnico.',776,500,24,'#4c5a80');
+}
+function abrirCert(id){
+ if(!completo(id))return;
+ caixa(`<h2 id="caixat">Seu certificado</h2><label for="nome">Seu nome</label><input class="campo" id="nome" maxlength="40" autocomplete="name"><canvas id="cert" width="1200" height="850" role="img" aria-label="Seu certificado"></canvas><button class="bt forte" onclick="enviarCert('${id}')">Guardar ou enviar</button>`);
+ const n=$('#nome'),pinta=()=>desenharCert($('#cert'),n.value.trim()||'Seu nome aqui',id);n.value=ler('ca-nome','');n.oninput=()=>{gravar('ca-nome',n.value.trim());pinta()};pinta();
+}
+async function enviarCert(id){
+ const n=$('#nome');if(!n.value.trim()){n.focus();n.placeholder='Escreva seu nome aqui';return}
+ const cv=$('#cert');await desenharCert(cv,n.value.trim(),id);
+ cv.toBlob(async b=>{
+  const f=new File([b],'certificado-'+PDFSLUG[id]+'.png',{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}}
+  const a=document.createElement('a'),u=URL.createObjectURL(b);a.href=u;a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
+ },'image/png');
 }
 function abrirCat(id){
  const c=catDe(id),ls=aulasDe(id),n=conta(ls);
  const F={todas:['Todas',()=>true],casa:['Em casa',l=>l.nivel!=='tecnico'],tecnico:['Só técnico',l=>l.nivel==='tecnico']};
  const ativos=Object.keys(F).filter(k=>ls.some(F[k][1]));const f=ativos.includes(filtro[id])?filtro[id]:'todas';
  $('#app').innerHTML=`<button class="voltar" onclick="voltar('#/')">← Aparelhos</button>
- <div class="topo"><div><h1 tabindex="-1">${esc(c.nome)}</h1><p class="sub">Qual é o defeito? ${n?`Você fez ${n} de ${ls.length} aulas.`:`São ${ls.length} aulas.`}</p></div>${desenho(id)}</div>${n?barra(n,ls.length):''}
+ <div class="topo"><div><h1 tabindex="-1">${esc(c.nome)}</h1><p class="sub">Qual é o defeito? ${n?`Você fez ${n} de ${ls.length} aulas.`:`São ${ls.length} aulas.`}</p></div>${desenho(id)}</div>${n?barra(n,ls.length):''}${completo(id)?btCert(id):`<p class="falta">${ic('cert')}<span>${ls.length-n===1?'Falta 1 aula':`Faltam ${ls.length-n} aulas`} para o seu certificado.</span></p>`}
  ${ativos.length>2?`<div class="chips" style="margin-top:16px" role="group" aria-label="Filtrar aulas">${ativos.map(k=>`<button class="chip" aria-pressed="${k===f}" onclick="filtro['${id}']='${k}';abrirCat('${id}')">${F[k][0]} (${ls.filter(F[k][1]).length})</button>`).join('')}</div>`:''}
  <div style="margin-top:16px">${ls.filter(F[f][1]).map(l=>aulaCard(l)).join('')}</div>
  <button class="bt" style="margin-top:16px" onclick="baixarPDF('${id}',this)">${ic('pdf')}Baixar apostila em PDF</button>`;
@@ -286,7 +327,7 @@ function marcarPasso(v,k,b){
 function fimAula(v){
  const l=aulaDe(v),p=proximaDe(l),f=feitas.has(v);
  $('#fim').innerHTML=`<button class="bt ${f?'ok':'forte'}" onclick="toggleFeita('${v}')">${f?'✓ Aula concluída':'Concluir aula'}</button>`+
- (f?(p?`<button class="bt forte" style="margin-top:10px" onclick="irPara('#/aula/${p.vid}')">Próxima aula: ${esc(p.defeito)}</button>`:`<p class="vazio" style="padding:14px 0 0">Você terminou todas as aulas de ${esc(catDe(l.cat).nome)}!</p>`):'');
+ (f?(p?`<button class="bt forte" style="margin-top:10px" onclick="irPara('#/aula/${p.vid}')">Próxima aula: ${esc(p.defeito)}</button>`:`<p class="vazio" style="padding:14px 0 0">Você terminou todas as aulas de ${esc(catDe(l.cat).nome)}!</p>${btCert(l.cat)}`):'');
 }
 function toggleFav(v){favs.has(v)?favs.delete(v):favs.add(v);salvar();const b=$('#bfav');b.setAttribute('aria-pressed',favs.has(v));b.lastChild.textContent=favs.has(v)?'Salva':'Salvar';toast(favs.has(v)?'Salva nos favoritos':'Tirada dos favoritos')}
 function toggleFeita(v){feitas.has(v)?feitas.delete(v):feitas.add(v);salvar();fimAula(v);$('#fim button').focus({preventScroll:true});toast(feitas.has(v)?'Aula concluída!':'Aula desmarcada')}
@@ -316,7 +357,7 @@ function meuCurso(){
  const n=conta(D.lessons),t=D.lessons.length;
  const cs=D.cats.map(c=>({c,ls:aulasDe(c.id)})).map(x=>({...x,n:conta(x.ls)})).filter(x=>x.n);
  $('#app').innerHTML=`<h1 tabindex="-1">Meu curso</h1><p class="sub">${n?`Você concluiu ${n} de ${t} aulas.`:'Conclua uma aula e seu progresso aparece aqui.'}</p>${barra(n,t)}<div style="height:20px"></div>`+continuar()+
- (cs.length?`<h2>Aparelhos que você está aprendendo</h2><div class="grid">${cs.map(x=>catCard(x.c.id)).join('')}</div><h2>Aulas concluídas</h2>${D.lessons.filter(l=>feitas.has(l.vid)).map(l=>aulaCard(l,true)).join('')}`:'<button class="bt forte" onclick="irPara(\'#/\')">Escolher um aparelho</button>')+
+ (cs.length?`${cs.filter(x=>completo(x.c.id)).map(x=>`<div style="margin-bottom:14px"><b>${esc(x.c.nome)} completo</b>${btCert(x.c.id)}</div>`).join('')}<h2>Aparelhos que você está aprendendo</h2><div class="grid">${cs.map(x=>catCard(x.c.id)).join('')}</div><h2>Aulas concluídas</h2>${D.lessons.filter(l=>feitas.has(l.vid)).map(l=>aulaCard(l,true)).join('')}`:'<button class="bt forte" onclick="irPara(\'#/\')">Escolher um aparelho</button>')+
  '<p class="nota">Seu progresso fica guardado só neste celular.</p>';
 }
 function caixa(h){const d=$('#caixa');d.innerHTML=h+'<button class="bt" onclick="this.parentNode.close()">Fechar</button>';d.showModal()}
