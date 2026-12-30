@@ -101,21 +101,22 @@ background:linear-gradient(160deg,color-mix(in srgb,var(--c) 26%,transparent),rg
 #tpLista .danger{border-radius:10px;padding:8px 10px;font-size:13px}
 #tpLista li.novo{animation:tpNovo 1.2s ease}
 @keyframes tpNovo{0%{transform:scale(.97);box-shadow:0 0 0 3px var(--c)}100%{transform:none;box-shadow:none}}
-/* Tela inicial: só 3 cartões (Gastos, Transporte, Investimentos) e sem a aba Gastos no topo */
+/* Tela inicial: só 2 cartões (Gastos e Transporte) e sem a aba Gastos no topo */
 .tabs button[data-tab="gastos"]{display:none!important}
 /* Sem limites: some a aba Limite e o painel dela */
 .tabs button[data-tab="limite"],#p-limite{display:none!important}
-/* Menu enxuto: só Lista, Histórico, Transporte e Investir, numa linha */
+/* Menu enxuto: só Lista, Histórico e Transporte, preenchendo a largura toda */
 .tabs button[data-tab="receitas"],.tabs button[data-tab="bebidas"]{display:none!important}
-main .tabs{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+main .tabs{grid-template-columns:repeat(3,minmax(0,1fr))!important;width:100%}
 /* Botão de voz sem o número de segundos */
 #cronoSeg{display:none!important}
 .tp-at-gastos em{font-style:normal;font-size:11px;font-weight:700;color:#9cc2a9;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 /* Gastos: sem Limpeza e Higiene pessoal (5º e 6º cartões) */
 #cats .cat:nth-child(5),#cats .cat:nth-child(6),#gcat option[value="Limpeza"],#gcat option[value="Higiene pessoal"]{display:none!important}
-.tp-atalhos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible}
+.tp-atalhos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible;width:100%}
+.tp-atalhos .tp-at span{font-size:12px}
+.tp-atalhos .tp-at b{font-size:17px}
 .tp-atalhos .tp-at{width:auto;min-width:0;flex:none}
 .tp-atalhos .tp-at-gastos{order:1}
 .tp-atalhos .tp-at-transp{order:2}
-.tp-atalhos .iv-at{order:3}
 @media (max-width:360px){.tp-donut{grid-template-columns:110px 1fr}.tp-donut-svg{width:110px;height:110px}.tp-at{padding:10px 8px}}
