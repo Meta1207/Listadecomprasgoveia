@@ -1,9 +1,9 @@
 /* Service worker: deixa o app abrir sem internet e atualiza sozinho quando há versão nova */
-const VERSAO = 'lc-app-v48';
+const VERSAO = 'lc-app-v50';
 const BASE = new URL('./', self.location).pathname;
 const ARQUIVOS = [
-  'index.html', 'style.css', 'extra.css', 'tema.css', 'pwa.css', 'transporte.css', 'investimentos.css', 'receitas.css', 'bebidas.css', 'paletas.css',
-  'voz.js', 'app.js', 'fotos.js', 'transporte.js', 'investimentos.js', 'receitas.js', 'bebidas.js', 'pwa.js', 'contador.js', 'compartilhar.js', 'backup.js', 'qr.js', 'paletas.js',
+  'index.html', 'style.css', 'extra.css', 'tema.css', 'pwa.css', 'transporte.css', 'receitas.css', 'bebidas.css', 'paletas.css',
+  'voz.js', 'app.js', 'fotos.js', 'transporte.js', 'receitas.js', 'bebidas.js', 'pwa.js', 'contador.js', 'compartilhar.js', 'backup.js', 'qr.js', 'paletas.js',
   'manifest.webmanifest',
   'icons/icon-preta.svg',
   'manifest-preta.webmanifest',
