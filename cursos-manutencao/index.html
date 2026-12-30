@@ -131,7 +131,7 @@ nav button{display:flex;flex-direction:column;align-items:center;gap:3px;border:
 nav [aria-current]{color:var(--azul);box-shadow:inset 0 3px var(--azul)}
 dialog{border:0;border-radius:18px;background:#fff;color:var(--tinta);padding:20px;width:min(420px,calc(100vw - 32px))}dialog::backdrop{background:rgba(11,27,69,.7)}
 dialog h2{margin:0 0 10px}dialog ol{padding-left:22px;margin:0 0 16px}dialog li{margin:8px 0}dialog .bt{margin-top:10px}
-.qr{text-align:center}.qr svg{width:200px;height:200px;background:#fff;padding:8px}
+.qr{text-align:center}.qr svg{width:168px;height:168px;background:#fff;padding:8px}
 #toast{position:fixed;left:16px;right:16px;margin:auto;width:fit-content;bottom:calc(92px + env(safe-area-inset-bottom));background:var(--tinta);color:#fff;padding:11px 18px;border-radius:10px;font-weight:700;opacity:0;visibility:hidden;transition:.2s;z-index:9}
 #toast.on{opacity:1;visibility:visible}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
@@ -393,14 +393,22 @@ async function enviar(dados,msg){
  if(navigator.share){try{await navigator.share(dados)}catch(e){}return}
  try{await navigator.clipboard.writeText(dados.text+' '+dados.url);toast(msg)}catch(e){caixa(`<h2 id="caixat">Copie o link</h2><p style="overflow-wrap:anywhere">${esc(dados.url)}</p>`)}
 }
-function abrirCompartilhar(){caixa(`<div class="qr"><h2 id="caixat">Mostre para um amigo</h2>${QR}<p>Ele aponta a câmera para o código e o aplicativo abre.</p></div><button class="bt forte" onclick="compartilhar()">Enviar o link</button>`)}
+function abrirCompartilhar(){caixa(`<h2 id="caixat">Compartilhar o app</h2><p style="margin:0 0 4px">O link é o mesmo para os dois. A mensagem já explica como instalar no celular da pessoa.</p><button class="bt forte" onclick="enviarPara('android')">Enviar para Android</button><button class="bt forte" onclick="enviarPara('iphone')">Enviar para iPhone</button><button class="bt" onclick="compartilhar()">Enviar só o link</button><div class="qr" style="margin-top:18px"><p style="margin:0">Ou aponte a câmera do outro celular:</p>${QR}</div>`)}
+function enviarPara(k){
+ const passos=k==='iphone'?'Para instalar no iPhone: abra o link no Safari, toque em Compartilhar e em “Adicionar à Tela de Início”.':'Para instalar no Android: abra o link no Chrome, toque nos três pontinhos e em “Instalar app” ou “Adicionar à tela inicial”.';
+ return enviar({title:'Conserta Aí!',text:`Aprenda a consertar eletrodomésticos com vídeo-aulas grátis no celular.\n\n${passos}\n\n`,url:APPURL},'Mensagem copiada! Agora é só colar.');
+}
 function compartilhar(){return enviar({title:'Conserta Aí!',text:'Aprenda a consertar eletrodomésticos com vídeo-aulas grátis no celular:',url:APPURL},'Link copiado!')}
 function compartilharAula(v){const l=aulaDe(v);return enviar({title:l.titulo,text:`${catDe(l.cat).nome}, ${l.defeito}: aula de conserto no Conserta Aí!`,url:APPURL+'#/aula/'+v},'Link da aula copiado!')}
 const instalado=()=>matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;
 async function instalar(){
  if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;return}
- const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
- caixa(`<h2 id="caixat">Instalar no celular</h2><ol>${(ios?['Abra esta página no Safari.','Toque em Compartilhar (quadrado com a seta para cima).','Escolha “Adicionar à Tela de Início”.','Toque em Adicionar.']:['Abra esta página no Chrome.','Toque nos três pontinhos, no alto da tela.','Escolha “Instalar app” ou “Adicionar à tela inicial”.','Confirme. O ícone aparece junto dos outros apps.']).map(x=>`<li>${x}</li>`).join('')}</ol>`);
+ guiaInstalar(/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iphone':'android');
+}
+const GUIA={android:['Abra esta página no Chrome.','Toque nos três pontinhos, no alto da tela.','Escolha “Instalar app” ou “Adicionar à tela inicial”.','Confirme. O ícone aparece junto dos outros apps.'],iphone:['Abra esta página no Safari.','Toque em Compartilhar (quadrado com a seta para cima). Se não aparecer, toque antes nos três pontinhos.','Escolha “Adicionar à Tela de Início”.','Toque em Adicionar.']};
+function guiaInstalar(k){
+ const d=$('#caixa');if(d.open)d.close();
+ caixa(`<h2 id="caixat">Instalar no celular</h2><div class="dois" style="margin-bottom:14px">${[['android','Android'],['iphone','iPhone']].map(([a,n])=>`<button class="bt${a===k?' forte':''}" aria-pressed="${a===k}" onclick="guiaInstalar('${a}')">${n}</button>`).join('')}</div><ol>${GUIA[k].map(x=>`<li>${x}</li>`).join('')}</ol>`);
 }
 // Busca do jeito que a pessoa digita: sem acento, sem hífen, palavra por palavra
 const STOP=new Set(['de','da','do','das','dos','o','a','os','as','e','meu','minha','ta','esta','com','para','pra','que','um','uma','no','na','conserto','consertar','curso','aula','aulas','como','fazer','arrumar']);
