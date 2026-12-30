@@ -218,26 +218,12 @@ function render() {
 
   renderAtalhos();
 }
-/* Quanto foi aplicado em investimentos no mês (compras de ações/FIIs e aplicações em renda fixa) */
-const IKEY = 'investimentos-v1';
-function investidoNoMes(m) {
-  const db = ler(IKEY, {}), ativos = db && Array.isArray(db.ativos) ? db.ativos : [];
-  let s = 0;
-  ativos.forEach(a => {
-    if (!a) return;
-    if (a.diario && Array.isArray(a.lotes)) { a.lotes.forEach(l => { if (l && l.data && String(l.data).slice(0, 7) === m) s += +l.v || 0; }); return; }
-    if (!a.data || String(a.data).slice(0, 7) !== m) return;
-    s += a.aplicado != null ? (+a.aplicado || 0) : (+a.qtd || 0) * (+a.pm || 0);
-  });
-  return r2(s);
-}
 function renderAtalhos() {
   const m = mesAtual();
   const transp = somaArr(doMes(m));
-  // Investir não é gastar: o investido no mês aparece à parte, embaixo do valor
-  const gastos = r2(compras(m) + transp), inv = investidoNoMes(m);
+  const gastos = r2(compras(m) + transp);
   atalhos.innerHTML =
-    `<button type="button" class="tp-at tp-at-gastos" data-ir="saldo" style="--c:#f5c518"><i>💰</i><span>Gastos</span><b>${brl(gastos)}</b>${inv > 0 ? `<em>+ ${brl(inv)} investido</em>` : ''}</button>`
+    `<button type="button" class="tp-at tp-at-gastos" data-ir="saldo" style="--c:#f5c518"><i>💰</i><span>Gastos</span><b>${brl(gastos)}</b></button>`
     + `<button type="button" class="tp-at tp-at-transp" data-ir="saldo" style="--c:#3fa9ff"><i>🚗</i><span>Transporte</span><b>${brl(transp)}</b></button>`;
 }
 
